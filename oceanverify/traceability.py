@@ -27,4 +27,13 @@ def validate_traceability(graph: dict) -> list[str]:
             stack.extend(adjacency.get(node, ()))
         if not (seen & evidence):
             errors.append(f"claim has no evidence path: {claim}")
+        # OVE-03: directed chain must follow the declared maturity order.
+        # CLAIM -> REQUIREMENT -> MODEL -> TEST -> EVIDENCE (-> RUN -> REVIEW)
+        stages = ["claim_ids", "requirement_ids", "model_ids", "test_ids", "evidence_ids"]
+        for i, start_key in enumerate(stages[:-1]):
+            next_key = stages[i + 1]
+            for node in graph.get(start_key, []):
+                reached_next = set(adjacency.get(node, ())) & set(graph.get(next_key, []))
+                if not reached_next:
+                    errors.append(f"no directed edge from {start_key[:-1]} {node} to {next_key[:-1]}")
     return errors
