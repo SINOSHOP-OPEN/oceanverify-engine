@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.2.0",
+  "project_id": "OV-DEMO",
+  "verification_id": "OV-DEMO-SW-001",
+  "model_version": "demo-1.0",
+  "standard_version": "1.2.0",
+  "e_level": "E1",
+  "p_level": "P3",
+  "verification_scope": {
+    "description": "Software schema/engine demonstration only",
+    "limits": [
+      "No physical model validation",
+      "No structural safety conclusion"
+    ],
+    "conditions": [
+      "Local Python test environment"
+    ]
+  },
+  "execution_status": "COMPLETED",
+  "outcome": "PASS",
+  "statuses": {
+    "model_status": "NOT_ASSESSED",
+    "test_status": "PASS",
+    "evidence_status": "COMPLETE",
+    "review_status": "NOT_REVIEWED",
+    "deployment_status": "NOT_RELEASED"
+  },
+  "source_commit": "0123456789abcdef0123456789abcdef01234567",
+  "parameter_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "input_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "result_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "test_summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "blocked": 0
+  },
+  "traceability": {
+    "claim_ids": [
+      "CL-DEMO-001"
+    ],
+    "requirement_ids": [
+      "RQ-DEMO-001"
+    ],
+    "model_ids": [
+      "MD-DEMO-001"
+    ],
+    "test_ids": [
+      "TS-DEMO-001"
+    ],
+    "evidence_ids": [
+      "EV-DEMO-001"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "EV-DEMO-001",
+      "path": "evidence/demo-test-log.txt",
+      "sha256": "0c2b3d105e07f5c03a73061f66a1763fdd8d1b39c981afe478ab870c6ff7b735",
+      "size_bytes": 53,
+      "media_type": "text/plain"
+    }
+  ],
+  "independent_review": null,
+  "created_at_utc": "2026-12-19T00:00:00Z",
+  "supersedes": null
+}
