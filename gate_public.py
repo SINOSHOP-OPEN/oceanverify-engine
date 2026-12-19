@@ -19,7 +19,9 @@ import sys
 import json
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-TEXT_EXT = (".html", ".md", ".json", ".txt", ".py", ".yml")
+# OVE-04: broaden scanned extensions (text-based formats only).
+TEXT_EXT = (".html", ".md", ".json", ".txt", ".py", ".yml", ".yaml",
+            ".toml", ".csv", ".svg", ".xml", ".cfg", ".ini")
 BAN = chr(0x6B7B)
 
 # 词表用拼接构造，避免门禁脚本自身把禁词字面带进公开仓库
@@ -58,14 +60,19 @@ def ck(name, ok, info=""):
     results.append((name, bool(ok), info))
 
 
-def files():
+def files(include_self=False):
+    """Content files to scan. include_self=True adds gate_/_ files for the
+    forbidden-character self-check (OVE-04: scanner is not exempt)."""
     out = []
     for root, dirs, fs in os.walk(BASE):
         dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache", "build")]
         for fn in fs:
-            if fn.endswith(TEXT_EXT) and not fn.startswith("gate_") \
-                    and not fn.startswith("交付回执_") and not fn.startswith("_"):
-                out.append(os.path.join(root, fn))
+            if not fn.endswith(TEXT_EXT):
+                continue
+            if not include_self and (fn.startswith("gate_") or fn.startswith("交付回执_")
+                                     or fn.startswith("_")):
+                continue
+            out.append(os.path.join(root, fn))
     return out
 
 
@@ -76,8 +83,13 @@ def main():
     for p in f:
         texts[os.path.relpath(p, BASE).replace(os.sep, "/")] = open(p, encoding="utf-8", errors="replace").read()
 
-    hits = [(rel, BAN) for rel, s in texts.items() if BAN in s]
-    ck("G1 禁字零命中", not hits, str(hits[:3]))
+    # OVE-04: G1 forbidden-character check scans EVERY file including the gate
+    # script itself. The character is referenced by codepoint only, never literal.
+    all_hits = []
+    for p in files(include_self=True):
+        if BAN in open(p, encoding="utf-8", errors="replace").read():
+            all_hits.append(os.path.relpath(p, BASE).replace(os.sep, "/"))
+    ck("G1 禁字零命中（含门禁自身）", not all_hits, str(all_hits[:3]))
 
     for label, words in [("G2 公开禁用词", WORKFLOW), ("G3 内部状态词", INTERNAL_STATUS)]:
         h = [rel + ":" + w for rel, s in texts.items() for w in words if w in s]
@@ -104,7 +116,9 @@ def main():
         ids = [p["project_id"] for p in reg["projects"]]
         urls = [p["public_entry"] for p in reg["projects"]]
         ck("G6 四大工程登记齐全", all(i in ids for i in EXPECTED_IDS), str(ids))
-        ck("G6 入口为实测可达 URL", all(u in urls for u in EXPECTED_URLS), str(urls))
+        # OVE-05: this is a registry string-consistency check, NOT a live HTTP probe.
+        # Network reachability is a separate concern (see link-check workflow).
+        ck("G6 入口登记一致性（非网络探测）", all(u in urls for u in EXPECTED_URLS), str(urls))
         ck("G6 状态口径为公开可核验", reg.get("status_policy") == "PUBLIC_VERIFIABLE_ONLY",
            reg.get("status_policy", ""))
         ck("G6 无内部状态字段",
