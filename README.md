@@ -136,6 +136,25 @@ software-rule improvements; no physical model, parameter or control law was adde
 `create_run_manifest()` no longer has an implicit PASS default — the verdict must
 be passed in explicitly by the caller that ran the full gate.
 
+## V1.2.4 — engineering integrity & security hardening
+
+Follow-up review fixes. All software-rule/contract work; no physical model or
+parameter added.
+
+- **OVE-11** The public gate detects generic risk *forms* only. Project-specific
+  numeric fingerprints were removed from the public source — publishing them
+  would leak protected values and allow evasion. Such rules, if needed, stay in
+  a private rule library outside this repository.
+- **OVE-12** The link-check health workflow now exits non-zero on real dead
+  links (404/410) and classifies transient errors; it remains a health check,
+  not a merge gate.
+- **OVE-06** A single `VERSION` file is the release source of truth;
+  `verify_version.py` checks package/README/CHANGELOG/manifest agreement in CI.
+  The verification record schema version is intentionally decoupled.
+- **OVE-09** Adapter payload filtering is recursive with per-field schemas.
+- **OVE-10** Reports filter record fields before output, cover all files in the
+  SHA-256 manifest, and independently recompute the decision digest.
+
 ## V1.2.3 — verification reliability & adapter contract
 
 Reliability work from a follow-up review of the published V1.2.2. All changes are
