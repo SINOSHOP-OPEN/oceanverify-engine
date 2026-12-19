@@ -258,7 +258,7 @@ def test_version_consistency_gate_passes():
 
 # ---- V1.2.4 OVE-12: link-check failure exit ----
 def test_link_check_classifier():
-    from link_check import classify
+    from oceanverify.link_check import classify
     assert classify(200)=="OK"
     assert classify(404)=="DEAD" and classify(410)=="DEAD"
     assert classify(503)=="TRANSIENT" and classify(500)=="TRANSIENT"
@@ -266,7 +266,7 @@ def test_link_check_classifier():
     assert classify(301)=="DEAD"
 
 def test_link_check_run_exit_semantics(tmp_path, monkeypatch):
-    import link_check
+    from oceanverify import link_check
     reg=tmp_path/"projects.json"
     reg.write_text(json.dumps({"projects":[
         {"project_id":"A","public_entry":"https://a.invalid/x"},
