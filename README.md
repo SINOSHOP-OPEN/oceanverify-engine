@@ -136,6 +136,32 @@ software-rule improvements; no physical model, parameter or control law was adde
 `create_run_manifest()` no longer has an implicit PASS default — the verdict must
 be passed in explicitly by the caller that ran the full gate.
 
+## V1.2.3 — verification reliability & adapter contract
+
+Reliability work from a follow-up review of the published V1.2.2. All changes are
+software-rule and interface-contract work; no physical model, parameter, control
+law or calibration value was added.
+
+- **OVE-03** Traceability is now a 7-stage directed acyclic graph
+  (claim → requirement → model → test → evidence → run → independent review)
+  with duplicate-ID, level-skip, backward/self-edge, cycle, orphan,
+  evidence-from-test and review-run version-consistency checks.
+- **OVE-05** `compute_outcome()` is the single verdict entry point. A PASS can no
+  longer be produced by a caller-supplied string: the run manifest records a
+  computed decision and never endorses one.
+- **OVE-04** The public gate runs `selftest()` — every detector must fire on a
+  synthetic positive sample, so a broken or empty rule list is BLOCKED instead of
+  silently green.
+- **Adapter contract** `oceanverify/adapter.py` + `standards/adapter-contract.md`
+  define seven public interface methods and a field whitelist. Interface only:
+  no project model, equation, parameter or control law. `public_payload()` drops
+  any non-whitelisted field before it can enter a public record.
+- **Report formats** `oceanverify/report.py` renders JSON/CSV/HTML/SHA-256
+  manifests — a format layer only, with no verdict of its own.
+- CI actions are pinned to SHA values verified against official tags. Pinning
+  fixes the version but does not upgrade the Node runtime; a Node-24 migration
+  is deferred to a separately evaluated version.
+
 > A private physics adapter may exist in a controlled environment. Its equations,
 > parameters, controller and generated curves are **not** part of this public
 > repository. This engine defines only the generic verification interface and
