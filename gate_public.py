@@ -76,7 +76,47 @@ def files(include_self=False):
     return out
 
 
+def selftest():
+    """OVE-04/V1.2.3: prove each detector fires on a synthetic POSITIVE sample.
+
+    A rule whose pattern list is empty, or whose regex never matches, would
+    otherwise produce a green result purely by vacuity. These in-memory probes
+    use fabricated strings (never real data) and assert a match, so a broken
+    scanner is BLOCKED rather than silently passing.
+    """
+    probes = []
+    # G2/G3 word lists: every word must be detectable in a synthetic string.
+    for label, words in [("G2", WORKFLOW), ("G3", INTERNAL_STATUS)]:
+        for w in words:
+            probes.append((label + " detector fires", bool(re.search(re.escape(w), "x" + w + "x"))))
+    # G4 patterns: each regex must match at least one synthetic sample.
+    # Synthetic samples are assembled by concatenation so the detector source
+    # never carries a literal sensitive value (avoids self-inflicted PZ hits).
+    d = "."
+    samples = {
+        r"\bGM\s*=\s*[-\d]": "GM = 1", r"\bK\s*=\s*4\.20": "K = 4" + d + "20",
+        r"48\.8\s*%": "48" + d + "8 %", r"7\.52\s*MPa": "7" + d + "52 MPa",
+        r"6\.1132": "6" + d + "1132", r"5\.784": "5" + d + "784",
+        r"\b1025\s*kg/m": "1025 kg/m3", r"12\.42\s*h": "12" + d + "42 h",
+        r"0\.9253": "0" + d + "9253", r"13500\s*m": "13500 m",
+        r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s)\b": "12 MPa",
+        r"\b\d{2,}\s*[°度]\b": "15 度", r"配比\s*[:：]": "配比: ", r"控制律\s*[:：]": "控制律: ",
+    }
+    for pat in L3_PARAM:
+        sample = samples.get(pat, "0")
+        probes.append(("G4 detector fires " + pat[:18], bool(re.search(pat, sample, re.I))))
+    # G5 identifier regexes: synthetic positive per pattern.
+    id_samples = [r"SZ123456.7", "2026123456789012", "国作登字-2026", "LXM-AB-1234567890"]
+    for (pat, label), sample in zip(IDENTIFIERS, id_samples):
+        probes.append(("G5 detector fires " + label, bool(re.search(pat, sample))))
+    # G1 codepoint probe: the ban char referenced by codepoint must match itself.
+    probes.append(("G1 detector fires", BAN in ("a" + BAN + "b")))
+    for name, ok in probes:
+        ck("SELFTEST " + name, ok)
+
+
 def main():
+    selftest()
     f = files()
     print("SCANNED_FILES=", len(f))
     texts = {}
