@@ -1,0 +1,125 @@
+# OceanVerify Engine — Engineering Verification Framework
+
+A deployable, executable reference implementation for traceable engineering
+verification. It provides a versioned standard, machine-readable records, a
+Python verification engine, traceability checks, SHA-256 evidence manifests,
+tests, and GitHub Actions.
+
+This repository is the **implementation layer** of the SINOSHOP OceanVerify
+system. It is complementary to the制度层 / policy layer at
+`SINOSHOP-OPEN/oceanverify` (the public engineering-verification site). The two
+share the same method axioms (E1–E5 / P1–P5, five status fields, PASS-by-script,
+full traceability) but serve different roles: this repo runs, the other declares
+and publishes.
+
+> Important boundary: a passing software test is not proof of physical validity,
+> structural safety, regulatory compliance, or fitness for service. E1–E5 and P1–P5
+> are separate dimensions. The example project is a software demonstration only.
+> No physical model is attached. Implementation-layer parameters, material
+> formulations, control laws and calibration values are out of scope for this
+> public repository and are never published here.
+
+## Requirements
+
+- Python 3.11+
+- Runtime: Python standard library only
+- Development/test: `pytest`, `jsonschema`
+
+## Quick start
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest -q
+python -m oceanverify.cli validate examples/demo/verification.json
+python -m oceanverify.cli demo-run --output build/demo-run
+```
+
+## Repository layout
+
+```text
+standards/       normative V1.2 standard and lifecycle rules
+schemas/         JSON Schemas for verification, run and review records
+oceanverify/     reusable Python engine and CLI
+registry/        project, claim and requirement registries
+examples/demo/   deliberately limited software-only example
+tests/           automated unit and negative-case tests
+.github/         CI and release gate
+```
+
+## Core concepts
+
+- **Execution state**: NOT_RUN, QUEUED, RUNNING, COMPLETED.
+- **Outcome**: PASS, FAIL, BLOCKED, REVIEW_REQUIRED, NOT_APPLICABLE.
+- **E axis**: engineering verification maturity (E1–E5).
+- **P axis**: evidence maturity (P1–P5).
+- E and P must never be added, averaged, or collapsed into a single score.
+- `PASS` is an outcome generated only after required checks succeed.
+- `BLOCKED` means the declared verification cannot validly be evaluated.
+- An independent review is a separate record and is never inferred from author tests.
+
+## Suggested project integration
+
+Each project adapter should provide:
+1. immutable input/configuration snapshot;
+2. model and source version identifiers;
+3. declared claim, requirement and test IDs;
+4. execution results and logs;
+5. output artifact paths;
+6. applicable engineering scope and limits.
+
+Do not share control variables or physical assumptions between projects merely
+because they use the same verification interface.
+
+## Reproducibility and release
+
+Run `pytest`, validate all records, create a run manifest, and verify hashes.
+GitHub Actions runs these checks on pull requests and pushes. Production releases
+should additionally require an authorized independent review and a signed tag.
+The workflow in this starter package does not itself certify a project.
+
+## Registered projects (public-verifiable facts only)
+
+The framework ships with public registry entries for four SINOSHOP engineering
+projects. All names, entry URLs and measurement figures below are reproduced
+verbatim from the public policy-layer registry; they are **publicly verifiable
+facts**, not engineering conclusions:
+
+| ID | Public entry | Verifiable record |
+|---|---|---|
+| BEIDOU7 | `open.sinoshop.org/beidou7-opensource/` | 19,720 judgment-matrix rows (boolean-logic replay) |
+| SINOSFT | `github.com/SINOSHOP-OPEN/sinosft` | 512 assertions (15 scripts, exit code 0) |
+| SINOTIDE | `github.com/SINOSHOP-OPEN/SinoTide` | 35 hydraulic / energy assertions |
+| SINOPORT | `github.com/SINOSHOP-OPEN/SinoPORT` | 361 is a manifest claim, not counted as measured |
+
+The registry records only `PUBLIC_VERIFIABLE_ONLY` fields. It carries no internal
+development status and no implementation-layer parameters. A manifest claim that
+disagrees with a measured count is labelled as unverified and excluded from the
+measured total.
+
+## Public boundary and out-of-scope content
+
+- Implementation-layer parameters, material formulations, control laws and
+  calibration values are never published in this repository.
+- This engine verifies software process and traceability; it does not validate
+  physical models, structural safety or regulatory compliance.
+- A `PASS` produced here is scoped to code, configuration, declared inputs and
+  evidence hashes. It is not an engineering acceptance certificate.
+- Names of core technologies may appear as qualitative identifiers only;
+  their implementation mechanisms are not described.
+
+## Provenance
+
+- Framework baseline: OceanVerify V1.2 reference implementation (MIT).
+- Public fact source: `SINOSHOP-OPEN/oceanverify` V2.2 public registry.
+- Ownership and contributor attribution are governed by the SINOSHOP open
+  collaboration agreement; original authors retain their IP.
+
+## Security notes
+
+Never commit credentials, private keys, personal data, export-controlled data,
+or restricted engineering models. Hashes establish integrity relative to a
+known digest; they do not prove correctness or authorship. Use signed attestations
+and protected branches for stronger provenance.
