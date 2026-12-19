@@ -117,6 +117,30 @@ measured total.
 - Ownership and contributor attribution are governed by the SINOSHOP open
   collaboration agreement; original authors retain their IP.
 
+## V1.2.2 hardening (method layer only)
+
+The following checks were tightened from an external engineering review. All are
+software-rule improvements; no physical model, parameter or control law was added.
+
+- **OVE-01** PASS now requires a consistent test summary
+  (`total = passed + failed + blocked` and `passed = total`).
+- **OVE-02** E2/E3/E4/E5 claims now require the corresponding evidence kind
+  (convergence, physical-check, directed traceability graph, R3 review).
+- **OVE-03** Traceability is validated as a directed chain
+  (claim → requirement → model → test → evidence), not mere ID presence.
+- **OVE-04** The public gate scans more text formats and checks itself for the
+  forbidden character; the gate is not exempt from that one rule.
+- **OVE-05** The registry URL check is a string-consistency check only; live
+  network reachability is a separate workflow and is not implied by the gate.
+
+`create_run_manifest()` no longer has an implicit PASS default — the verdict must
+be passed in explicitly by the caller that ran the full gate.
+
+> A private physics adapter may exist in a controlled environment. Its equations,
+> parameters, controller and generated curves are **not** part of this public
+> repository. This engine defines only the generic verification interface and
+> state semantics that such a private adapter can submit redacted results to.
+
 ## Security notes
 
 Never commit credentials, private keys, personal data, export-controlled data,
