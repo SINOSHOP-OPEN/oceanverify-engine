@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.2.3 — 2026-12-19 (verification reliability & adapter contract)
+- OVE-03: traceability upgraded to a 7-stage directed acyclic graph
+  (CLAIM->REQUIREMENT->MODEL->TEST->EVIDENCE->RUN->REVIEW) with duplicate-ID,
+  level-skip, backward/self-edge, cycle, orphan, evidence-from-test and
+  review-run version-consistency checks.
+- OVE-05: `compute_outcome()` is the single verdict entry point; PASS can no
+  longer be produced by a caller-supplied string — the run manifest records a
+  computed decision but never endorses one.
+- OVE-04: public gate adds `selftest()` — every detector must fire on a
+  synthetic positive sample, so an empty/broken rule list is BLOCKED, not
+  silently green. G1 still scans every file including the gate itself.
+- Adapter contract (`oceanverify/adapter.py`, `standards/adapter-contract.md`):
+  seven public interface methods + a field whitelist. Public interface only;
+  no project model, equation, parameter, control law or calibration value.
+  Private models stay in private environments; `public_payload()` drops any
+  non-whitelisted field before it can enter a public record.
+- Report formats (`oceanverify/report.py`): JSON/CSV/HTML/SHA-256 manifest,
+  format layer only — no verdict of its own, no parameters introduced.
+- CI actions pinned to SHA verified against official tags. Note: pinning fixes
+  the version but does not upgrade the Node runtime; a Node-24 action migration
+  is deferred to a separate evaluated version.
+- All changes are software-rule/contract work; no physical model, parameter,
+  control law or private adapter content added to this public repository.
+
 ## 1.2.2 — 2026-12-19 (method-layer hardening)
 - OVE-01: PASS requires consistent test statistics (total = passed+failed+blocked,
   passed = total).
