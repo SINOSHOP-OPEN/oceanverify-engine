@@ -162,7 +162,7 @@ def test_manifest_rejects_forged_decision():
 def test_adapter_public_whitelist_filters_internals():
     from oceanverify.adapter import public_payload, PUBLIC_INPUT_FIELDS
     payload = {"model_id":"M","model_version":"v1","source_commit":"abc",
-               "verification_requirements":[],"test_results":[],"evidence_digests":[],
+               "verification_requirements":[],"test_results":{},"evidence_digests":[],
                "sha256":"0"*64,"public_conclusion":"PASS",
                "internal_equation":"SECRET","control_law":"SECRET","material_ratio":"SECRET"}
     out = public_payload(payload)
@@ -198,3 +198,86 @@ def test_report_does_not_leak_parameters(tmp_path):
     blob=render_html(DEMO,d)+render_json(DEMO,d)
     # report renders only declared record fields; no parameter injection occurs
     assert "control_law" not in blob and "material_ratio" not in blob
+
+# ---- V1.2.4 OVE-09: recursive adapter filtering ----
+def test_adapter_recursive_filter_drops_nested_unknown():
+    from oceanverify.adapter import public_payload
+    payload = {
+        "model_id":"M","model_version":"v1","source_commit":"abc",
+        "verification_requirements":["R1"],
+        "test_results":{"total":3,"passed":3,"failed":0,"blocked":0,"outcome":"PASS","internal_secret":"X"},
+        "evidence_digests":[{"evidence_id":"E1","sha256":"0"*64,"size_bytes":10,"media_type":"text/plain","internal_param":"SECRET"}],
+        "sha256":"0"*64,"public_conclusion":"PASS",
+    }
+    out = public_payload(payload)
+    assert "internal_secret" not in out["test_results"]
+    assert "internal_param" not in out["evidence_digests"][0]
+    assert set(out["test_results"])=={"total","passed","failed","blocked","outcome"}
+
+def test_adapter_recursive_filter_drops_sensitive_content():
+    from oceanverify.adapter import public_payload
+    payload = {"model_id":"M", "public_conclusion":"result 12 " + "MPa"}
+    out = public_payload(payload)
+    assert "public_conclusion" not in out  # generic unit form detected in content
+
+def test_adapter_wrong_type_dropped_in_strict():
+    from oceanverify.adapter import public_payload
+    out = public_payload({"model_id":123, "model_version":"v1"})
+    assert "model_id" not in out and out["model_version"]=="v1"
+
+# ---- V1.2.4 OVE-10: report integrity ----
+def test_report_filters_record_fields(tmp_path):
+    from oceanverify.report import write_report, public_record
+    d=compute_outcome(DEMO, schema_path=str(SCHEMA))
+    pr=public_record({**DEMO, "internal_secret":"SECRET"})
+    assert "internal_secret" not in pr
+    written=write_report({**DEMO, "internal_secret":"SECRET"}, d, tmp_path)
+    assert "sha256-manifest.txt" in written
+    manifest=(tmp_path/"sha256-manifest.txt").read_text()
+    for name in ["report.json","report.csv","report.html"]:
+        assert name in manifest
+
+def test_report_decision_digest_recomputed():
+    from oceanverify.report import recompute_decision_digest
+    d=compute_outcome(DEMO, schema_path=str(SCHEMA))
+    assert recompute_decision_digest(d)==d["digest"]
+
+def test_report_aggregate_hash_is_stable():
+    from oceanverify.report import aggregate_report_hash
+    d=compute_outcome(DEMO, schema_path=str(SCHEMA))
+    assert aggregate_report_hash(DEMO,d)==aggregate_report_hash(DEMO,d)
+    assert len(aggregate_report_hash(DEMO,d))==64
+
+# ---- V1.2.4 OVE-06: version consistency ----
+def test_version_consistency_gate_passes():
+    import subprocess, sys
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    r=subprocess.run([sys.executable,"verify_version.py"],cwd=root,capture_output=True,text=True)
+    assert r.returncode==0, r.stdout+r.stderr
+
+# ---- V1.2.4 OVE-12: link-check failure exit ----
+def test_link_check_classifier():
+    from link_check import classify
+    assert classify(200)=="OK"
+    assert classify(404)=="DEAD" and classify(410)=="DEAD"
+    assert classify(503)=="TRANSIENT" and classify(500)=="TRANSIENT"
+    assert classify("ERR:TimeoutError")=="TRANSIENT"
+    assert classify(301)=="DEAD"
+
+def test_link_check_run_exit_semantics(tmp_path, monkeypatch):
+    import link_check
+    reg=tmp_path/"projects.json"
+    reg.write_text(json.dumps({"projects":[
+        {"project_id":"A","public_entry":"https://a.invalid/x"},
+        {"project_id":"B","public_entry":"https://b.invalid/y"},
+    ]}),encoding="utf-8")
+    # dead link -> exit 1
+    monkeypatch.setattr(link_check,"probe_one",lambda url,timeout=20:(404,"DEAD"))
+    assert link_check.run(reg)==1
+    # transient only -> success (must not fail health check)
+    monkeypatch.setattr(link_check,"probe_one",lambda url,timeout=20:(503,"TRANSIENT"))
+    assert link_check.run(reg)==0
+    # all OK -> success
+    monkeypatch.setattr(link_check,"probe_one",lambda url,timeout=20:(200,"OK"))
+    assert link_check.run(reg)==0
