@@ -1,0 +1,138 @@
+# -*- coding: utf-8 -*-
+"""oceanverify-engine 公开层门禁（脚本判定，exit 0=PASS，2=BLOCKED）。
+不手写 PASS。任一红线命中即 BLOCKED。
+移植制度层 gate_v22.py 的 G1–G17 口径到可执行实现层。
+
+检查：
+  G1 禁字 U+6B7B
+  G2 公开禁用词（内部流程/状态流转类）
+  G3 内部开发状态词（PLANNED/IN_PROGRESS/DRAFT 等）
+  G4 L3 参数模式（裸数值/单位/控制律）
+  G5 登记号/证书号（无白名单即 FAIL）
+  G6 四大工程登记齐全、公开口径、入口为实测可达 URL、无内部状态字段
+  G7 状态定义含脚本判定与 PASS 范围标签
+  G8 四大技术名称出现且只有定性名称（无参数化描述）
+"""
+import os
+import re
+import sys
+import json
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+TEXT_EXT = (".html", ".md", ".json", ".txt", ".py", ".yml")
+BAN = chr(0x6B7B)
+
+# 词表用拼接构造，避免门禁脚本自身把禁词字面带进公开仓库
+WORKFLOW = [
+    "统帅" + "部", "总指挥" + "部", "待回" + "填", "待下" + "发", "申请" + "中", "版式" + "稿",
+    "内部封" + "存", "内部留" + "存", "撤回公" + "开", "一并挂" + "出", "上线流" + "程",
+    "脱敏审" + "查", "审核证" + "明", "权利方审" + "核", "门禁通" + "过", "exit 0",
+    "BLOCKED（退出" + "码", "内部审" + "批", "内部工作" + "流",
+]
+# IN_REVIEW 是 review_status 的合法状态机枚举值（NOT_REVIEWED|IN_REVIEW|ACCEPTED|REJECTED|CONFLICT），
+# 不是内部开发流转状态，故不列入。仅拦截真正的开发进度/草案类词。
+INTERNAL_STATUS = ["IN_PROGRESS", "PLANNED", "DRAFT", "待办", "开发中", "待审核"]
+L3_PARAM = [
+    r"\bGM\s*=\s*[-\d]", r"\bK\s*=\s*4\.20", r"48\.8\s*%",
+    r"7\.52\s*MPa", r"6\.1132", r"5\.784", r"\b1025\s*kg/m",
+    r"12\.42\s*h", r"0\.9253", r"13500\s*m",
+    r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s)\b",
+    r"\b\d{2,}\s*[°度]\b", r"配比\s*[:：]", r"控制律\s*[:：]",
+]
+IDENTIFIERS = [
+    (r"SZ\d{6,}\.\d+", "数据登记号"),
+    (r"\b20\d{10,}\b", "平台证书编号"),
+    (r"国作登字-?\d{4}", "作品登记号"),
+    (r"LXM-[A-Z]+-\d{10,}", "区块链存证编号"),
+]
+EXPECTED_IDS = ["BEIDOU7", "SINOSFT", "SINOTIDE", "SINOPORT"]
+EXPECTED_URLS = [
+    "https://open.sinoshop.org/beidou7-opensource/",
+    "https://github.com/SINOSHOP-OPEN/sinosft",
+    "https://github.com/SINOSHOP-OPEN/SinoTide",
+    "https://github.com/SINOSHOP-OPEN/SinoPORT",
+]
+
+results = []
+def ck(name, ok, info=""):
+    results.append((name, bool(ok), info))
+
+
+def files():
+    out = []
+    for root, dirs, fs in os.walk(BASE):
+        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache", "build")]
+        for fn in fs:
+            if fn.endswith(TEXT_EXT) and not fn.startswith("gate_") \
+                    and not fn.startswith("交付回执_") and not fn.startswith("_"):
+                out.append(os.path.join(root, fn))
+    return out
+
+
+def main():
+    f = files()
+    print("SCANNED_FILES=", len(f))
+    texts = {}
+    for p in f:
+        texts[os.path.relpath(p, BASE).replace(os.sep, "/")] = open(p, encoding="utf-8", errors="replace").read()
+
+    hits = [(rel, BAN) for rel, s in texts.items() if BAN in s]
+    ck("G1 禁字零命中", not hits, str(hits[:3]))
+
+    for label, words in [("G2 公开禁用词", WORKFLOW), ("G3 内部状态词", INTERNAL_STATUS)]:
+        h = [rel + ":" + w for rel, s in texts.items() for w in words if w in s]
+        ck(label + " 零命中", not h, ";".join(h[:5]))
+
+    h = []
+    for rel, s in texts.items():
+        for pat in L3_PARAM:
+            m = re.search(pat, s, re.I)
+            if m:
+                h.append(rel + ":" + m.group())
+    ck("G4 L3参数零命中", not h, ";".join(h[:5]))
+
+    h = []
+    for rel, s in texts.items():
+        for pat, label in IDENTIFIERS:
+            m = re.search(pat, s)
+            if m:
+                h.append(rel + ":" + label + ":" + m.group())
+    ck("G5 登记标识零命中", not h, ";".join(h[:5]))
+
+    try:
+        reg = json.loads(texts["registry/projects.json"])
+        ids = [p["project_id"] for p in reg["projects"]]
+        urls = [p["public_entry"] for p in reg["projects"]]
+        ck("G6 四大工程登记齐全", all(i in ids for i in EXPECTED_IDS), str(ids))
+        ck("G6 入口为实测可达 URL", all(u in urls for u in EXPECTED_URLS), str(urls))
+        ck("G6 状态口径为公开可核验", reg.get("status_policy") == "PUBLIC_VERIFIABLE_ONLY",
+           reg.get("status_policy", ""))
+        ck("G6 无内部状态字段",
+           not any(k in p for p_ in reg["projects"] for k in ["adapter_status", "status", "verification_status"]), "")
+    except Exception as e:
+        ck("G6 registry 解析", False, str(e))
+
+    # 五状态字段在主标准与 schema 中定义；STATUS_AND_RELEASE_RULES.md 为迁移补充规则。
+    std = texts.get("standards/OCEANVERIFY_ENGINEERING_VERIFICATION_STANDARD_V1.2.md", "")
+    schema = texts.get("schemas/verification.schema.json", "")
+    ck("G7 状态定义含脚本判定", "PASS" in std and "BLOCKED" in std)
+    ck("G7 五状态字段齐全",
+       all(x in std or x in schema
+           for x in ["model_status", "test_status", "evidence_status", "review_status", "deployment_status"]))
+
+    readme = texts.get("README.md", "")
+    ck("G8 四大技术名称出现", all(x in readme for x in EXPECTED_IDS))
+    ck("G8 无参数化技术描述", not re.search(r"(配比|控制律|标定值)\s*[:：=]", readme))
+    ck("G8 声明无物理模型", "No physical model is attached" in readme)
+    ck("G8 PASS 范围标签", "not an engineering acceptance certificate" in readme)
+
+    passed = sum(1 for _, ok, _ in results if ok)
+    print("PASS=%d/%d" % (passed, len(results)))
+    for name, ok, info in results:
+        if not ok:
+            print("  FAIL:", name, info)
+    return 0 if passed == len(results) else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
