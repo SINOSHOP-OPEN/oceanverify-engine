@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OceanVerify Independent Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_id",
+    "reviewer_id",
+    "reviewer_role",
+    "review_type",
+    "scope",
+    "basis",
+    "conflict_of_interest",
+    "conclusion",
+    "review_date_utc"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string"
+    },
+    "reviewer_id": {
+      "type": "string"
+    },
+    "reviewer_role": {
+      "type": "string"
+    },
+    "review_type": {
+      "enum": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "basis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "conflict_of_interest": {
+      "type": "boolean"
+    },
+    "conclusion": {
+      "enum": [
+        "ACCEPTED",
+        "REJECTED",
+        "CONDITIONAL"
+      ]
+    },
+    "review_date_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "comments": {
+      "type": "string"
+    }
+  }
+}
