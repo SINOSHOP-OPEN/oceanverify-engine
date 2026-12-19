@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from oceanverify.engine import validate_state, validate_ep_combination, validate_record, verify_evidence, sha256_file
+from oceanverify.engine import validate_state, validate_ep_combination, validate_record, verify_evidence, sha256_file, create_run_manifest
 from oceanverify.traceability import validate_traceability
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,3 +44,45 @@ def test_claim_to_evidence_traceability():
 def test_missing_evidence_path_fails():
     graph = {"claim_ids":["C1"],"requirement_ids":["R1"],"model_ids":["M1"],"test_ids":["T1"],"evidence_ids":["E1"],"edges":[]}
     assert any("no evidence path" in e for e in validate_traceability(graph))
+
+# ---- OVE-01: PASS statistic consistency ----
+def test_pass_requires_passed_equals_total():
+    r = dict(DEMO); r["test_summary"] = {"total": 5, "passed": 3, "failed": 0, "blocked": 0}
+    assert any("passed == total" in e for e in validate_state(r))
+
+def test_total_must_equal_sum_of_components():
+    r = dict(DEMO); r["test_summary"] = {"total": 5, "passed": 3, "failed": 1, "blocked": 0}
+    assert any("total != passed + failed + blocked" in e for e in validate_state(r))
+
+# ---- OVE-02: E/P evidence kinds ----
+def test_e3_requires_convergence_and_physical_check():
+    r = dict(DEMO); r["e_level"] = "E3"; r["p_level"] = "P3"
+    errors = validate_ep_combination(r)
+    assert any("convergence evidence" in e for e in errors)
+    assert any("physical-check evidence" in e for e in errors)
+
+def test_e4_requires_directed_traceability_graph():
+    r = dict(DEMO); r["e_level"] = "E4"; r["p_level"] = "P3"
+    r["evidence_kinds"] = ["convergence", "physical_check"]
+    errors = validate_ep_combination(r)
+    assert any("directed traceability graph" in e for e in errors)
+
+# ---- OVE-03: directed chain order ----
+def test_traceability_requires_stage_order():
+    graph = {"claim_ids":["C1"],"requirement_ids":["R1"],"model_ids":["M1"],"test_ids":["T1"],"evidence_ids":["E1"],
+             "edges":[{"from":"C1","to":"E1"}]}
+    errors = validate_traceability(graph)
+    assert any("no directed edge" in e for e in errors)
+
+# ---- OVE-05: no implicit PASS default ----
+def test_manifest_outcome_is_mandatory():
+    import inspect
+    sig = inspect.signature(create_run_manifest)
+    assert sig.parameters["outcome"].default is inspect.Parameter.empty
+
+def test_manifest_rejects_invalid_outcome():
+    try:
+        create_run_manifest("P","R","c",{"total":1,"passed":1,"failed":0,"blocked":0},[],"MAYBE")
+    except ValueError:
+        return
+    assert False, "invalid outcome must be rejected"
