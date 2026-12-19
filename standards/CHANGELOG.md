@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.7 — 2026-12-20 (integration, CLI and release assurance)
+- OVE-13/OVE-17 integration: `oceanverify/integration.py` binds a replay record
+  to a signature envelope; replay record digest and signature are verified
+  together. Failed signature verification withholds trusted-evidence display
+  (`trust_status=WITHHELD`); a replay MATCH never becomes a PASS.
+- CLI: new JSON subcommands `replay`, `verify-signature`, `uncertainty`,
+  `convergence`, `cross-validate`, `dashboard-validate` and `manifest`; errors
+  return structured JSON and a non-zero status. Existing `validate` and
+  `demo-run` are unchanged.
+- CI: `.github/workflows/remote-replay.yml` downloads the pushed commit's
+  tarball and runs pytest, the public gate and the version check from the
+  extracted archive.
+- P2: `oceanverify/manifest.py` provides a metadata-only evidence manifest
+  linking six modules by module id, record id, digest and source commit.
+- Tests: `tests/test_v127_integration.py` covers signature failure withholding,
+  tampered replay record, private-field dashboard rejection, missing source
+  fields, version mixing, manifest checks and CLI JSON subcommands.
+
 ## 1.2.6 — 2026-12-20 (analysis layers & dashboard whitelist)
 - OVE-14: `oceanverify/uncertainty/` adds a public uncertainty analysis record
   contract, an adapter-driven analyzer and a whitelisted report. Undeclared

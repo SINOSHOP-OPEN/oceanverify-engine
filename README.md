@@ -36,6 +36,7 @@ and publishes.
 | Convergence study | [oceanverify/convergence/](oceanverify/convergence/) |
 | Cross-model validation | [oceanverify/cross_validation/](oceanverify/cross_validation/) |
 | Dashboard whitelist | [oceanverify/dashboard.py](oceanverify/dashboard.py) |
+| Integration & manifest contract | [standards/integration-manifest.md](standards/integration-manifest.md) |
 | Replay engine | [oceanverify/replay/](oceanverify/replay/) |
 | Signature envelope layer | [oceanverify/signatures/](oceanverify/signatures/) |
 | Project registry | [registry/projects.json](registry/projects.json) |
@@ -212,6 +213,27 @@ software-rule improvements; no physical model, parameter or control law was adde
 
 `create_run_manifest()` no longer has an implicit PASS default — the verdict must
 be passed in explicitly by the caller that ran the full gate.
+
+## V1.2.7 — integration, CLI and release assurance
+
+No new analysis algorithm. This release closes the evidence loop across the
+public modules.
+
+- **Signed replay bundle** (`oceanverify/integration.py`): a public replay
+  record can be signed and verified as one bundle. A modified replay record is
+  detected by digest; a failed signature withholds trusted-evidence display
+  (`trust_status=WITHHELD`, `evidence_trust_display=NOT_TRUSTED`). A replay
+  `MATCH` is labelled `REPLAY_MATCH` and never becomes a PASS.
+- **CLI** (`oceanverify/cli.py`): JSON subcommands `replay`,
+  `verify-signature`, `uncertainty`, `convergence`, `cross-validate`,
+  `dashboard-validate` and `manifest`; failures print a structured JSON error
+  with a non-zero exit status.
+- **Remote tarball replay** (`.github/workflows/remote-replay.yml`): each push
+  downloads the commit archive and runs pytest, the public gate and the version
+  check from the extracted tree.
+- **Evidence manifest** (`oceanverify/manifest.py`): metadata-only links for
+  the six modules (module id, record id, digest, source commit); private content
+  is never duplicated and status starts at `NOT_REVIEWED`.
 
 ## V1.2.6 — analysis layers & dashboard whitelist
 
