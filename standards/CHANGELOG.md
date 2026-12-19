@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.2 — 2026-12-19 (method-layer hardening)
+- OVE-01: PASS requires consistent test statistics (total = passed+failed+blocked,
+  passed = total).
+- OVE-02: E2/E3/E4/E5 claims require matching evidence kinds (convergence,
+  physical-check, directed traceability graph, R3 review).
+- OVE-03: traceability validated as a directed stage-ordered chain.
+- OVE-04: public gate scans additional text formats and self-checks the
+  forbidden character; gate is not exempt.
+- OVE-05: registry URL check clarified as string-consistency, not a live probe.
+- `create_run_manifest()` no longer defaults to PASS; verdict is mandatory.
+- All changes are software-rule hardening; no physical model, parameter,
+  control law or private adapter content was added to this public repository.
+
 ## 1.2.1 — 2026-12-19 (SINOSHOP implementation layer)
 - Repository renamed `oceanverify-engine`; established as the executable
   implementation layer alongside the public policy/site layer.
