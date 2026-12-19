@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.2.0",
+  "claims": [],
+  "instructions": "Register each claim with a unique ID, scope, limits, and linked requirement/test/evidence IDs."
+}
