@@ -19,6 +19,34 @@ and publishes.
 > formulations, control laws and calibration values are out of scope for this
 > public repository and are never published here.
 
+## Documentation
+
+| Topic | Resource |
+|---|---|
+| Verification policy (制度层) | [OceanVerify](https://sinoshop.org/oceanverify/) |
+| Public method case | [BEIDOU7](https://open.sinoshop.org/beidou7-opensource/) |
+| Verification standards | [standards/](standards/) |
+| Machine-readable schemas | [schemas/](schemas/) |
+| Python engine & CLI | [oceanverify/](oceanverify/) |
+| Adapter contract | [standards/adapter-contract.md](standards/adapter-contract.md) |
+| Project registry | [registry/projects.json](registry/projects.json) |
+| Release history | [standards/CHANGELOG.md](standards/CHANGELOG.md) |
+
+## Version and Compatibility
+
+OceanVerify uses separate version identifiers for four different purposes:
+
+- **Engine release** — the Python package version (`VERSION` / `pyproject.toml`);
+- **Normative standard** — the verification standard revision the record follows;
+- **Machine-readable schema** — the record format version;
+- **Source-code commit** — the Git revision that produced a record.
+
+These identifiers serve different purposes. Compatibility is determined by the
+published compatibility rules, not by matching version numbers: an older record
+schema can still be read by a newer engine. Every verification record must
+identify the engine version, applicable standard, schema version and source
+revision. Details: [standards/version-compatibility.md](standards/version-compatibility.md).
+
 ## Requirements
 
 - Python 3.11+
@@ -98,6 +126,46 @@ The registry records only `PUBLIC_VERIFIABLE_ONLY` fields. It carries no interna
 development status and no implementation-layer parameters. A manifest claim that
 disagrees with a measured count is labelled as unverified and excluded from the
 measured total.
+
+Evidence nature differs per project and must not be conflated:
+
+| Project | Evidence nature | Physical validation |
+|---|---|---|
+| BEIDOU7 | method-layer boolean replay over judgment-matrix rows (not a physical field simulation) | not established by this case |
+| SINOSFT | program verification (assertion/script replay) | not established by these assertions |
+| SINOTIDE | program verification (hydraulic / energy assertions) | not established by these assertions |
+| SINOPORT | manifest claim only — not measured, not counted in measured totals | not established |
+
+## Independent verification contributions
+
+External engineers and reviewers are welcome to:
+
+1. reproduce published software tests;
+2. verify public evidence hashes;
+3. review the declared verification scope;
+4. report inconsistencies and failed cases;
+5. submit independently reproduced results.
+
+Submitted results are not automatically classified as independent reviews. The
+E-axis maturity and P-axis evidence maturity remain separate and are never
+combined.
+
+## Release Integrity
+
+| Item | Authoritative source |
+|---|---|
+| Engine Version | `VERSION` (package metadata) |
+| Source Revision | Git commit on `main` |
+| Release | GitHub Releases / tags |
+| CI | GitHub Actions run for the corresponding commit |
+| Tests | commit-specific CI run log / verification record |
+| Traceability | `oceanverify/traceability.py` stage definitions |
+| Evidence Hashes | public files and their SHA-256 digests |
+| Compatibility | [standards/version-compatibility.md](standards/version-compatibility.md) |
+
+These entries link to the original records. The engine does not independently
+certify engineering correctness, and a passing software test is not proof of
+physical validity, structural safety or regulatory compliance.
 
 ## Public boundary and out-of-scope content
 
