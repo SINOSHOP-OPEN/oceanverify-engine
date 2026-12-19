@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.2.6 — 2026-12-20 (analysis layers & dashboard whitelist)
+- OVE-14: `oceanverify/uncertainty/` adds a public uncertainty analysis record
+  contract, an adapter-driven analyzer and a whitelisted report. Undeclared
+  correlation returns NOT_EVALUATED; empty assumptions and forbidden fields are
+  rejected; only whitelisted summary keys reach a public report.
+- OVE-15: `oceanverify/convergence/` adds a public convergence study contract,
+  a deterministic observable-difference-ratio comparator and a classifier over
+  CONVERGED, NOT_CONVERGED, INSUFFICIENT_DATA, INCOMPARABLE and NOT_EVALUATED,
+  plus a whitelisted report. Numerical convergence is not physical validity.
+- OVE-16: `oceanverify/cross_validation/` compares only model references,
+  versions, public output digests and result classes. Independence is never
+  assumed; shared sources must be disclosed; agreement does not establish
+  correctness and disagreement does not select a model.
+- OVE-18: `oceanverify/dashboard.py` builds a record with exactly the fourteen
+  whitelisted public fields, drops unknown keys, shows NOT_AVAILABLE for missing
+  data and excludes private or path-like values.
+- Tests: `tests/test_analysis_layers.py` covers positive and negative paths for
+  all four layers using synthetic fixtures. No project model, engineering
+  parameter, grid, time step, solver setting or private result is published.
+
 ## 1.2.5 — 2026-12-19 (independent replay & signature envelope)
 - OVE-13: `oceanverify/replay/` adds a deterministic replay package contract,
   canonical JSON hashing, an environment-recording runner, an exact /

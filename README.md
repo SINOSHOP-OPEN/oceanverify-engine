@@ -31,6 +31,11 @@ and publishes.
 | Adapter contract | [standards/adapter-contract.md](standards/adapter-contract.md) |
 | Independent replay contract | [standards/replay-contract.md](standards/replay-contract.md) |
 | Signature envelope contract | [standards/signature-envelope.md](standards/signature-envelope.md) |
+| Analysis layers contract | [standards/analysis-layers.md](standards/analysis-layers.md) |
+| Uncertainty analysis | [oceanverify/uncertainty/](oceanverify/uncertainty/) |
+| Convergence study | [oceanverify/convergence/](oceanverify/convergence/) |
+| Cross-model validation | [oceanverify/cross_validation/](oceanverify/cross_validation/) |
+| Dashboard whitelist | [oceanverify/dashboard.py](oceanverify/dashboard.py) |
 | Replay engine | [oceanverify/replay/](oceanverify/replay/) |
 | Signature envelope layer | [oceanverify/signatures/](oceanverify/signatures/) |
 | Project registry | [registry/projects.json](registry/projects.json) |
@@ -207,6 +212,31 @@ software-rule improvements; no physical model, parameter or control law was adde
 
 `create_run_manifest()` no longer has an implicit PASS default — the verdict must
 be passed in explicitly by the caller that ran the full gate.
+
+## V1.2.6 — analysis layers & dashboard whitelist
+
+Public method-layer interfaces only. No real project model, engineering
+parameter, calibration value, control rule, grid, time step, solver setting or
+private result is added.
+
+- **OVE-14 Uncertainty analysis** (`oceanverify/uncertainty/`): record fields
+  bind public references, declared assumptions and an explicit correlation
+  policy. Undeclared correlation yields `NOT_EVALUATED`; missing assumptions
+  and forbidden fields are rejected; adapter output is reduced to whitelisted
+  summary keys; reports start at `NOT_REVIEWED`.
+- **OVE-15 Convergence study** (`oceanverify/convergence/`): public level
+  results are compared by observable difference ratios under an explicit
+  threshold and classified as `CONVERGED`, `NOT_CONVERGED`,
+  `INSUFFICIENT_DATA`, `INCOMPARABLE` or `NOT_EVALUATED`. Numerical convergence
+  is not physical validity.
+- **OVE-16 Cross-model validation** (`oceanverify/cross_validation/`): only
+  public model references, versions, output digests and result classes are
+  compared. Independence is never assumed; shared sources and assumptions must
+  be disclosed. Agreement does not establish correctness and disagreement does
+  not select a correct model.
+- **OVE-18 Dashboard whitelist** (`oceanverify/dashboard.py`): a record has
+  exactly fourteen allowed fields; unknown keys are dropped, missing values
+  become `NOT_AVAILABLE`, and private or path-like values are excluded.
 
 ## V1.2.5 — independent replay & signature envelope
 
