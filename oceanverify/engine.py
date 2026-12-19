@@ -31,13 +31,23 @@ def validate_state(record: dict) -> list[str]:
     if outcome not in OUTCOMES:
         errors.append("invalid outcome")
     summary = record.get("test_summary", {})
+    # OVE-01: test-statistic consistency must hold for every record, not only PASS.
+    total = summary.get("total")
+    passed = summary.get("failed")
+    blocked = summary.get("blocked")
+    ok_count = summary.get("passed")
+    if all(isinstance(x, int) for x in (total, ok_count, passed, blocked)):
+        if total != ok_count + passed + blocked:
+            errors.append("test_summary total != passed + failed + blocked")
     if outcome == "PASS":
         if execution != "COMPLETED":
             errors.append("PASS requires execution_status=COMPLETED")
-        if summary.get("failed", 0) != 0:
+        if passed != 0:
             errors.append("PASS requires zero failed tests")
-        if summary.get("blocked", 0) != 0:
+        if blocked != 0:
             errors.append("PASS requires zero blocked tests")
+        if not isinstance(total, int) or not isinstance(ok_count, int) or ok_count != total:
+            errors.append("PASS requires passed == total")
         statuses = record.get("statuses", {})
         if statuses.get("evidence_status") != "COMPLETE":
             errors.append("PASS requires complete evidence")
@@ -61,12 +71,25 @@ def validate_ep_combination(record: dict) -> list[str]:
         for key in ("claim_ids", "requirement_ids", "model_ids", "test_ids", "evidence_ids"):
             if not trace.get(key):
                 errors.append(f"{e} requires non-empty traceability.{key}")
+    # OVE-02: maturity claims must be backed by the corresponding evidence *kind*.
+    # Only evidence categories are checked here; no physical parameter is inspected.
+    evidence_kinds = set(record.get("evidence_kinds", []))
+    if e in {"E2", "E3", "E4", "E5"} and "convergence" not in evidence_kinds:
+        errors.append(f"{e} requires convergence evidence")
+    if e in {"E3", "E4", "E5"} and "physical_check" not in evidence_kinds:
+        errors.append(f"{e} requires physical-check evidence")
+    if e in {"E4", "E5"}:
+        graph = record.get("traceability_graph")
+        if not isinstance(graph, dict) or not graph.get("edges"):
+            errors.append(f"{e} requires a directed traceability graph with edges")
     if e == "E5":
         review = record.get("independent_review")
         if not review or review.get("conclusion") != "ACCEPTED":
             errors.append("E5 requires accepted independent review")
         elif review.get("conflict_of_interest", True):
             errors.append("E5 reviewer must declare no conflict of interest")
+        if review and review.get("review_type") not in (None, "R3"):
+            errors.append("E5 requires R3 engineering review")
     return errors
 
 def validate_record(record: dict, schema_path: str | Path | None = None) -> list[str]:
@@ -107,9 +130,13 @@ def verify_evidence(base_dir: str | Path, evidence: list[dict]) -> list[str]:
 
 def create_run_manifest(project_id: str, run_id: str, source_commit: str,
                         test_summary: dict, artifacts: list[dict],
-                        outcome: str = "PASS") -> dict:
+                        outcome: str) -> dict:
+    """OVE-05: outcome is mandatory. No implicit PASS default;
+    the caller must pass the verdict computed by the full gate."""
     import platform
     from datetime import datetime, timezone
+    if outcome not in OUTCOMES:
+        raise ValueError(f"outcome must be one of {sorted(OUTCOMES)}")
     return {
         "schema_version": "1.2.0", "run_id": run_id, "project_id": project_id,
         "source_commit": source_commit,
