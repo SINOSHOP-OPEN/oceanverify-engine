@@ -29,6 +29,10 @@ and publishes.
 | Machine-readable schemas | [schemas/](schemas/) |
 | Python engine & CLI | [oceanverify/](oceanverify/) |
 | Adapter contract | [standards/adapter-contract.md](standards/adapter-contract.md) |
+| Independent replay contract | [standards/replay-contract.md](standards/replay-contract.md) |
+| Signature envelope contract | [standards/signature-envelope.md](standards/signature-envelope.md) |
+| Replay engine | [oceanverify/replay/](oceanverify/replay/) |
+| Signature envelope layer | [oceanverify/signatures/](oceanverify/signatures/) |
 | Project registry | [registry/projects.json](registry/projects.json) |
 | Release history | [standards/CHANGELOG.md](standards/CHANGELOG.md) |
 
@@ -203,6 +207,39 @@ software-rule improvements; no physical model, parameter or control law was adde
 
 `create_run_manifest()` no longer has an implicit PASS default — the verdict must
 be passed in explicitly by the caller that ran the full gate.
+
+## V1.2.5 — independent replay & signature envelope
+
+General software-rule and interface-contract work. No private key, project
+model, parameter or control rule is added to this repository.
+
+- **OVE-13 Independent replay** (`oceanverify/replay/`): a public replay
+  package binds public `inputs` and `expected_outputs` to SHA-256 digests of
+  their canonical JSON bytes. `execute_replay(adapter, package, environment)`
+  validates the package, requires a recorded environment, invokes a caller
+  supplied public adapter and returns a replay result. Modified inputs,
+  missing environment and adapter exceptions produce `BLOCKED`; adapter
+  exceptions are recorded by class name only. Outputs are compared by
+  `compare_exact` or `compare_with_policy` (EXACT or SELECTED_FIELDS) with
+  results `MATCH`, `MISMATCH` or `NOT_COMPARABLE`. No tolerance is accepted
+  and the comparator never returns PASS. `create_replay_record` builds a
+  public record with `review_status=NOT_REVIEWED`, `signature_status=NOT_SIGNED`
+  and an explicit limitations list.
+- **OVE-17 Signature envelope** (`oceanverify/signatures/`): a generic
+  envelope signs the canonical signing body (all fields except `signature`)
+  and records `scheme_kind` explicitly. `HMAC-SHA256` is provided by
+  `HmacSha256Provider` and labelled `SYMMETRIC_MAC` — a shared-key MAC, not a
+  public-key digital signature. Asymmetric schemes require a runtime provider
+  and verify as `BLOCKED` when none is available. A trust policy defines
+  allowed schemes, trusted identities, revocation of identities or keys and
+  an optional asymmetric requirement.
+- **Tests**: `tests/test_replay_signatures.py` covers the ten required
+  negative cases and positive paths using synthetic software-only fixtures.
+
+> A replay `MATCH` means the declared public outputs are reproducible in the
+> stated environment; a signature `VALID` means the signed bytes match the key.
+> Neither is proof of physical validity, structural safety or regulatory
+> compliance, and neither is an engineering acceptance certificate.
 
 ## V1.2.4 — engineering integrity & security hardening
 

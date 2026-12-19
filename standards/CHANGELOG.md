@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2.5 — 2026-12-19 (independent replay & signature envelope)
+- OVE-13: `oceanverify/replay/` adds a deterministic replay package contract,
+  canonical JSON hashing, an environment-recording runner, an exact /
+  selected-field comparator (MATCH, MISMATCH, NOT_COMPARABLE; no tolerance and
+  no PASS), and a public replay record that always starts at NOT_REVIEWED.
+  Modified inputs, missing environment, adapter exceptions, invalid policies
+  and private fields block or reject the replay; no project model is included.
+- OVE-17: `oceanverify/signatures/` adds a pluggable signature envelope with
+  explicit scheme kind. HMAC-SHA256 is built in and labelled SYMMETRIC_MAC; it
+  is not presented as a public-key digital signature. Asymmetric schemes need
+  a runtime provider and otherwise verify as BLOCKED. Trust policy checks
+  identity, revocation, allowed scheme, key id and asymmetric requirement.
+- Tests: `tests/test_replay_signatures.py` covers ten required negative cases
+  (modified input, output mismatch, missing environment, adapter exception,
+  invalid policy, modified payload, untrusted identity, revoked key, malformed
+  envelope, private fields in public report) plus positive paths.
+- All changes are general software-rule and interface-contract work; no private
+  key, real credential, project model, parameter or control rule is published.
+
 ## 1.2.4 — 2026-12-19 (engineering integrity & security hardening)
 - OVE-11: public gate G4 now detects GENERIC risk forms only (numeric+unit,
   percentage, angle, long-float, named-parameter assignment,配比/控制律/标定值
