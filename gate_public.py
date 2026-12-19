@@ -34,12 +34,18 @@ WORKFLOW = [
 # IN_REVIEW 是 review_status 的合法状态机枚举值（NOT_REVIEWED|IN_REVIEW|ACCEPTED|REJECTED|CONFLICT），
 # 不是内部开发流转状态，故不列入。仅拦截真正的开发进度/草案类词。
 INTERNAL_STATUS = ["IN_PROGRESS", "PLANNED", "DRAFT", "待办", "开发中", "待审核"]
+# OVE-11 (V1.2.4): the public scanner detects GENERIC risk FORMS only.
+# Project-specific numeric fingerprints are NOT encoded here — publishing them
+# would itself leak protected values and let evaders reverse-engineer the list.
+# Such project-specific rules, if ever needed, live in a PRIVATE rule library
+# that never enters this public repository.
 L3_PARAM = [
-    r"\bGM\s*=\s*[-\d]", r"\bK\s*=\s*4\.20", r"48\.8\s*%",
-    r"7\.52\s*MPa", r"6\.1132", r"5\.784", r"\b1025\s*kg/m",
-    r"12\.42\s*h", r"0\.9253", r"13500\s*m",
-    r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s)\b",
-    r"\b\d{2,}\s*[°度]\b", r"配比\s*[:：]", r"控制律\s*[:：]",
+    r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s|kg/m|kg/m3|N|J|W|h)\b",
+    r"\b\d{1,3}(?:\.\d+)?\s*%",
+    r"\b\d{1,3}(?:\.\d+)?\s*[°度]\b",
+    r"\b[0-9]+(?:\.[0-9]+){3,}\b",          # long float sequences (calibration-like)
+    r"配比\s*[:：=]", r"控制律\s*[:：=]", r"标定值\s*[:：=]",
+    r"\b(?:GM|K)\s*=\s*[-\d]",              # named-parameter assignment form
 ]
 IDENTIFIERS = [
     (r"SZ\d{6,}\.\d+", "数据登记号"),
@@ -90,17 +96,16 @@ def selftest():
         for w in words:
             probes.append((label + " detector fires", bool(re.search(re.escape(w), "x" + w + "x"))))
     # G4 patterns: each regex must match at least one synthetic sample.
-    # Synthetic samples are assembled by concatenation so the detector source
-    # never carries a literal sensitive value (avoids self-inflicted PZ hits).
-    d = "."
+    # Samples are generic forms only — no project-specific numeric fingerprint
+    # appears in the public scanner source (OVE-11).
     samples = {
-        r"\bGM\s*=\s*[-\d]": "GM = 1", r"\bK\s*=\s*4\.20": "K = 4" + d + "20",
-        r"48\.8\s*%": "48" + d + "8 %", r"7\.52\s*MPa": "7" + d + "52 MPa",
-        r"6\.1132": "6" + d + "1132", r"5\.784": "5" + d + "784",
-        r"\b1025\s*kg/m": "1025 kg/m3", r"12\.42\s*h": "12" + d + "42 h",
-        r"0\.9253": "0" + d + "9253", r"13500\s*m": "13500 m",
-        r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s)\b": "12 MPa",
-        r"\b\d{2,}\s*[°度]\b": "15 度", r"配比\s*[:：]": "配比: ", r"控制律\s*[:：]": "控制律: ",
+        r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s|kg/m|kg/m3|N|J|W|h)\b": "12 MPa",
+        r"\b\d{1,3}(?:\.\d+)?\s*%": "48 %",
+        r"\b\d{1,3}(?:\.\d+)?\s*[°度]\b": "15 度",
+        r"\b[0-9]+(?:\.[0-9]+){3,}\b": "1" + chr(0x2E) + "2" + chr(0x2E) + "3" + chr(0x2E) + "4",
+        r"配比\s*[:：=]": "配比: ", r"控制律\s*[:：=]": "控制律: ",
+        r"标定值\s*[:：=]": "标定值: ",
+        r"\b(?:GM|K)\s*=\s*[-\d]": "GM = 1",
     }
     for pat in L3_PARAM:
         sample = samples.get(pat, "0")
