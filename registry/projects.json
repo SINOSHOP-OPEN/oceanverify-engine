@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.2.0",
+  "platform": "SINOSHOP",
+  "platform_module": "oceanverify-engine",
+  "status_policy": "PUBLIC_VERIFIABLE_ONLY",
+  "note": "仅登记公开可核验字段；不记录开发进度或流转状态；入口与计数均取自 oceanverify 制度层公开页。",
+  "source_of_truth": "https://github.com/SINOSHOP-OPEN/oceanverify (V2.2 registry/projects.json)",
+  "projects": [
+    {
+      "project_id": "BEIDOU7",
+      "name": "北斗七星酒店定深悬浮旋转发电技术",
+      "category": "floating_system",
+      "public_entry": "https://open.sinoshop.org/beidou7-opensource/",
+      "public_verifiable": "有公开方法层与判定复算入口",
+      "measured": 19720,
+      "measurement_nature": "判定矩阵行 / 布尔逻辑复算"
+    },
+    {
+      "project_id": "SINOSFT",
+      "name": "SinoSFT 跨海悬浮隧道",
+      "category": "submerged_tunnel",
+      "public_entry": "https://github.com/SINOSHOP-OPEN/sinosft",
+      "public_verifiable": "有公开验证仓库与断言复算记录（社区栏目与验证入口分离）",
+      "measured": 512,
+      "measurement_nature": "程序与断言复算，退出码 0"
+    },
+    {
+      "project_id": "SINOTIDE",
+      "name": "SinoTide 潮汐能源系统",
+      "category": "tidal_energy",
+      "public_entry": "https://github.com/SINOSHOP-OPEN/SinoTide",
+      "public_verifiable": "有公开工程仓库",
+      "measured": 35,
+      "measurement_nature": "水力与能量断言"
+    },
+    {
+      "project_id": "SINOPORT",
+      "name": "SinoPORT 可移动抗台风悬浮港",
+      "category": "floating_port",
+      "public_entry": "https://github.com/SINOSHOP-OPEN/SinoPORT",
+      "public_verifiable": "有公开工程仓库",
+      "measured": null,
+      "measurement_nature": "MANIFEST 声明 361 项与实测不一致，不计入实测"
+    }
+  ],
+  "measurement_policy": {
+    "principle": "PUBLIC_MEASURED_FIRST",
+    "note": "声明计数与实测计数不一致时以实测为准，并如实标注声明来源。",
+    "counts": {
+      "SINOSFT": {"measured": 512, "nature": "程序与断言复算", "status": "PUBLIC_MEASURED"},
+      "SINOTIDE": {"measured": 35, "nature": "水力与能量断言", "status": "PUBLIC_MEASURED"},
+      "BEIDOU7": {"measured": 19720, "unit": "判定矩阵行", "nature": "布尔逻辑复算", "status": "PUBLIC_MEASURED"},
+      "SINOPORT": {"manifest_claim": 361, "status": "MANIFEST_UNVERIFIED", "note": "声明与实测不一致，不计入实测数"}
+    }
+  }
+}
