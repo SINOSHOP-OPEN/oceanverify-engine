@@ -155,7 +155,7 @@ def compute_outcome(record: dict, *, schema_path: str | Path | None = None,
     else:
         outcome = declared if declared in OUTCOMES else "REVIEW_REQUIRED"
     decision = {
-        "schema_version": "1.2.3", "outcome": outcome,
+        "schema_version": "1.2.4", "outcome": outcome,
         "computed_by": "compute_outcome", "channels": channels,
         "blocking_channels": sorted(blocking),
     }
@@ -170,7 +170,14 @@ def create_run_manifest(project_id: str, run_id: str, source_commit: str,
                         test_summary: dict, artifacts: list[dict],
                         outcome: str, decision: dict | None = None) -> dict:
     """Create a run manifest. PASS is only recordable with a matching computed
-    decision from compute_outcome(); the manifest records, never endorses."""
+    decision from compute_outcome(); the manifest records, never endorses.
+
+    OVE-07: the ``outcome`` parameter is deprecated for new callers. Preferred
+    path is to pass the decision from compute_outcome() and let the verdict be
+    derived from it. Migration target: a future release will make ``decision``
+    the sole verdict source. Kept here for backward compatibility of existing
+    non-PASS records.
+    """
     import platform
     from datetime import datetime, timezone
     if outcome not in OUTCOMES:
@@ -181,7 +188,7 @@ def create_run_manifest(project_id: str, run_id: str, source_commit: str,
         if decision.get("outcome") != "PASS":
             raise ValueError("decision outcome disagrees with manifest outcome")
     return {
-        "schema_version": "1.2.3", "run_id": run_id, "project_id": project_id,
+        "schema_version": "1.2.4", "run_id": run_id, "project_id": project_id,
         "source_commit": source_commit,
         "runtime": {"python_version": platform.python_version(), "platform": platform.platform()},
         "test_summary": test_summary, "execution_status": "COMPLETED",
