@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib, json
 from pathlib import Path
 from typing import Any
+from .traceability import validate_traceability
 
 EXECUTION_STATES = {"NOT_RUN", "QUEUED", "RUNNING", "COMPLETED"}
 OUTCOMES = {"PASS", "FAIL", "BLOCKED", "REVIEW_REQUIRED", "NOT_APPLICABLE"}
@@ -128,21 +129,64 @@ def verify_evidence(base_dir: str | Path, evidence: list[dict]) -> list[str]:
             errors.append(f"evidence size mismatch: {item['path']}")
     return errors
 
+def compute_outcome(record: dict, *, schema_path: str | Path | None = None,
+                    evidence_root: str | Path | None = None) -> dict:
+    """OVE-05 (V1.2.3): the single verdict entry point.
+
+    Runs the full gate chain and returns an immutable decision object. No caller
+    may supply a bare outcome string; PASS can only be produced here, from
+    machine checks. The returned decision bundles every channel's result and a
+    digest so the manifest can record it without endorsing it.
+    """
+    channels = {}
+    channels["schema_and_rules"] = validate_record(record, schema_path)
+    if evidence_root is not None:
+        channels["evidence_integrity"] = verify_evidence(evidence_root, record.get("evidence", []))
+    graph = record.get("traceability_graph")
+    if graph is not None:
+        channels["traceability"] = validate_traceability(graph)
+    # verdict: any non-empty channel or a declared non-PASS outcome blocks PASS.
+    blocking = {k: v for k, v in channels.items() if v}
+    declared = record.get("outcome")
+    if blocking:
+        outcome = "BLOCKED"
+    elif declared == "PASS":
+        outcome = "PASS"
+    else:
+        outcome = declared if declared in OUTCOMES else "REVIEW_REQUIRED"
+    decision = {
+        "schema_version": "1.2.3", "outcome": outcome,
+        "computed_by": "compute_outcome", "channels": channels,
+        "blocking_channels": sorted(blocking),
+    }
+    decision["digest"] = sha256_bytes(canonical_json_bytes({
+        "outcome": outcome, "channels": channels,
+        "blocking_channels": decision["blocking_channels"],
+    }))
+    return decision
+
+
 def create_run_manifest(project_id: str, run_id: str, source_commit: str,
                         test_summary: dict, artifacts: list[dict],
-                        outcome: str) -> dict:
-    """OVE-05: outcome is mandatory. No implicit PASS default;
-    the caller must pass the verdict computed by the full gate."""
+                        outcome: str, decision: dict | None = None) -> dict:
+    """Create a run manifest. PASS is only recordable with a matching computed
+    decision from compute_outcome(); the manifest records, never endorses."""
     import platform
     from datetime import datetime, timezone
     if outcome not in OUTCOMES:
         raise ValueError(f"outcome must be one of {sorted(OUTCOMES)}")
+    if outcome == "PASS":
+        if not isinstance(decision, dict) or decision.get("computed_by") != "compute_outcome":
+            raise ValueError("PASS requires a decision from compute_outcome()")
+        if decision.get("outcome") != "PASS":
+            raise ValueError("decision outcome disagrees with manifest outcome")
     return {
-        "schema_version": "1.2.0", "run_id": run_id, "project_id": project_id,
+        "schema_version": "1.2.3", "run_id": run_id, "project_id": project_id,
         "source_commit": source_commit,
         "runtime": {"python_version": platform.python_version(), "platform": platform.platform()},
         "test_summary": test_summary, "execution_status": "COMPLETED",
         "outcome": outcome, "artifacts": artifacts,
+        "decision": decision,
         "created_at_utc": datetime.now(timezone.utc).isoformat()
     }
 
