@@ -23,10 +23,12 @@ REPORT_FIELDS = (
 )
 CLASSIFICATIONS = {"AGREE", "DISAGREE", "NOT_COMPARABLE", "NOT_EVALUATED"}
 DISCLAIMER = (
-    "Agreement between models does not establish that either model is correct.",
-    "Disagreement does not select either model as correct; adjudication requires separate independent evidence.",
-    "Independence is never assumed: shared data sources and shared assumptions are disclosed explicitly.",
-    "Review status is NOT_REVIEWED until a separate independent review record exists.",
+    "AGREE and DISAGREE are comparison results only. Agreement between models does not establish "
+    "that either model is correct, and disagreement does not select either model as correct.",
+    "Independence is never assumed: when shared data sources or common assumptions are not "
+    "explicitly disclosed, the models must not be described as independent.",
+    "Adjudication requires separate independent evidence; review status is NOT_REVIEWED until a "
+    "separate independent review record exists.",
 )
 
 

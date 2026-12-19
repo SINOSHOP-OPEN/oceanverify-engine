@@ -39,7 +39,7 @@ def _package():
         "package_id": "PKG-DEMO-01",
         "project_id": "OV-DEMO",
         "source_commit": "0123456789abcdef",
-        "engine_version": "1.2.7",
+        "engine_version": "1.2.8",
         "inputs": inputs,
         "input_digest": calculate_digest(canonicalize(inputs)),
         "expected_outputs": expected,
@@ -153,30 +153,30 @@ def test_manifest_links_modules_and_rejects_private_or_duplicates():
         {"module_id": "OVE-18", "record_id": "R-18", "record_digest": "f" * 64,
          "source_commit": "0123456789abcdef", "review_status": "NOT_REVIEWED"},
     ]
-    manifest = create_evidence_manifest("1.2.7", entries)
+    manifest = create_evidence_manifest("1.2.8", entries)
     validate_evidence_manifest(manifest)
     assert manifest["review_status"] == "NOT_REVIEWED"
 
     dup = copy.deepcopy(entries)
     dup[1]["record_id"] = "R-13"
     with pytest.raises(ManifestError):
-        create_evidence_manifest("1.2.7", dup)
+        create_evidence_manifest("1.2.8", dup)
 
     bad_status = copy.deepcopy(entries)
     bad_status[0]["review_status"] = "ACCEPTED"
     with pytest.raises(ManifestError):
-        create_evidence_manifest("1.2.7", bad_status)
+        create_evidence_manifest("1.2.8", bad_status)
 
     private = copy.deepcopy(entries)
     private[0]["private_payload"] = "synthetic"
     with pytest.raises(ManifestError):
-        create_evidence_manifest("1.2.7", private)
+        create_evidence_manifest("1.2.8", private)
 
 
 def test_dashboard_missing_source_fields_not_available():
-    record = build_dashboard_record({"VERSION": "1.2.7", "ci_status": "success"})
+    record = build_dashboard_record({"VERSION": "1.2.8", "ci_status": "success"})
     validate_dashboard_record(record)
-    assert record["VERSION"] == "1.2.7"
+    assert record["VERSION"] == "1.2.8"
     assert record["source_commit"] == NOT_AVAILABLE
     assert record["artifact_sha256"] == NOT_AVAILABLE
     assert record["checked_at"] == NOT_AVAILABLE
@@ -189,10 +189,11 @@ def test_dashboard_missing_source_fields_not_available():
 
 def test_cli_dashboard_and_error_json(capsys, tmp_path):
     readings = tmp_path / "readings.json"
-    readings.write_text(json.dumps({"VERSION": "1.2.7", "private_model": {"x": 1}}), encoding="utf-8")
+    readings.write_text(json.dumps({"VERSION": "1.2.8", "private_model": {"x": 1}}), encoding="utf-8")
     assert cli_main(["dashboard-validate", "--readings", str(readings)]) == 0
     data = json.loads(capsys.readouterr().out)
-    assert data["VERSION"] == "1.2.7" and "private_model" not in data
+    assert data["ok"] is True and data["exit_code"] == 0
+    assert data["result"]["VERSION"] == "1.2.8" and "private_model" not in data["result"]
 
     bad_results = tmp_path / "results.json"
     bad_results.write_text("[]", encoding="utf-8")
@@ -201,9 +202,10 @@ def test_cli_dashboard_and_error_json(capsys, tmp_path):
     bad_record = tmp_path / "record.json"
     bad_record.write_text("{}", encoding="utf-8")
     assert cli_main(["convergence", "--record", str(bad_record),
-                     "--results", str(bad_results), "--policy", str(bad_policy)]) == 1
+                     "--results", str(bad_results), "--policy", str(bad_policy)]) == 2
     err = json.loads(capsys.readouterr().out)
-    assert err["exit_code"] == 1 and err["error_type"] == "ConvergenceContractError"
+    assert err["exit_code"] == 2 and err["error_class"] == "CONTRACT_ERROR"
+    assert "ConvergenceContractError" in err["error_detail"]
 
 
 def test_cli_replay_and_signature_json(capsys, tmp_path, monkeypatch):
@@ -222,8 +224,9 @@ def test_cli_replay_and_signature_json(capsys, tmp_path, monkeypatch):
     assert cli_main(["replay", "--package", str(pkg), "--environment", str(env),
                      "--adapter", "synthetic_adapter:execute"]) == 0
     data = json.loads(capsys.readouterr().out)
-    assert data["record"]["comparison"] == "MATCH"
-    assert data["record"]["review_status"] == "NOT_REVIEWED"
+    assert data["ok"] is True
+    assert data["result"]["record"]["comparison"] == "MATCH"
+    assert data["result"]["record"]["review_status"] == "NOT_REVIEWED"
 
     provider = HmacSha256Provider({KEY_ID: KEY})
     payload = b'{"label":"ok","total":6}'
@@ -236,13 +239,16 @@ def test_cli_replay_and_signature_json(capsys, tmp_path, monkeypatch):
     assert cli_main(["verify-signature", "--envelope", str(env_file),
                      "--key-hex", KEY_HEX, "--payload", str(payload_file)]) == 0
     good = json.loads(capsys.readouterr().out)
-    assert good["status"] == "VALID"
+    assert good["ok"] is True and good["result"]["status"] == "VALID"
 
     payload_file.write_bytes(payload + b"!")
     assert cli_main(["verify-signature", "--envelope", str(env_file),
                      "--key-hex", KEY_HEX, "--payload", str(payload_file)]) == 1
     bad = json.loads(capsys.readouterr().out)
-    assert bad["status"] == "INVALID" and bad["reason"] == "PAYLOAD_DIGEST_MISMATCH"
+    assert bad["ok"] is False and bad["exit_code"] == 1
+    assert bad["error_class"] == "DOMAIN_STATUS_NOT_OK"
+    assert bad["result"]["status"] == "INVALID"
+    assert bad["result"]["reason"] == "PAYLOAD_DIGEST_MISMATCH"
 
 
 def test_cli_uncertainty_convergence_cross_validate(capsys, tmp_path, monkeypatch):
@@ -266,8 +272,8 @@ def test_cli_uncertainty_convergence_cross_validate(capsys, tmp_path, monkeypatc
     assert cli_main(["uncertainty", "--record", str(unc_file),
                      "--adapter", "synthetic_unc:analyze"]) == 0
     unc_out = json.loads(capsys.readouterr().out)
-    assert unc_out["report"]["report_type"] == "UNCERTAINTY_ANALYSIS"
-    assert unc_out["report"]["review_status"] == "NOT_REVIEWED"
+    assert unc_out["result"]["report"]["report_type"] == "UNCERTAINTY_ANALYSIS"
+    assert unc_out["result"]["report"]["review_status"] == "NOT_REVIEWED"
 
     conv_record = {
         "study_id": "CV-DEMO-01", "schema_version": "1.0",
@@ -292,7 +298,7 @@ def test_cli_uncertainty_convergence_cross_validate(capsys, tmp_path, monkeypatc
                      "--results", str(tmp_path / "cres.json"),
                      "--policy", str(tmp_path / "cpol.json")]) == 0
     conv_out = json.loads(capsys.readouterr().out)
-    assert conv_out["classification"] == "CONVERGED"
+    assert conv_out["result"]["classification"] == "CONVERGED"
 
     pair_record = {
         "comparison_id": "XV-DEMO-01", "schema_version": "1.0",
@@ -312,5 +318,5 @@ def test_cli_uncertainty_convergence_cross_validate(capsys, tmp_path, monkeypatc
                      "--model-a", str(tmp_path / "ma.json"),
                      "--model-b", str(tmp_path / "mb.json")]) == 0
     xv_out = json.loads(capsys.readouterr().out)
-    assert xv_out["classification"]["classification"] == "AGREE"
-    assert xv_out["report"]["review_status"] == "NOT_REVIEWED"
+    assert xv_out["result"]["classification"]["classification"] == "AGREE"
+    assert xv_out["result"]["report"]["review_status"] == "NOT_REVIEWED"

@@ -37,6 +37,8 @@ and publishes.
 | Cross-model validation | [oceanverify/cross_validation/](oceanverify/cross_validation/) |
 | Dashboard whitelist | [oceanverify/dashboard.py](oceanverify/dashboard.py) |
 | Integration & manifest contract | [standards/integration-manifest.md](standards/integration-manifest.md) |
+| Public audit & evidence assurance (V1.2.8) | [standards/public-audit.md](standards/public-audit.md) |
+| Capability registry (six public modules) | [registry/capabilities.json](registry/capabilities.json) |
 | Replay engine | [oceanverify/replay/](oceanverify/replay/) |
 | Signature envelope layer | [oceanverify/signatures/](oceanverify/signatures/) |
 | Project registry | [registry/projects.json](registry/projects.json) |
@@ -213,6 +215,53 @@ software-rule improvements; no physical model, parameter or control law was adde
 
 `create_run_manifest()` no longer has an implicit PASS default — the verdict must
 be passed in explicitly by the caller that ran the full gate.
+
+## V1.2.8 — independent audit & evidence assurance
+
+Feature freeze: this release adds no new analysis algorithm and no new OVE
+module. It makes the existing six capabilities auditable and repeatable.
+
+- **Audit toolkit** (`oceanverify/audit.py`): checks R6-01 signature
+  terminology (`HMAC-SHA256` stays `SYMMETRIC_MAC`, never described as a
+  digital signature), R6-02 evidence-chain linkage (replay record digest,
+  envelope payload digest, manifest entry, source commit and engine version),
+  R6-03 CLI envelope consistency, R6-04 remote tarball replay provenance and
+  R6-05 capability/version consistency. Every status is computed at run time
+  (`AUDIT_PASS`, `AUDIT_FAIL` or `NOT_AVAILABLE`); a missing file is never
+  reported as a pass.
+- **Evidence-chain audit**: `audit_evidence_chain(bundle, manifest, ...)`
+  returns `COMPLETE`, `INCOMPLETE` or `MISMATCH` with link flags and findings.
+  A replay `MATCH` still never becomes an engineering PASS; a failed or
+  withheld signature keeps `evidence_trust_display=NOT_TRUSTED`.
+- **Uniform CLI envelope**: every subcommand now prints one JSON object with
+  `cli_schema_version`, `command`, `ok`, `exit_code`, `error_class`,
+  `error_detail`, `missing` and `result`. Exit codes: 0 ok, 1 domain status not
+  ok, 2 contract/input/usage error, 3 audit incomplete. New subcommand:
+  `audit --root . --output FILE`.
+- **Remote replay hardening** (`.github/workflows/remote-replay.yml`):
+  downloads the tarball of the exact pushed commit, records its SHA-256,
+  extracts into a clean `remote` directory, asserts no `.git` directory, checks
+  the imported package resolves inside the extracted tree, installs with
+  `--no-cache-dir`, then runs pytest, the public gate, the version gate and the
+  public audit. There is no workspace checkout step and no dependency cache.
+- **Capability registry** (`registry/capabilities.json`): the six public
+  modules with source path, interface document, test path, verification scope
+  and a boundary statement each.
+- **Boundary statements**: OVE-14 output is a method-layer record only and
+  does not quantify real engineering uncertainty; OVE-15 numeric convergence is
+  not model correctness or structural safety; OVE-16 `AGREE`/`DISAGREE` never
+  selects a correct model and undisclosed shared sources or assumptions forbid
+  an independence claim; OVE-18 `source_commit` and `checked_at` are declared
+  snapshots and unreviewed logs are not displayed.
+- **Tests**: `tests/test_v128_audit.py` covers the evidence-chain audit,
+  tampered records, invalid signatures, cross-version links, missing manifest
+  entries, capability/version mismatches, workflow provenance mutations and the
+  CLI envelope/exit-code matrix using synthetic fixtures only.
+
+> CI success and an audit `AUDIT_PASS` mean the listed software checks executed
+> and passed. They are not an engineering verification pass, not a third-party
+> audit opinion, and not evidence of physical validity, structural safety or
+> regulatory compliance.
 
 ## V1.2.7 — integration, CLI and release assurance
 

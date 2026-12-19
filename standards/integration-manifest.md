@@ -29,8 +29,18 @@ signature envelope.
 
 ## CLI subcommands
 
-All new subcommands print JSON. Errors are printed as a JSON object with
-`error`, `error_type` and `exit_code`, and the process returns non-zero.
+Every subcommand prints exactly one JSON envelope with the keys
+`cli_schema_version`, `command`, `ok`, `exit_code`, `error_class`,
+`error_detail`, `missing` and `result`. Errors never masquerade as success:
+`ok` is true only when `exit_code` is 0, and the process exit code equals the
+`exit_code` field.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | command completed with an ok domain status |
+| 1 | domain status not ok (`INVALID` signature, `BLOCKED` replay, validation errors, failed audit) |
+| 2 | contract, input or usage error (`CONTRACT_ERROR`, `INPUT_UNAVAILABLE`, `USAGE_ERROR`, `INTERNAL_ERROR`) |
+| 3 | audit incomplete: no failed check but at least one check `NOT_AVAILABLE` |
 
 | Command | Purpose |
 |---|---|
@@ -41,8 +51,11 @@ All new subcommands print JSON. Errors are printed as a JSON object with
 | `cross-validate --record REC --model-a A --model-b B` | compare public model summaries and report |
 | `dashboard-validate --readings READINGS` | build and validate a dashboard whitelist record |
 | `manifest --entries ENTRIES` | build an evidence manifest |
+| `audit [--root DIR] [--output FILE]` | run the R6-01..R6-05 public audit checks and print the report |
 
-`validate` and `demo-run` keep their previous behaviour.
+`validate` and `demo-run` use the same envelope as all other subcommands.
+Classification results such as `NOT_CONVERGED` or `DISAGREE` are comparison
+outcomes, not command errors, and are returned with exit code 0.
 
 ## Evidence manifest
 

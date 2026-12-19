@@ -1,0 +1,267 @@
+{
+  "audit_schema_version": "1.0",
+  "audit_type": "PUBLIC_REPOSITORY_SELF_AUDIT",
+  "boundary_statement": "An audit check result states that a listed software check executed with the recorded result. It is not an engineering PASS, not a physical validation and not an acceptance certificate.",
+  "checks": [
+    {
+      "check_id": "R6-01",
+      "detail": "",
+      "evidence": {
+        "builtin_scheme_map_ok": true,
+        "docs_declare_symmetric_mac": true,
+        "docs_deny_digital_signature_claim": true,
+        "hmac_provider_kind": "SYMMETRIC_MAC",
+        "misleading_claims": [],
+        "scheme_kinds_ok": true
+      },
+      "status": "AUDIT_PASS",
+      "title": "signature terminology boundary (SYMMETRIC_MAC vs ASYMMETRIC_SIGNATURE)"
+    },
+    {
+      "check_id": "R6-02",
+      "detail": "",
+      "evidence": {
+        "digest_binding_tokens_ok": true,
+        "doc_tokens_ok": true,
+        "integration_sha256": "fd3dd430f55647c77bbec4b29f461a9a47a5b09e31f222ba8c386d74819aac01",
+        "manifest_binding_tokens_ok": true,
+        "manifest_sha256": "d981702a8374f457f5f8c5aa3e544d12b1ffb5ff99d6dd40701b1af9edf0a9a3",
+        "required_symbols_ok": true,
+        "withheld_display_tokens_ok": true
+      },
+      "status": "AUDIT_PASS",
+      "title": "evidence-chain linkage and cross-version protection"
+    },
+    {
+      "check_id": "R6-03",
+      "detail": "",
+      "evidence": {
+        "envelope_fields": [
+          "cli_schema_version",
+          "command",
+          "ok",
+          "exit_code",
+          "error_class",
+          "error_detail",
+          "missing",
+          "result"
+        ],
+        "rows": [
+          {
+            "case": "success",
+            "command": "replay",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "verify-signature",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "uncertainty",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "convergence",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "cross-validate",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "dashboard-validate",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "manifest",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "domain_negative",
+            "command": "verify-signature",
+            "envelope_keys_ok": true,
+            "error_class": "DOMAIN_STATUS_NOT_OK",
+            "exit_code": 1,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "contract_error",
+            "command": "convergence",
+            "envelope_keys_ok": true,
+            "error_class": "CONTRACT_ERROR",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "input_unavailable",
+            "command": "uncertainty",
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "missing_lists_path": true,
+            "ok_matches_exit": true
+          }
+        ]
+      },
+      "status": "AUDIT_PASS",
+      "title": "CLI JSON envelope, error class and exit-code consistency"
+    },
+    {
+      "check_id": "R6-04",
+      "detail": "",
+      "evidence": {
+        "checks": {
+          "clean_extract_dir": true,
+          "exact_sha_tarball": true,
+          "import_origin_guard": true,
+          "no_actions_cache": true,
+          "no_git_dir_required": true,
+          "no_pip_cache": true,
+          "no_repo_checkout": true,
+          "runs_inside_extracted_tree": true,
+          "runs_public_audit": true,
+          "runs_public_gate": true,
+          "runs_pytest": true,
+          "runs_version_gate": true,
+          "tarball_digest_recorded": true,
+          "triggers_on_push": true
+        },
+        "workflow_sha256": "141edae1bbe2d3d9a61aabd6d99b5bb058c79e72a338f4da80c76f407525b8b2"
+      },
+      "status": "AUDIT_PASS",
+      "title": "remote tarball replay provenance"
+    },
+    {
+      "check_id": "R6-05",
+      "detail": "",
+      "evidence": {
+        "capability_rows": [
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-13",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-17",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-14",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-15",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-16",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-18",
+            "source_exists": true,
+            "test_exists": true
+          }
+        ],
+        "registry_ok": true,
+        "registry_sha256": "5ea7c4cc39243c5ec7bf25886bcf7d7889139d7bd572ef7bd93e2a27e3a708e5",
+        "version": "1.2.8",
+        "version_checks": {
+          "changelog_top_matches": true,
+          "package_matches": true,
+          "pyproject_matches": true,
+          "readme_declares_version": true
+        }
+      },
+      "status": "AUDIT_PASS",
+      "title": "six capability entries and release version consistency"
+    }
+  ],
+  "engine_version": "1.2.8",
+  "limitations": [
+    "This audit is executed by repository scripts and is repeatable by any third party; it is not a third-party audit opinion and not a certification.",
+    "Checks cover evidence-chain linkage, terminology, CLI contract consistency, workflow provenance and version/path consistency in the public tree only.",
+    "An audit status describes software and evidence-record properties; it does not establish physical validity, structural safety or regulatory compliance."
+  ],
+  "ok": true,
+  "review_status": "NOT_REVIEWED",
+  "summary": {
+    "failed": 0,
+    "not_available": 0,
+    "passed": 5,
+    "total": 5
+  }
+}

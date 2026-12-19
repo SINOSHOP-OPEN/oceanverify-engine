@@ -185,6 +185,50 @@ def main():
     ck("G8 声明无物理模型", "No physical model is attached" in readme)
     ck("G8 PASS 范围标签", "not an engineering acceptance certificate" in readme)
 
+    # V1.2.8 G9/G10: capability registry, public audit standard and CLI envelope.
+    try:
+        cap = json.loads(texts["registry/capabilities.json"])
+        caps = cap.get("capabilities", [])
+        ck("G9 六项能力登记齐全",
+           [c.get("module_id") for c in caps] == ["OVE-13", "OVE-17", "OVE-14", "OVE-15", "OVE-16", "OVE-18"],
+           str([c.get("module_id") for c in caps]))
+        ver_text = open(os.path.join(BASE, "VERSION"), encoding="utf-8").read().strip()
+        ck("G9 能力登记版本一致", cap.get("engine_version") == ver_text,
+           str(cap.get("engine_version")))
+        cap_fields = ("source_path", "doc_path", "test_path")
+        ck("G9 能力源码/文档/测试路径存在",
+           all(os.path.exists(os.path.join(BASE, str(c.get(f, "")))) for c in caps for f in cap_fields))
+        ck("G9 每项能力含范围与边界声明",
+           all(c.get("verification_scope") and c.get("boundary_statement") for c in caps))
+    except Exception as exc:
+        ck("G9 能力登记解析", False, str(exc))
+    audit_doc = " ".join(texts.get("standards/public-audit.md", "").split())
+    ck("G9 公开审计标准 R6-01..R6-05",
+       all(x in audit_doc for x in ["R6-01", "R6-02", "R6-03", "R6-04", "R6-05",
+                                    "NOT_AVAILABLE", "not an engineering PASS"]))
+    try:
+        rep = json.loads(texts["reports/public_audit_v1.2.8.json"])
+        ck("G9 公开审计报告实跑落盘 5/5",
+           rep.get("summary", {}).get("total") == 5
+           and rep.get("summary", {}).get("passed") == 5
+           and rep.get("summary", {}).get("failed") == 0
+           and rep.get("ok") is True and rep.get("review_status") == "NOT_REVIEWED",
+           str(rep.get("summary")))
+    except Exception as exc:
+        ck("G9 公开审计报告解析", False, str(exc))
+    cli_src = texts.get("oceanverify/cli.py", "")
+    ck("G10 CLI 统一 JSON 信封字段",
+       all(x in cli_src for x in ["cli_schema_version", "error_class", "exit_code",
+                                  "ENVELOPE_FIELDS", "INPUT_UNAVAILABLE"]))
+    ck("G10 CLI 审计子命令", "_cmd_audit" in cli_src and '"audit"' in cli_src)
+    wf = texts.get(".github/workflows/remote-replay.yml", "")
+    ck("G10 远端复跑精确提交 tarball 与摘要",
+       "tarball/" in wf and "github.sha" in wf and "sha256sum" in wf
+       and "actions/checkout" not in wf and "actions/cache" not in wf)
+    ck("G10 审计源码存在且检查编号齐全",
+       all(x in texts.get("oceanverify/audit.py", "")
+           for x in ["AUDIT_PASS", "AUDIT_FAIL", "CROSS_VERSION_LINK", "audit_evidence_chain"]))
+
     passed = sum(1 for _, ok, _ in results if ok)
     print("PASS=%d/%d" % (passed, len(results)))
     for name, ok, info in results:

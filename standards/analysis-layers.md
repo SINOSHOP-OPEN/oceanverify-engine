@@ -89,3 +89,19 @@ displayed. Private model inputs/outputs, engineering parameters, calibration
 values, control rules, internal paths, keys, raw logs, internal workflow states
 and unmeasured statistics are excluded. The dashboard record has exactly the
 fourteen whitelisted fields and no verdict field.
+
+## Boundary declarations added in V1.2.8
+
+- **OVE-14**: the output is a method-layer analysis record only. It does not
+  quantify real engineering uncertainty; undeclared correlation still returns
+  `NOT_EVALUATED` and never invokes the adapter.
+- **OVE-15**: meeting the declared numeric convergence criterion does not mean
+  the model is physically correct, does not mean the structure is safe and does
+  not establish regulatory compliance.
+- **OVE-16**: `AGREE` and `DISAGREE` are comparison results only and are never
+  rewritten as a model being correct or wrong. When shared data sources or
+  common assumptions are not explicitly disclosed, the models must not be
+  described as independent.
+- **OVE-18**: `source_commit` and `checked_at` are declared snapshot fields;
+  missing values show `NOT_AVAILABLE` and freshness is never asserted by the
+  record itself. Unreviewed run logs are not displayed.

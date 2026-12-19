@@ -26,6 +26,10 @@ jobs:
         run: python gate_public.py
       - name: Version consistency gate
         run: python verify_version.py
+      - name: Public audit self-check (R6-01..R6-05)
+        run: |
+          python -m oceanverify.cli audit --root . --output public-audit.json > audit-envelope.json
+          python -c "import json; d = json.load(open('public-audit.json')); print(d['summary']); assert d['ok'] is True"
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4, SHA-pinned

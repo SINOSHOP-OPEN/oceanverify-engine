@@ -1,28 +1,117 @@
+"""OceanVerify CLI (V1.2.8) — one JSON envelope for every subcommand.
+
+Each invocation prints exactly one JSON object with the fields
+``cli_schema_version, command, ok, exit_code, error_class, error_detail,
+missing, result``. Missing data is reported as an empty result or an explicit
+``missing`` list; no placeholder success is printed.
+
+Exit codes:
+0  command completed with an ok domain status
+1  domain status not ok (INVALID signature, BLOCKED replay, validation errors, audit failed)
+2  contract, input or usage error (error class names the category)
+3  audit incomplete: no failed check but at least one check NOT_AVAILABLE
+"""
 from __future__ import annotations
-import argparse, importlib, json, sys
+
+import argparse
+import importlib
+import json
+import sys
 from pathlib import Path
-from .engine import validate_record, verify_evidence, compute_outcome, create_run_manifest, build_artifact_entry
+
+CLI_SCHEMA_VERSION = "1.0"
+EXIT_OK = 0
+EXIT_DOMAIN_STATUS_NOT_OK = 1
+EXIT_CONTRACT_ERROR = 2
+EXIT_AUDIT_INCOMPLETE = 3
+ENVELOPE_FIELDS = (
+    "cli_schema_version",
+    "command",
+    "ok",
+    "exit_code",
+    "error_class",
+    "error_detail",
+    "missing",
+    "result",
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "schemas" / "verification.schema.json"
+
+
+class CLIUsageError(ValueError):
+    """Raised when command-line arguments are invalid."""
+
+
+class CLIInputError(ValueError):
+    """Raised when a referenced input file is unavailable or not valid JSON."""
+
+    def __init__(self, message: str, missing=()):
+        super().__init__(message)
+        self.missing = list(missing)
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise CLIUsageError(message)
 
 
 def _dump(obj) -> str:
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False)
 
 
+def _envelope(command, ok, exit_code, error_class, error_detail, missing, result):
+    return {
+        "cli_schema_version": CLI_SCHEMA_VERSION,
+        "command": command,
+        "ok": bool(ok),
+        "exit_code": int(exit_code),
+        "error_class": error_class,
+        "error_detail": error_detail,
+        "missing": list(missing),
+        "result": result,
+    }
+
+
+class _Outcome:
+    def __init__(self, result, ok=True, error_class=None, detail=None,
+                 exit_code=EXIT_OK, missing=()):
+        self.result = result
+        self.ok = ok
+        self.error_class = error_class
+        self.detail = detail
+        self.exit_code = exit_code
+        self.missing = list(missing)
+
+
+def _ok(result) -> _Outcome:
+    return _Outcome(result, ok=True, exit_code=EXIT_OK)
+
+
+def _domain_not_ok(result, detail) -> _Outcome:
+    return _Outcome(result, ok=False, error_class="DOMAIN_STATUS_NOT_OK",
+                    detail=str(detail), exit_code=EXIT_DOMAIN_STATUS_NOT_OK)
+
+
 def _load_json(path: str):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    p = Path(path)
+    if not p.is_file():
+        raise CLIInputError("input file unavailable: " + str(path), missing=[str(path)])
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise CLIInputError("input is not valid JSON: " + str(path) + " (" + exc.__class__.__name__ + ")",
+                            missing=[str(path)]) from exc
 
 
 def _load_callable(spec: str):
     if ":" not in spec:
-        raise ValueError("adapter spec must be module:function")
+        raise CLIUsageError("adapter spec must be module:function")
     module_name, func_name = spec.split(":", 1)
     module = importlib.import_module(module_name)
     func = getattr(module, func_name)
     if not callable(func):
-        raise ValueError("adapter target is not callable")
+        raise CLIUsageError("adapter target is not callable")
     return func
 
 
@@ -42,19 +131,21 @@ class _UncertaintyAdapter:
         return self._func(record)
 
 
-def _cmd_validate(args) -> int:
+def _cmd_validate(args) -> _Outcome:
+    from .engine import validate_record, verify_evidence
     record = _load_json(args.record)
     errors = validate_record(record, args.schema)
     if args.evidence_root:
         errors += verify_evidence(args.evidence_root, record.get("evidence", []))
+    result = {"valid": not errors, "errors": errors}
     if errors:
-        print("\n".join(f"ERROR: {e}" for e in errors))
-        return 1
-    print("VALID: record passes schema and V1.2 rule checks")
-    return 0
+        return _Outcome(result, ok=False, error_class="DOMAIN_STATUS_NOT_OK",
+                        detail="; ".join(errors[:3]), exit_code=EXIT_DOMAIN_STATUS_NOT_OK)
+    return _ok(result)
 
 
-def _cmd_demo_run(args) -> int:
+def _cmd_demo_run(args) -> _Outcome:
+    from .engine import (build_artifact_entry, compute_outcome, create_run_manifest)
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     sample = out / "demo-evidence.txt"
@@ -63,23 +154,30 @@ def _cmd_demo_run(args) -> int:
     demo_record = json.loads((ROOT / "examples/demo/verification.json").read_text(encoding="utf-8"))
     decision = compute_outcome(demo_record, schema_path=str(SCHEMA))
     if decision["outcome"] != "PASS":
-        print("ERROR: demo verdict is " + decision["outcome"] + "; refusing to emit PASS")
-        return 1
+        return _domain_not_ok(
+            {"manifest_written": False, "outcome": decision["outcome"]},
+            "demo verdict is " + decision["outcome"] + "; refusing to emit PASS",
+        )
     manifest = create_run_manifest(
         "OV-DEMO", "OV-DEMO-0001", "0123456789abcdef",
         {"total": 1, "passed": 1, "failed": 0, "blocked": 0},
         [artifact], decision["outcome"], decision=decision)
-    (out / "run-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"Created software-only demo manifest: {out / 'run-manifest.json'}")
-    return 0
+    target = out / "run-manifest.json"
+    target.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return _ok({
+        "manifest_path": str(target),
+        "outcome": decision["outcome"],
+        "verification_scope": "SOFTWARE_DEMONSTRATION_ONLY",
+    })
 
 
-def _cmd_replay(args) -> int:
+def _cmd_replay(args) -> _Outcome:
     from .replay import (capture_environment, compare_with_policy, create_replay_record,
                          execute_replay, validate_replay_package)
     package = _load_json(args.package)
     environment = _load_json(args.environment) if args.environment else capture_environment()
     adapter = _ReplayAdapter(_load_callable(args.adapter)) if args.adapter else None
+    validate_replay_package(package)
     result = execute_replay(adapter, package, environment)
     if result["replay_status"] == "COMPLETED":
         policy = _load_json(args.policy) if args.policy else {"policy_version": "1.0", "mode": "EXACT"}
@@ -90,78 +188,114 @@ def _cmd_replay(args) -> int:
             "original_digest": "", "replayed_digest": "", "differing_keys": [],
             "reason": result["reason"],
         }
-    validate_replay_package(package)
     record = create_replay_record(package, result, comparison)
-    print(_dump({"result": result, "comparison": comparison, "record": record}))
-    return 0 if result["replay_status"] == "COMPLETED" else 1
+    out = {"result": result, "comparison": comparison, "record": record}
+    if result["replay_status"] != "COMPLETED":
+        return _domain_not_ok(out, "replay_status=" + str(result["replay_status"]))
+    return _ok(out)
 
 
-def _cmd_verify_signature(args) -> int:
+def _cmd_verify_signature(args) -> _Outcome:
     from .signatures import verify_signature
     envelope = _load_json(args.envelope)
     key = bytes.fromhex(args.key_hex)
     payload = Path(args.payload).read_bytes() if args.payload else None
     policy = _load_json(args.policy) if args.policy else None
     result = verify_signature(envelope, key, payload=payload, trust_policy=policy)
-    print(_dump(result))
-    return 0 if result["status"] == "VALID" else 1
+    if result["status"] != "VALID":
+        return _domain_not_ok(result, result.get("reason", "SIGNATURE_NOT_VALID"))
+    return _ok(result)
 
 
-def _cmd_uncertainty(args) -> int:
+def _cmd_uncertainty(args) -> _Outcome:
     from .uncertainty import analyze_uncertainty, create_uncertainty_report
     record = _load_json(args.record)
     adapter = _UncertaintyAdapter(_load_callable(args.adapter)) if args.adapter else None
     result = analyze_uncertainty(adapter, record)
     report = create_uncertainty_report(result)
-    print(_dump({"result": result, "report": report}))
-    return 0 if result["analysis_status"] == "COMPLETED" else 1
+    out = {"result": result, "report": report}
+    if result["analysis_status"] != "COMPLETED":
+        return _domain_not_ok(out, "analysis_status=" + str(result["analysis_status"]))
+    return _ok(out)
 
 
-def _cmd_convergence(args) -> int:
-    from .convergence import (classify_convergence, compare_levels,
-                              create_convergence_report)
+def _cmd_convergence(args) -> _Outcome:
+    from .convergence import classify_convergence, compare_levels, create_convergence_report
     record = _load_json(args.record)
     policy = _load_json(args.policy)
     results = _load_json(args.results)
     comparison = compare_levels(results, policy)
     classification = classify_convergence(comparison)
     report = create_convergence_report(record, comparison, classification)
-    print(_dump({"comparison": comparison, "classification": classification, "report": report}))
-    return 0
+    return _ok({"comparison": comparison, "classification": classification, "report": report})
 
 
-def _cmd_cross_validate(args) -> int:
-    from .cross_validation import (classify_agreement, compare_models,
-                                   create_cross_validation_report)
+def _cmd_cross_validate(args) -> _Outcome:
+    from .cross_validation import classify_agreement, compare_models, create_cross_validation_report
     record = _load_json(args.record)
     model_a = _load_json(args.model_a)
     model_b = _load_json(args.model_b)
     comparison = compare_models(model_a, model_b, record["comparison_policy"])
     classification = classify_agreement(comparison)
     report = create_cross_validation_report(record, comparison, classification)
-    print(_dump({"comparison": comparison, "classification": classification, "report": report}))
-    return 0
+    return _ok({"comparison": comparison, "classification": classification, "report": report})
 
 
-def _cmd_dashboard_validate(args) -> int:
+def _cmd_dashboard_validate(args) -> _Outcome:
     from .dashboard import build_dashboard_record
     readings = _load_json(args.readings)
     record = build_dashboard_record(readings)
-    print(_dump(record))
-    return 0
+    return _ok(record)
 
 
-def _cmd_manifest(args) -> int:
+def _cmd_manifest(args) -> _Outcome:
     from .manifest import create_evidence_manifest
     payload = _load_json(args.entries)
+    if not isinstance(payload, dict) or "engine_version" not in payload or "entries" not in payload:
+        raise CLIInputError("manifest input requires engine_version and entries",
+                            missing=["engine_version", "entries"])
     manifest = create_evidence_manifest(payload["engine_version"], payload["entries"])
-    print(_dump(manifest))
-    return 0
+    return _ok(manifest)
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(prog="oceanverify")
-    sub = parser.add_subparsers(dest="command", required=True)
+def _cmd_audit(args) -> _Outcome:
+    from .audit import AUDIT_FAIL, NOT_AVAILABLE, run_public_audit
+    report = run_public_audit(Path(args.root))
+    if args.output:
+        target = Path(args.output)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(_dump(report) + "\n", encoding="utf-8")
+    summary = report["summary"]
+    if summary["failed"] > 0:
+        return _Outcome(report, ok=False, error_class="AUDIT_FAILED",
+                        detail="failed checks: " + ", ".join(
+                            c["check_id"] for c in report["checks"] if c["status"] == AUDIT_FAIL),
+                        exit_code=EXIT_DOMAIN_STATUS_NOT_OK)
+    if summary["not_available"] > 0:
+        missing = [c["check_id"] for c in report["checks"] if c["status"] == NOT_AVAILABLE]
+        return _Outcome(report, ok=False, error_class="AUDIT_INCOMPLETE",
+                        detail="checks not available: " + ", ".join(missing),
+                        exit_code=EXIT_AUDIT_INCOMPLETE, missing=missing)
+    return _ok(report)
+
+
+_HANDLERS = {
+    "validate": _cmd_validate,
+    "demo-run": _cmd_demo_run,
+    "replay": _cmd_replay,
+    "verify-signature": _cmd_verify_signature,
+    "uncertainty": _cmd_uncertainty,
+    "convergence": _cmd_convergence,
+    "cross-validate": _cmd_cross_validate,
+    "dashboard-validate": _cmd_dashboard_validate,
+    "manifest": _cmd_manifest,
+    "audit": _cmd_audit,
+}
+
+
+def _build_parser():
+    parser = _Parser(prog="oceanverify")
+    sub = parser.add_subparsers(dest="command", required=True, parser_class=_Parser)
     v = sub.add_parser("validate", help="validate a verification record")
     v.add_argument("record")
     v.add_argument("--schema", default=str(SCHEMA))
@@ -201,27 +335,51 @@ def main(argv=None):
     mf = sub.add_parser("manifest", help="create an evidence manifest linking module results")
     mf.add_argument("--entries", required=True)
 
-    args = parser.parse_args(argv)
+    au = sub.add_parser("audit", help="run public repository audit checks R6-01..R6-05")
+    au.add_argument("--root", default=".")
+    au.add_argument("--output", help="optional path to write the audit report JSON")
+    return parser
+
+
+def dispatch(argv=None):
+    """Run one CLI invocation and return (envelope, exit_code)."""
+    parser = _build_parser()
     try:
-        handlers = {
-            "validate": _cmd_validate,
-            "demo-run": _cmd_demo_run,
-            "replay": _cmd_replay,
-            "verify-signature": _cmd_verify_signature,
-            "uncertainty": _cmd_uncertainty,
-            "convergence": _cmd_convergence,
-            "cross-validate": _cmd_cross_validate,
-            "dashboard-validate": _cmd_dashboard_validate,
-            "manifest": _cmd_manifest,
-        }
-        return handlers[args.command](args)
+        args = parser.parse_args(argv)
+    except CLIUsageError as exc:
+        env = _envelope("unknown", False, EXIT_CONTRACT_ERROR, "USAGE_ERROR", str(exc), [], None)
+        return env, EXIT_CONTRACT_ERROR
+    command = args.command
+    try:
+        outcome = _HANDLERS[command](args)
+    except CLIInputError as exc:
+        env = _envelope(command, False, EXIT_CONTRACT_ERROR, "INPUT_UNAVAILABLE", str(exc),
+                        exc.missing, None)
+        return env, EXIT_CONTRACT_ERROR
+    except ValueError as exc:
+        env = _envelope(command, False, EXIT_CONTRACT_ERROR, "CONTRACT_ERROR",
+                        exc.__class__.__name__ + ": " + str(exc), [], None)
+        return env, EXIT_CONTRACT_ERROR
+    except FileNotFoundError as exc:
+        env = _envelope(command, False, EXIT_CONTRACT_ERROR, "INPUT_UNAVAILABLE", str(exc),
+                        [str(exc.filename or "")], None)
+        return env, EXIT_CONTRACT_ERROR
     except Exception as exc:
-        print(_dump({
-            "error": str(exc),
-            "error_type": exc.__class__.__name__,
-            "exit_code": 1,
-        }))
-        return 1
+        env = _envelope(command, False, EXIT_CONTRACT_ERROR, "INTERNAL_ERROR",
+                        exc.__class__.__name__ + ": " + str(exc), [], None)
+        return env, EXIT_CONTRACT_ERROR
+    env = _envelope(command, outcome.ok, outcome.exit_code, outcome.error_class,
+                    None if outcome.ok else outcome.detail, outcome.missing, outcome.result)
+    return env, outcome.exit_code
+
+
+def main(argv=None):
+    try:
+        env, code = dispatch(argv)
+    except SystemExit as exc:  # --help
+        return int(exc.code or 0)
+    print(_dump(env))
+    return int(code)
 
 
 if __name__ == "__main__":

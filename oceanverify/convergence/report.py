@@ -27,8 +27,9 @@ REPORT_FIELDS = (
     "disclaimer",
 )
 DISCLAIMER = (
-    "Numerical convergence of the declared public observable under the stated rule "
-    "is not a physical validation and proves nothing about structural safety or compliance.",
+    "Numerical convergence of the declared public observable under the stated rule means only "
+    "that the numeric criterion was met; it does not establish model physical correctness, is "
+    "not a physical validation and proves nothing about structural safety or compliance.",
     "No engineering grid, time-step configuration, solver-specific parameter or private result is published.",
     "Review status is NOT_REVIEWED until a separate independent review record exists.",
 )

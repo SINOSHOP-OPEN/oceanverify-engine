@@ -37,6 +37,11 @@ BOUNDARY = (
     "Private model inputs/outputs, engineering parameters, calibration values, control rules, "
     "internal paths, keys, raw logs, internal workflow states and unmeasured statistics are excluded."
 )
+SOURCE_POLICY = (
+    "source_commit and checked_at are declared public snapshot fields. When either is absent the "
+    "record shows NOT_AVAILABLE; freshness is not verified by the record itself. ci_status is a "
+    "declared scalar snapshot only; unreviewed run logs and raw logs are never displayed."
+)
 
 
 class DashboardContractError(ValueError):
@@ -114,3 +119,25 @@ def validate_dashboard_record(record: dict) -> None:
             raise DashboardContractError(field + " must be a scalar or NOT_AVAILABLE")
         if isinstance(value, float) and not math.isfinite(value):
             raise DashboardContractError(field + " must be finite")
+
+
+def describe_dashboard_source(record: dict) -> dict:
+    """Describe the declared source snapshot without claiming live freshness.
+
+    Freshness is never asserted from a static record: both source_commit and
+    checked_at must be present for the snapshot to be labelled as declared, and
+    live repository comparison remains a separate check. Unreviewed logs are
+    never part of the dashboard record.
+    """
+    validate_dashboard_record(record)
+    commit = record.get("source_commit")
+    checked = record.get("checked_at")
+    complete = commit != NOT_AVAILABLE and checked != NOT_AVAILABLE
+    return {
+        "source_commit": commit,
+        "checked_at": checked,
+        "freshness_status": "DECLARED_SNAPSHOT_ONLY" if complete else NOT_AVAILABLE,
+        "freshness_verified_against_live_repo": False,
+        "unreviewed_logs_displayed": False,
+        "policy": SOURCE_POLICY,
+    }

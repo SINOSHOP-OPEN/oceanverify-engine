@@ -20,8 +20,9 @@ REPORT_FIELDS = (
     "disclaimer",
 )
 DISCLAIMER = (
-    "Uncertainty results describe the declared public method and assumptions only. "
-    "They do not establish physical validity, structural safety or regulatory compliance.",
+    "This is a method-layer analysis record only: it does not quantify real engineering "
+    "uncertainty and describes only the declared public method and assumptions.",
+    "Uncertainty results do not establish physical validity, structural safety or regulatory compliance.",
     "Review status is NOT_REVIEWED until a separate independent review record exists.",
 )
 

@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.2.8 — 2026-12-20 (independent audit & evidence assurance)
+- Feature freeze: no new analysis algorithm and no new OVE module.
+- Audit toolkit `oceanverify/audit.py`: R6-01 signature terminology; R6-02
+  evidence-chain linkage (replay record digest, envelope payload digest,
+  manifest entry, source commit, engine version); R6-03 CLI envelope
+  consistency; R6-04 remote tarball replay provenance; R6-05 capability and
+  version consistency. Statuses are computed: `AUDIT_PASS`, `AUDIT_FAIL` or
+  `NOT_AVAILABLE`; missing files never yield a pass.
+- `audit_evidence_chain(...)`: `COMPLETE` / `INCOMPLETE` / `MISMATCH` with link
+  flags and findings such as `REPLAY_RECORD_MODIFIED`, `CROSS_VERSION_LINK`,
+  `MISSING_MANIFEST_ENTRY` and `SIGNATURE_NOT_VERIFIED`. A replay match still
+  never produces an engineering PASS.
+- Uniform CLI JSON envelope for every subcommand: `cli_schema_version`,
+  `command`, `ok`, `exit_code`, `error_class`, `error_detail`, `missing`,
+  `result`. Exit codes 0 ok, 1 domain status not ok, 2 contract/input/usage
+  error, 3 audit incomplete. New `audit` subcommand.
+- Remote replay: exact-commit tarball with recorded SHA-256, clean extraction,
+  no repo checkout or dependency cache, import-origin guard, and the public
+  audit executed inside the extracted tree.
+- Boundary statements for OVE-14 (method-layer record only, not real
+  engineering uncertainty), OVE-15 (numeric convergence is not physical
+  correctness or structural safety), OVE-16 (comparison result never selects a
+  correct model; undisclosed shared inputs forbid an independence claim) and
+  OVE-18 (source_commit/checked_at are declared snapshots; unreviewed logs are
+  not displayed).
+- `registry/capabilities.json` and `standards/public-audit.md` added.
+- Tests: `tests/test_v128_audit.py` adds cross-module negative tests for
+  invalid signatures, tampered replay records, private fields, missing sources,
+  cross-version evidence and CLI envelope consistency.
+
 ## 1.2.7 — 2026-12-20 (integration, CLI and release assurance)
 - OVE-13/OVE-17 integration: `oceanverify/integration.py` binds a replay record
   to a signature envelope; replay record digest and signature are verified

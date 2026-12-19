@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "1.2.8",
+  "verification_scope": "PUBLIC_METHOD_CAPABILITY_REGISTRY",
+  "capabilities": [
+    {
+      "module_id": "OVE-13",
+      "capability_name": "Independent Replay",
+      "source_path": "oceanverify/replay",
+      "doc_path": "standards/replay-contract.md",
+      "test_path": "tests/test_replay_signatures.py",
+      "verification_scope": "PUBLIC_METHOD_REPLAY",
+      "boundary_statement": "A replay MATCH only shows the declared public outputs are reproducible in the stated environment; it never becomes an engineering PASS and does not establish physical validity."
+    },
+    {
+      "module_id": "OVE-17",
+      "capability_name": "Signature Verification",
+      "source_path": "oceanverify/signatures",
+      "doc_path": "standards/signature-envelope.md",
+      "test_path": "tests/test_replay_signatures.py",
+      "verification_scope": "SIGNATURE_ENVELOPE",
+      "boundary_statement": "HMAC-SHA256 is typed SYMMETRIC_MAC (shared-key MAC), not a public-key digital signature and provides no public verifiability or non-repudiation; an asymmetric scheme without a registered provider is BLOCKED."
+    },
+    {
+      "module_id": "OVE-14",
+      "capability_name": "Uncertainty Analysis",
+      "source_path": "oceanverify/uncertainty",
+      "doc_path": "standards/analysis-layers.md",
+      "test_path": "tests/test_analysis_layers.py",
+      "verification_scope": "PUBLIC_METHOD_ANALYSIS",
+      "boundary_statement": "Method-layer analysis record only; undeclared correlation yields NOT_EVALUATED; it does not quantify real engineering uncertainty."
+    },
+    {
+      "module_id": "OVE-15",
+      "capability_name": "Convergence Analysis",
+      "source_path": "oceanverify/convergence",
+      "doc_path": "standards/analysis-layers.md",
+      "test_path": "tests/test_analysis_layers.py",
+      "verification_scope": "PUBLIC_CONVERGENCE_STUDY",
+      "boundary_statement": "Numerical convergence of a declared public observable under a stated rule does not establish model physical correctness or structural safety."
+    },
+    {
+      "module_id": "OVE-16",
+      "capability_name": "Cross-Model Comparison",
+      "source_path": "oceanverify/cross_validation",
+      "doc_path": "standards/analysis-layers.md",
+      "test_path": "tests/test_analysis_layers.py",
+      "verification_scope": "PUBLIC_CROSS_MODEL_COMPARISON",
+      "boundary_statement": "AGREE and DISAGREE are comparison results only; neither establishes correctness or selects a correct model, and independence is never assumed when shared data sources or assumptions are undisclosed."
+    },
+    {
+      "module_id": "OVE-18",
+      "capability_name": "Public Dashboard",
+      "source_path": "oceanverify/dashboard.py",
+      "doc_path": "standards/analysis-layers.md",
+      "test_path": "tests/test_analysis_layers.py",
+      "verification_scope": "PUBLIC_DASHBOARD_WHITELIST",
+      "boundary_statement": "Exactly fourteen whitelisted fields; missing, private or path-like values show NOT_AVAILABLE; source_commit and checked_at are declared snapshot fields and unreviewed run logs are never displayed."
+    }
+  ]
+}
