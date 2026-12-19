@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.2.4 — 2026-12-19 (engineering integrity & security hardening)
+- OVE-11: public gate G4 now detects GENERIC risk forms only (numeric+unit,
+  percentage, angle, long-float, named-parameter assignment,配比/控制律/标定值
+  assignment); all project-specific numeric fingerprints removed from the
+  public source. Project-specific rules belong in a private rule library and
+  are never published. This closes a reverse-leakage channel in the gate.
+- OVE-12: link-check workflow now fails on real dead links (404/410) via a
+  non-zero exit, classifies transient errors (5xx/timeout/network), and stays a
+  health check (schedule + dispatch), not a merge gate.
+- OVE-06: single VERSION source + `verify_version.py` CI gate; package,
+  README, CHANGELOG and run-manifest versions must agree. The verification
+  RECORD schema version stays decoupled (record-format compatibility).
+- OVE-09: adapter `public_payload()` now recursively filters nested objects,
+  applies per-field schemas, rejects unknown fields, and separates sensitive
+  content detection from type checks.
+- OVE-10: report renderer filters record fields before output, SHA-256 manifest
+  covers all generated report files, and the decision digest is independently
+  recomputed.
+- OVE-07: `create_run_manifest` outcome parameter marked deprecated; use the
+  `compute_outcome()` decision path (PASS is only recordable with a decision).
+- CI checkout SHA unified across workflows to a single verified value.
+- All changes are software-rule/contract work; no physical model, parameter,
+  control law or calibration value added to this public repository.
+
 ## 1.2.3 — 2026-12-19 (verification reliability & adapter contract)
 - OVE-03: traceability upgraded to a 7-stage directed acyclic graph
   (CLAIM->REQUIREMENT->MODEL->TEST->EVIDENCE->RUN->REVIEW) with duplicate-ID,
