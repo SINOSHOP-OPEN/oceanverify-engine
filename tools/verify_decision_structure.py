@@ -93,7 +93,7 @@ def main():
     parent = os.path.dirname(path)
     if parent and not os.path.isdir(parent):
         os.makedirs(parent, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
     for p in problems:
         print("  FAIL:", p)
