@@ -135,6 +135,7 @@ def main():
         return 1
 
     status = "MISMATCH"
+    archive_ok = True
     checks = []
     digests = {}
     workdir = tempfile.mkdtemp(prefix="oceanverify-replay-")
@@ -148,6 +149,7 @@ def main():
                 status = "INDETERMINATE"
             else:
                 if sha(archive) != manifest.get("archive_sha256"):
+                    archive_ok = False
                     digests["archive_sha256"] = sha(archive)
                     status = "MISMATCH"
         if status != "INDETERMINATE":
@@ -206,6 +208,16 @@ def main():
                         status = "INDETERMINATE"
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
+
+    if status == "MISMATCH":
+        expected = manifest.get("expected_digests", {})
+        all_ok = (archive_ok
+                  and checks and all(item["exit"] == 0 for item in checks)
+                  and all(digests.get(key) == value for key, value in expected.items()
+                          if key in digests)
+                  and all(value != "MISSING" for value in digests.values()))
+        if all_ok:
+            status = "MATCH"
 
     result = {
         "report_type": "REPLAY_RESULT",
