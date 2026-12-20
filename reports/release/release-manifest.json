@@ -1,0 +1,19 @@
+{
+  "applies_to": [
+    "SINOSHOP-OPEN/oceanverify",
+    "SINOSHOP-OPEN/oceanverify-engine"
+  ],
+  "archive_sha256": "ef77d090cc23421537e7e41391bef2d9091dca0290a687402aa91a220fc373b4",
+  "contract_version": "3.0.0",
+  "expected_digests": {
+    "baseline_lock_sha256": "a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19",
+    "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
+    "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
+    "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743",
+    "tool_manifest_sha256": "35936a4a0c2be3d6a8abfa91d6a9a63b593d0ff56c429156559b49e16c416c94"
+  },
+  "fixture_version": "1.1.0",
+  "manifest_version": "1.0.0",
+  "release_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+  "release_tag": "v3.0.0-governance"
+}
