@@ -28,10 +28,14 @@ jobs:
         run: python tools/contract_conformance.py --check-report
       - name: Contract version governance
         run: python tools/verify_contract_version.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Contract negative tests
         run: python tools/contract_negative_tests.py
       - name: Cross-repository contract mirror
         run: python tools/verify_contract_mirror.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Version consistency gate
         run: python verify_version.py
       - name: Public audit self-check (R6-01..R6-05)
