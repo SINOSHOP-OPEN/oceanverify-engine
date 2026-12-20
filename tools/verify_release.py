@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import urllib.parse
 import urllib.request
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,6 +48,18 @@ def sha(path):
         return hashlib.sha256(fh.read()).hexdigest()
 
 
+class _RedirectWithoutAuth(urllib.request.HTTPRedirectHandler):
+    """Drop credentials when GitHub redirects to the codeload host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected is None:
+            return None
+        if urllib.parse.urlparse(newurl).netloc != urllib.parse.urlparse(req.full_url).netloc:
+            redirected.headers.pop("Authorization", None)
+        return redirected
+
+
 def fetch_tarball(repo, commit, dest):
     token = os.environ.get(TOKEN_ENV)
     headers = {"User-Agent": "oceanverify-release-replay"}
@@ -54,7 +67,8 @@ def fetch_tarball(repo, commit, dest):
         headers["Authorization"] = "Bearer " + token
     url = "https://api.github.com/repos/%s/tarball/%s" % (repo, commit)
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=90) as resp:
+    opener = urllib.request.build_opener(_RedirectWithoutAuth)
+    with opener.open(req, timeout=90) as resp:
         with open(dest, "wb") as fh:
             shutil.copyfileobj(resp, fh)
 

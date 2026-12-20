@@ -10,7 +10,7 @@
     "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
     "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
     "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743",
-    "tool_manifest_sha256": "35936a4a0c2be3d6a8abfa91d6a9a63b593d0ff56c429156559b49e16c416c94"
+    "tool_manifest_sha256": "2c31c80f1f2f8a4fdfb3dbba341137b446eec8e08ec20f2adae2a48acc4efc16"
   },
   "fixture_version": "1.1.0",
   "manifest_version": "1.0.0",
