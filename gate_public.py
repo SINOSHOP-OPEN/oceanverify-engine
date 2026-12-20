@@ -188,9 +188,14 @@ _HIDDEN_FORMS = {
     "escaped-literal-rule",
 }
 _CANON_SPEC = {
+    "canonicalization_id": "OV-CANONICAL-JSON-1",
     "input_encoding": "utf-8",
     "byte_order_mark": "rejected",
     "duplicate_keys": "rejected",
+    "key_order": "object keys sorted by Unicode code point",
+    "string_escaping": "json.dumps default escaping with ensure_ascii=false",
+    "number_types": "integers, strings, booleans, arrays and objects only; no floating point value is allowed",
+    "unicode_normalization": "none; the input must already be in NFC",
     "serialization": "json.dumps with sort_keys=true, separators=(',',':'), ensure_ascii=false",
     "excluded_keys": ["canonical_sha256"],
     "digest_algorithm": "sha256",
@@ -198,7 +203,7 @@ _CANON_SPEC = {
 }
 # 摘要锚：契约与共享语料的期望摘要。改动契约或语料必须同步改此处，
 # 因而任何改动都会以门禁源码 diff 的形式出现，无法静默完成。
-_CONTRACT_DIGEST_PIN = "fe7188dbd60aa53da4e7cf01af4e34bddb3f3861f0cd6ba0d011c2e623c7478e"
+_CONTRACT_DIGEST_PIN = "4d9e516c426cf796263d2e374061d369a952c19784ce60fa296cedcb1b3555d9"
 _CORPUS_DIGEST_PIN = "df6a389fe8a45b1d19c7a84db2a68c579d9e6b9bfe47c3bee3f51677da0a2b2f"
 
 IDENTIFIERS = [
@@ -491,6 +496,9 @@ def main():
     if cdigest is not None:
         ck("G14 语料摘要与门禁固定锚一致", cdigest == _CORPUS_DIGEST_PIN,
            cdigest[:16] + " != " + _CORPUS_DIGEST_PIN[:16])
+        ck("G14 契约记录的语料摘要与实算一致",
+           contract is not None and contract.get("test_corpus_sha256") == cdigest,
+           str(contract.get("test_corpus_sha256"))[:16] if contract else "contract unavailable")
 
     passed = sum(1 for _, ok, _ in results if ok)
     print("PASS=%d/%d" % (passed, len(results)))

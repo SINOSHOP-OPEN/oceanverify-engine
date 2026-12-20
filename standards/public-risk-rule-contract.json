@@ -1,6 +1,7 @@
 {
   "contract_id": "public-risk-rule-contract",
-  "contract_version": "2.0.0",
+  "contract_version": "2.1.0",
+  "schema_version": "1",
   "title": "Public-layer risk rule contract",
   "statement": "This contract defines rule CATEGORIES and exclusion BOUNDARIES only. It contains no project-specific value, no numeric fingerprint, no physical implementation feature and no calibration constant. Project-specific rules, if ever needed, live in a private rule library that never enters a public repository.",
   "applies_to": [
@@ -8,9 +9,14 @@
     "oceanverify-engine"
   ],
   "canonicalization": {
+    "canonicalization_id": "OV-CANONICAL-JSON-1",
     "input_encoding": "utf-8",
     "byte_order_mark": "rejected",
     "duplicate_keys": "rejected",
+    "key_order": "object keys sorted by Unicode code point",
+    "string_escaping": "json.dumps default escaping with ensure_ascii=false",
+    "number_types": "integers, strings, booleans, arrays and objects only; no floating point value is allowed",
+    "unicode_normalization": "none; the input must already be in NFC",
     "serialization": "json.dumps with sort_keys=true, separators=(',',':'), ensure_ascii=false",
     "excluded_keys": [
       "canonical_sha256"
@@ -19,25 +25,31 @@
     "digest_encoding": "lowercase-hex"
   },
   "source_anchor": {
-    "origin_repository": "SINOSHOP-OPEN/oceanverify",
+    "origin_repository": "SINOSHOP-OPEN/oceanverify-engine",
     "origin_path": "standards/public-risk-rule-contract.json",
+    "origin_role": "canonical source; the policy repository consumes a published version and never authors one",
     "mirror_repositories": [
-      "SINOSHOP-OPEN/oceanverify-engine"
+      "SINOSHOP-OPEN/oceanverify"
     ],
     "mirror_path": "standards/public-risk-rule-contract.json",
     "mirror_ref": "main",
     "mirrored_paths": [
       "standards/public-risk-rule-contract.json",
+      "standards/public-risk-rule-contract.lock.json",
       "tests/contract-fixtures/positive.json",
       "tests/contract-fixtures/negative.json",
       "tests/contract-fixtures/exclusions.json",
       "tests/contract-fixtures/boundary.json",
       "tests/contract-fixtures/expected-results.json",
-      "tools/contract_conformance.py"
+      "tools/contract_conformance.py",
+      "tools/contract_negative_tests.py",
+      "tools/verify_contract_mirror.py",
+      "tools/verify_contract_version.py",
+      "reports/contract_conformance.json"
     ],
-    "baseline_commit": "9b0ddc207f157c0e739134dd205839195f639307",
-    "baseline_meaning": "the origin-repository commit this contract version was published on top of; it is not the commit that contains this file",
-    "anchor_mechanism": "every gate source embeds the expected canonical digest as a constant and cross-checks it against the file, so a contract edit always appears as a gate-source diff; a cross-repository mirror check additionally requires the copies in all applying repositories to be byte-identical"
+    "baseline_commit": "ae812c5107b6c7c56b4349bed4a3a8df1d8f2a03",
+    "baseline_meaning": "the canonical-source commit this contract version was published on top of; it is not the commit that contains this file",
+    "anchor_mechanism": "the version lock records the canonical source repository, commit and path; every gate source embeds the expected canonical digest as a constant, so a contract edit always appears as a gate-source diff; a cross-repository mirror check additionally requires the copies in all applying repositories to be byte-identical"
   },
   "coverage_model": {
     "category_coverage": "a gate declares which category ids it implements; every category and exclusion declared by this contract must be implemented",
@@ -46,7 +58,9 @@
     "corpus_path": "tests/contract-fixtures",
     "corpus_digest": "sha256 of the canonical serialization of the map from corpus file path to the sha256 of its bytes; every gate source embeds it as an anchor",
     "expected_results_path": "tests/contract-fixtures/expected-results.json",
-    "result_digest": "sha256 of the canonical serialization of the id-to-outcome map a repository produces on the shared corpus"
+    "result_digest": "sha256 of the canonical serialization of the id-to-outcome map a repository produces on the shared corpus",
+    "report_path": "reports/contract_conformance.json",
+    "report_rule": "the report records contract version, contract digest, corpus digest, per-case detected categories and the result digest; it never records the raw fixture text"
   },
   "rule_categories": [
     {
@@ -131,17 +145,19 @@
     "minor": "metadata, wording or governance text changes that do not alter detection behaviour",
     "patch": "typographical correction",
     "required_on_change": [
-      "bump contract_version",
+      "bump contract_version according to the change class",
       "recompute canonical_sha256",
+      "update the version lock with the canonical source commit",
       "update the digest anchor embedded in every gate source",
       "update the shared corpus and expected results when behaviour changes",
       "obtain review from two independent reviewers"
     ],
+    "independent_conditions": "version monotonicity against the canonical-source history, digest agreement with the lock, digest agreement with the gate anchor and byte identity across repositories are separate conditions; satisfying one never satisfies another",
     "silent_edit_rule": "a contract edit that is not accompanied by the matching gate-source anchor edit fails the gate; a contract edit that is accompanied by it is still visible as a gate-source diff and must be reviewed"
   },
   "governance": {
-    "contract_change_requires": "version bump plus self-check digest update",
-    "drift_detection": "each repository verifies its own copy against the digest anchor embedded in its gate source and against the copy published by the origin repository"
+    "contract_change_requires": "version bump plus lock update plus gate anchor update",
+    "drift_detection": "each repository verifies its own copy against the digest anchor embedded in its gate source, against the version lock, against the canonical source commit and against the copy published by the other applying repository"
   },
   "changelog": [
     {
@@ -151,7 +167,12 @@
     {
       "version": "2.0.0",
       "summary": "explicit canonicalisation and duplicate-key rejection, source anchor and mirror check, separated category and behaviour coverage with a shared fixture corpus, change control; the angle category no longer requires a following word character and scanner self-coverage is mandatory for every content detector"
+    },
+    {
+      "version": "2.1.0",
+      "summary": "schema version, named canonicalisation identifier, number-type and Unicode-normalisation constraints, corpus digest inside the contract, canonical source moved to the engine repository, version lock and cross-repository differential report; no detection behaviour change"
     }
   ],
-  "canonical_sha256": "fe7188dbd60aa53da4e7cf01af4e34bddb3f3861f0cd6ba0d011c2e623c7478e"
+  "test_corpus_sha256": "df6a389fe8a45b1d19c7a84db2a68c579d9e6b9bfe47c3bee3f51677da0a2b2f",
+  "canonical_sha256": "4d9e516c426cf796263d2e374061d369a952c19784ce60fa296cedcb1b3555d9"
 }

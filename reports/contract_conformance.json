@@ -1,0 +1,72 @@
+{
+  "contract_id": "public-risk-rule-contract",
+  "contract_sha256": "4d9e516c426cf796263d2e374061d369a952c19784ce60fa296cedcb1b3555d9",
+  "contract_version": "2.1.0",
+  "detector_results": {
+    "B01": [
+      "RC-04"
+    ],
+    "B02": [],
+    "B03": [
+      "RC-01"
+    ],
+    "B04": [],
+    "B05": [
+      "RC-02"
+    ],
+    "B06": [
+      "RC-03"
+    ],
+    "B07": [
+      "RC-04",
+      "RC-08"
+    ],
+    "E01": [],
+    "E02": [],
+    "E03": [],
+    "E04": [],
+    "E05": [],
+    "E06": [],
+    "N01": [],
+    "N02": [],
+    "N03": [],
+    "N04": [],
+    "N05": [],
+    "N06": [],
+    "N07": [],
+    "N08": [],
+    "P01": [
+      "RC-01"
+    ],
+    "P02": [
+      "RC-01"
+    ],
+    "P03": [
+      "RC-02"
+    ],
+    "P04": [
+      "RC-03"
+    ],
+    "P05": [
+      "RC-04"
+    ],
+    "P06": [
+      "RC-05"
+    ],
+    "P07": [
+      "RC-06"
+    ],
+    "P08": [
+      "RC-07"
+    ],
+    "P09": [
+      "RC-08"
+    ],
+    "P10": [
+      "RC-08"
+    ]
+  },
+  "fixture_set_sha256": "df6a389fe8a45b1d19c7a84db2a68c579d9e6b9bfe47c3bee3f51677da0a2b2f",
+  "report_type": "CONTRACT_CONFORMANCE",
+  "result_digest": "6a73b0818947947e6feaab345b82a65ea92716027d6b1acee1fdbdbb0970e098"
+}
