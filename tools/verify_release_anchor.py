@@ -120,7 +120,7 @@ def main():
         problems.append(err)
     else:
         for key, value in current.items():
-            if key in EXCLUDED:
+            if key in RECOMPARE_SKIP:
                 continue
             if anchor.get(key) != value:
                 problems.append("anchor field stale: " + key)
