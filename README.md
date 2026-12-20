@@ -244,6 +244,11 @@ published evidence chain auditable against an external trust root.
   the public CLI envelope are redacted.
 - **Runtime provenance**: the remote replay workflow records Python version,
   OS, pip freeze and clears PYTHONPATH; all values are computed at run time.
+- **External anchor independence**: `tools/verify_external_anchor.py` verifies
+  a verifier-supplied anchor from outside the archive, requires all R07-02
+  bindings including publisher identity and time proof, and never promotes a
+  self-declared archive-internal anchor to a trusted one. `pip freeze` output
+  is filtered through a public package allowlist.
 
 OVC-06 bilingual publication integrity and the earlier OVC-07 release-anchor
 toolchain remain available unchanged; this release adds trust-root separation

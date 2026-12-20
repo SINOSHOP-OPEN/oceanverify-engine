@@ -38,7 +38,7 @@ jobs:
           python -m pip install --upgrade pip --no-cache-dir
           pip install -e ".[dev]" --no-cache-dir
           python -c "import pathlib, oceanverify; p = pathlib.Path(oceanverify.__file__).resolve(); print('IMPORTED_FROM', p); assert p.is_relative_to(pathlib.Path.cwd().resolve())"
-          pip freeze
+          pip freeze | python -c "import sys; allow={'pytest','jsonschema','pip','setuptools','wheel'}; [print((ln.split('==')[0] if ln.split('==')[0].lower() in allow else 'REDACTED')) for ln in sys.stdin if '==' in ln]"
           pytest -q
           python gate_public.py
           python verify_version.py

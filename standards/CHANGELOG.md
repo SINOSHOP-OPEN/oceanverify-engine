@@ -23,6 +23,14 @@
   clears PYTHONPATH; all runtime facts are computed at run time.
 - Audit contract fixtures and negative tests are updated to the new manifest
   and CLI envelope semantics. No private content is added.
+- OVC-07 external anchor independence: `tools/verify_external_anchor.py`
+  verifies a verifier-supplied anchor from outside the archive, requires all
+  nine R07-02 bindings (including publisher identity and ISO-8601 time proof),
+  and never turns a self-declared archive-internal anchor into a trusted one.
+  Negative tests cover anchor substitution, archive substitution, publisher
+  forgery, time-proof forgery and missing bindings. `pip freeze` output in the
+  remote replay workflow is filtered through a public package allowlist to
+  avoid leaking private dependency names or internal paths.
 
 ## 1.2.8 — 2026-12-20 (independent audit & evidence assurance)
 - Feature freeze: no new analysis algorithm and no new OVE module.
