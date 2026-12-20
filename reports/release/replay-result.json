@@ -1,40 +1,40 @@
 {
-  "checked_at": "2026-12-20T05:53:49.705922+00:00",
+  "checked_at": "2026-12-20T06:02:44+00:00",
   "checks": [
     {
       "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe gate_public.py",
       "exit": 0,
-      "tail": "SCANNED_FILES= 84\nSCANNED_SELF_TEXT= 91\nPASS=88/88\n"
+      "tail_sha256": "2bc99282a31b494caad794d48aa9761c48b4d487fc82fb835e9adb8f329a20d9"
     },
     {
       "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/contract_conformance.py --check-report",
       "exit": 0,
-      "tail": "RESULT_DIGEST=d43cc45f388a3f50ca45ec6af0227e75c4a575ddcedcadc8836613db12b36b2e\nMUTATION_RESULT_DIGEST=43eeb3c693a1f8c6393a8933f2b97916b9f252d4be7800130dcb4b3b81e13a22\nPAYLOAD_DIGEST=e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29\nCASES=57 MUTATIONS=456\nCONFORMANCE=OK\n"
+      "tail_sha256": "0771efadf807af5673e51e12bb9fd05c9b757a51f1bf224a13d16c84d9eb69d5"
     },
     {
       "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_contract_version.py --offline",
       "exit": 0,
-      "tail": "CHANGE_CLASS=RULE_SEMANTIC_CHANGE\nPASS=15/15\nVERSION_GOVERNANCE=OK\n"
+      "tail_sha256": "8a09bf8f1496667dd172a6c393bfa9b0a02389717c1fafe8bb5b2d39e6f0ef6c"
     },
     {
       "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_fixture_baseline.py",
       "exit": 0,
-      "tail": "FIXTURE_VERSION=1.1.0\nFIXTURE_BASELINE=OK\n"
+      "tail_sha256": "97105ccc39d5216c3601de5580e89bc3e69df69a8483296f2c730a7135415d41"
     },
     {
       "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_tool_integrity.py",
       "exit": 0,
-      "tail": "MANIFEST_DIGEST=35936a4a0c2be3d6a8abfa91d6a9a63b593d0ff56c429156559b49e16c416c94\nBASELINE_LOCK_DIGEST=a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19\nTOOL_INTEGRITY=OK\n"
+      "tail_sha256": "84176ea83628799d7276a9ab7d7136c0305a40c5440a023f7a71416203e818f8"
     },
     {
       "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_conformance.py",
       "exit": 0,
-      "tail": "CONFORMANCE_COMPARE=MATCH\n"
+      "tail_sha256": "481ed54641bfe230fd0423272c81596ffa7b37a3fbbb0c259391fcbb5cec6402"
     },
     {
       "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe -m pytest -q",
       "exit": 0,
-      "tail": "........................................................................ [ 72%]\n............................                                             [100%]\n100 passed in 8.09s\n"
+      "tail_sha256": "1b6133649350d959f27246b6c2877ae2da9b451d3da3bbe2f190a4b8c5508974"
     }
   ],
   "recomputed_digests": {
