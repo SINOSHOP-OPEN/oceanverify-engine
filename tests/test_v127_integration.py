@@ -38,7 +38,7 @@ def _package():
         "schema_version": "1.0",
         "package_id": "PKG-DEMO-01",
         "project_id": "OV-DEMO",
-        "source_commit": "0123456789abcdef",
+        "source_commit": "a"*40,
         "engine_version": "1.2.8",
         "inputs": inputs,
         "input_digest": calculate_digest(canonicalize(inputs)),
@@ -141,36 +141,36 @@ def test_signed_bundle_rejects_private_fields():
 def test_manifest_links_modules_and_rejects_private_or_duplicates():
     entries = [
         {"module_id": "OVE-13", "record_id": "R-13", "record_digest": "a" * 64,
-         "source_commit": "0123456789abcdef", "review_status": "NOT_REVIEWED"},
+         "source_commit": "a"*40, "review_status": "NOT_REVIEWED"},
         {"module_id": "OVE-17", "record_id": "R-17", "record_digest": "b" * 64,
-         "source_commit": "0123456789abcdef", "review_status": "NOT_REVIEWED"},
+         "source_commit": "a"*40, "review_status": "NOT_REVIEWED"},
         {"module_id": "OVE-14", "record_id": "R-14", "record_digest": "c" * 64,
-         "source_commit": "0123456789abcdef", "review_status": "NOT_REVIEWED"},
+         "source_commit": "a"*40, "review_status": "NOT_REVIEWED"},
         {"module_id": "OVE-15", "record_id": "R-15", "record_digest": "d" * 64,
-         "source_commit": "0123456789abcdef", "review_status": "NOT_REVIEWED"},
+         "source_commit": "a"*40, "review_status": "NOT_REVIEWED"},
         {"module_id": "OVE-16", "record_id": "R-16", "record_digest": "e" * 64,
-         "source_commit": "0123456789abcdef", "review_status": "NOT_REVIEWED"},
+         "source_commit": "a"*40, "review_status": "NOT_REVIEWED"},
         {"module_id": "OVE-18", "record_id": "R-18", "record_digest": "f" * 64,
-         "source_commit": "0123456789abcdef", "review_status": "NOT_REVIEWED"},
+         "source_commit": "a"*40, "review_status": "NOT_REVIEWED"},
     ]
-    manifest = create_evidence_manifest("1.2.8", entries)
+    manifest = create_evidence_manifest("1.2.8", entries, source_commit="a"*40)
     validate_evidence_manifest(manifest)
     assert manifest["review_status"] == "NOT_REVIEWED"
 
     dup = copy.deepcopy(entries)
     dup[1]["record_id"] = "R-13"
     with pytest.raises(ManifestError):
-        create_evidence_manifest("1.2.8", dup)
+        create_evidence_manifest("1.2.8", dup, source_commit="a"*40)
 
     bad_status = copy.deepcopy(entries)
     bad_status[0]["review_status"] = "ACCEPTED"
     with pytest.raises(ManifestError):
-        create_evidence_manifest("1.2.8", bad_status)
+        create_evidence_manifest("1.2.8", bad_status, source_commit="a"*40)
 
     private = copy.deepcopy(entries)
     private[0]["private_payload"] = "synthetic"
     with pytest.raises(ManifestError):
-        create_evidence_manifest("1.2.8", private)
+        create_evidence_manifest("1.2.8", private, source_commit="a"*40)
 
 
 def test_dashboard_missing_source_fields_not_available():
@@ -282,7 +282,7 @@ def test_cli_uncertainty_convergence_cross_validate(capsys, tmp_path, monkeypatc
         "observable_ids": ["obs-a"],
         "comparison_method": "OBSERVABLE_DIFFERENCE_RATIO",
         "acceptance_rule_reference": "RULE-REF-01",
-        "source_revision": "0123456789abcdef",
+        "source_revision": "a"*40,
         "limitations": ["synthetic fixture"], "review_status": "NOT_REVIEWED",
     }
     conv_results = [

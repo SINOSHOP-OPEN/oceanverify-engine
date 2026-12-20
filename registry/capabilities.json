@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "engine_version": "1.2.8",
+  "engine_version": "1.2.9",
   "verification_scope": "PUBLIC_METHOD_CAPABILITY_REGISTRY",
   "capabilities": [
     {

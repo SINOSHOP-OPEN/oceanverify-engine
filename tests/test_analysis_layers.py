@@ -142,7 +142,7 @@ def make_convergence_record():
         "observable_ids": ["obs-a"],
         "comparison_method": "OBSERVABLE_DIFFERENCE_RATIO",
         "acceptance_rule_reference": "RULE-REF-01",
-        "source_revision": "0123456789abcdef",
+        "source_revision": "a"*40,
         "limitations": ["synthetic software-only fixture"],
         "review_status": "NOT_REVIEWED",
     }
@@ -297,7 +297,7 @@ def test_cross_validation_blocks_private_and_forbidden_fields():
 def test_dashboard_whitelist_and_missing_fields():
     readings = {
         "VERSION": "1.2.6",
-        "source_commit": "0123456789abcdef",
+        "source_commit": "a"*40,
         "ci_status": "success",
         "test_summary": {"total": 80, "passed": 80, "failed": 0, "blocked": 0, "private_key": "x"},
         "gate_summary": {"status": "completed", "passed": 60, "total": 60, "internal_path": "x"},

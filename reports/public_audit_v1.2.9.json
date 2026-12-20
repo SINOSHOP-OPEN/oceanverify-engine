@@ -1,0 +1,478 @@
+{
+  "audit_schema_version": "1.0",
+  "audit_type": "PUBLIC_REPOSITORY_SELF_AUDIT",
+  "boundary_statement": "An audit check result states that a listed software check executed with the recorded result. It is not an engineering PASS, not a physical validation and not an acceptance certificate.",
+  "checks": [
+    {
+      "check_id": "R6-01",
+      "detail": "",
+      "evidence": {
+        "builtin_scheme_map_ok": true,
+        "docs_declare_symmetric_mac": true,
+        "docs_deny_digital_signature_claim": true,
+        "hmac_provider_kind": "SYMMETRIC_MAC",
+        "misleading_claims": [],
+        "scheme_kinds_ok": true
+      },
+      "status": "AUDIT_PASS",
+      "title": "signature terminology boundary (SYMMETRIC_MAC vs ASYMMETRIC_SIGNATURE)"
+    },
+    {
+      "check_id": "R6-02",
+      "detail": "",
+      "evidence": {
+        "digest_binding_tokens_ok": true,
+        "doc_tokens_ok": true,
+        "integration_sha256": "7f19691e09083236acc44af149e7f73d67bb0329702c1376ff62b385bf586364",
+        "manifest_binding_tokens_ok": true,
+        "manifest_sha256": "4c1fb0f84ba3aa07c0de638e542f908407f751076c9683959b5ae01bbf6423eb",
+        "required_symbols_ok": true,
+        "withheld_display_tokens_ok": true
+      },
+      "status": "AUDIT_PASS",
+      "title": "evidence-chain linkage and cross-version protection"
+    },
+    {
+      "check_id": "R6-03",
+      "detail": "",
+      "evidence": {
+        "envelope_fields": [
+          "cli_schema_version",
+          "command",
+          "ok",
+          "exit_code",
+          "error_class",
+          "error_detail",
+          "missing",
+          "result"
+        ],
+        "rows": [
+          {
+            "case": "success",
+            "command": "replay",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "verify-signature",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "uncertainty",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "convergence",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "cross-validate",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "dashboard-validate",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "success",
+            "command": "manifest",
+            "envelope_keys_ok": true,
+            "error_class": null,
+            "exit_code": 0,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "domain_negative",
+            "command": "verify-signature",
+            "envelope_keys_ok": true,
+            "error_class": "DOMAIN_STATUS_NOT_OK",
+            "exit_code": 1,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "contract_error",
+            "command": "convergence",
+            "envelope_keys_ok": true,
+            "error_class": "CONTRACT_ERROR",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "input_unavailable",
+            "command": "uncertainty",
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "missing_lists_path": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "missing_input",
+            "command": "replay",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "missing_input",
+            "command": "verify-signature",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "missing_input",
+            "command": "uncertainty",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "missing_input",
+            "command": "convergence",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "missing_input",
+            "command": "cross-validate",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "missing_input",
+            "command": "dashboard-validate",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "missing_input",
+            "command": "manifest",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "invalid_or_contract_input",
+            "command": "manifest",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "invalid_or_contract_input",
+            "command": "uncertainty",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "CONTRACT_ERROR",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "invalid_or_contract_input",
+            "command": "convergence",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "CONTRACT_ERROR",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "invalid_or_contract_input",
+            "command": "cross-validate",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INTERNAL_ERROR",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "invalid_or_contract_input",
+            "command": "dashboard-validate",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "INPUT_UNAVAILABLE",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "usage_error",
+            "command": "replay",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "USAGE_ERROR",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "unknown_command",
+            "command": "unknown",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "USAGE_ERROR",
+            "exit_code": 2,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "internal_error_sanitized",
+            "command": "replay",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "DOMAIN_STATUS_NOT_OK",
+            "exit_code": 1,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "no_path_leak": true,
+            "no_secret_leak": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "root_unavailable",
+            "command": "audit",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "AUDIT_INCOMPLETE",
+            "exit_code": 3,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          },
+          {
+            "case": "root_unavailable",
+            "command": "audit-package",
+            "detail_is_str_or_none": true,
+            "envelope_keys_ok": true,
+            "error_class": "DOMAIN_STATUS_NOT_OK",
+            "exit_code": 1,
+            "expected_class_ok": true,
+            "expected_exit_ok": true,
+            "missing_is_list": true,
+            "ok_matches_exit": true
+          }
+        ]
+      },
+      "status": "AUDIT_PASS",
+      "title": "CLI JSON envelope, error class and exit-code consistency"
+    },
+    {
+      "check_id": "R6-04",
+      "detail": "",
+      "evidence": {
+        "checks": {
+          "clean_extract_dir": true,
+          "clears_pythonpath": true,
+          "exact_sha_tarball": true,
+          "import_origin_guard": true,
+          "no_actions_cache": true,
+          "no_git_dir_required": true,
+          "no_pip_cache": true,
+          "no_repo_checkout": true,
+          "records_commit_digest": true,
+          "records_os": true,
+          "records_pip_freeze": true,
+          "records_python_version": true,
+          "runs_inside_extracted_tree": true,
+          "runs_public_audit": true,
+          "runs_public_gate": true,
+          "runs_pytest": true,
+          "runs_version_gate": true,
+          "tarball_digest_recorded": true,
+          "triggers_on_push": true
+        },
+        "workflow_sha256": "80349f5d5708815e5aff72dac2ffe543880e312430db2ddb53514f9513219b6d"
+      },
+      "status": "AUDIT_PASS",
+      "title": "remote tarball replay provenance"
+    },
+    {
+      "check_id": "R6-05",
+      "detail": "",
+      "evidence": {
+        "capability_rows": [
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-13",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-17",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-14",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-15",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-16",
+            "source_exists": true,
+            "test_exists": true
+          },
+          {
+            "doc_exists": true,
+            "fields_ok": true,
+            "module_id": "OVE-18",
+            "source_exists": true,
+            "test_exists": true
+          }
+        ],
+        "registry_ok": true,
+        "registry_sha256": "e05e6c10834bc074a808d41ff70d19f8e7a3d2f324632d38532a44272ca78f73",
+        "version": "1.2.9",
+        "version_checks": {
+          "changelog_top_matches": true,
+          "package_matches": true,
+          "pyproject_matches": true,
+          "readme_declares_version": true
+        }
+      },
+      "status": "AUDIT_PASS",
+      "title": "six capability entries and release version consistency"
+    }
+  ],
+  "engine_version": "1.2.9",
+  "limitations": [
+    "This audit is executed by repository scripts and is repeatable by any third party; it is not a third-party audit opinion and not a certification.",
+    "Checks cover evidence-chain linkage, terminology, CLI contract consistency, workflow provenance and version/path consistency in the public tree only.",
+    "An audit status describes software and evidence-record properties; it does not establish physical validity, structural safety or regulatory compliance."
+  ],
+  "ok": true,
+  "review_status": "NOT_REVIEWED",
+  "summary": {
+    "failed": 0,
+    "not_available": 0,
+    "passed": 5,
+    "total": 5
+  }
+}

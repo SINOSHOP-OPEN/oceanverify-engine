@@ -73,7 +73,7 @@ def make_package(inputs=None, expected=None):
         "schema_version": "1.0",
         "package_id": "PKG-DEMO-01",
         "project_id": "OV-DEMO",
-        "source_commit": "0123456789abcdef",
+        "source_commit": "a"*40,
         "engine_version": "1.2.5",
         "inputs": inputs,
         "input_digest": calculate_digest(canonicalize(inputs)),

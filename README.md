@@ -219,6 +219,40 @@ software-rule improvements; no physical model, parameter or control law was adde
 `create_run_manifest()` no longer has an implicit PASS default — the verdict must
 be passed in explicitly by the caller that ran the full gate.
 
+## V1.2.9 — release integrity anchors & trust-root separation
+
+No new analysis algorithm and no new OVE module. This release makes the
+published evidence chain auditable against an external trust root.
+
+- **Manifest trust root** (`oceanverify/manifest.py`, schema 1.1): each evidence
+  manifest records `source_repository`, a full 40-hex `source_commit` and
+  `trust_policy_version`; every entry also carries a full commit. Cross-version
+  or cross-commit links are reported as findings, never silently accepted.
+- **Verification class** (`oceanverify/signatures/verifier.py`): HMAC-SHA256
+  verifies as `MAC_VERIFIED` (symmetric MAC only); asymmetric schemes verify as
+  `SIGNATURE_VERIFIED` only when a provider is available. A symmetric key is
+  never described as establishing a public-key identity.
+- **Separated audit status** (`oceanverify/audit.py`): `audit_evidence_chain`
+  reports `chain_status` (CHAIN_COMPLETE / CHAIN_INCOMPLETE / CHAIN_MISMATCH),
+  `integrity_status`, `trust_verification_status` and
+  `engineering_validity=NOT_JUDGED`. A replay MATCH is still not an engineering
+  PASS.
+- **OVC-07 audit package**: the `audit-package` CLI subcommand builds a
+  read-only third-party package containing a per-file SHA-256 manifest, an
+  aggregate tree digest, the public audit result and external anchors
+  (`source_commit`, `tarball_sha256`) declared by the verifier. Local paths in
+  the public CLI envelope are redacted.
+- **Runtime provenance**: the remote replay workflow records Python version,
+  OS, pip freeze and clears PYTHONPATH; all values are computed at run time.
+
+OVC-06 bilingual publication integrity and the earlier OVC-07 release-anchor
+toolchain remain available unchanged; this release adds trust-root separation
+to the engine evidence chain.
+
+> Audit and package results describe software execution and evidence records
+> only. They are not a third-party audit opinion, not an engineering PASS and
+> not proof of physical validity, structural safety or regulatory compliance.
+
 ## V1.2.8 — independent audit & evidence assurance
 
 Feature freeze: this release adds no new analysis algorithm and no new OVE

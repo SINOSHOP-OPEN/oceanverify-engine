@@ -36,6 +36,8 @@ def _base_result() -> dict:
         "scheme_kind": "",
         "is_digital_signature": False,
         "signer_identity": "",
+        "verification_class": "NOT_VERIFIED",
+        "trust_policy_version": None,
     }
 
 
@@ -68,6 +70,11 @@ def verify_signature(envelope: dict, public_key: bytes, *,
     result["scheme_kind"] = envelope["scheme_kind"]
     result["signer_identity"] = envelope["signer_identity"]
     result["is_digital_signature"] = envelope["scheme_kind"] == "ASYMMETRIC_SIGNATURE"
+
+    if trust_policy is not None:
+        result["trust_policy_version"] = (
+            trust_policy.get("policy_version") if isinstance(trust_policy, dict) else None
+        )
 
     if payload is not None:
         if not verify_payload_digest(envelope, payload):
@@ -144,6 +151,11 @@ def verify_signature(envelope: dict, public_key: bytes, *,
         result["status"] = "VALID"
         result["valid"] = True
         result["reason"] = "OK"
+        # HMAC is shared-key authentication only; SIGNATURE_VERIFIED is
+        # reserved for a scheme whose declared kind is ASYMMETRIC_SIGNATURE.
+        result["verification_class"] = (
+            "MAC_VERIFIED" if kind == "SYMMETRIC_MAC" else "SIGNATURE_VERIFIED"
+        )
     else:
         result["status"] = "INVALID"
         result["reason"] = "SIGNATURE_MISMATCH"

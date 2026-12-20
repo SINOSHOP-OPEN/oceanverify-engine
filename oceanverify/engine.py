@@ -155,7 +155,7 @@ def compute_outcome(record: dict, *, schema_path: str | Path | None = None,
     else:
         outcome = declared if declared in OUTCOMES else "REVIEW_REQUIRED"
     decision = {
-        "schema_version": "1.2.8", "outcome": outcome,
+        "schema_version": "1.2.9", "outcome": outcome,
         "computed_by": "compute_outcome", "channels": channels,
         "blocking_channels": sorted(blocking),
     }
@@ -188,7 +188,7 @@ def create_run_manifest(project_id: str, run_id: str, source_commit: str,
         if decision.get("outcome") != "PASS":
             raise ValueError("decision outcome disagrees with manifest outcome")
     return {
-        "schema_version": "1.2.8", "run_id": run_id, "project_id": project_id,
+        "schema_version": "1.2.9", "run_id": run_id, "project_id": project_id,
         "source_commit": source_commit,
         "runtime": {"python_version": platform.python_version(), "platform": platform.platform()},
         "test_summary": test_summary, "execution_status": "COMPLETED",

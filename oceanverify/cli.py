@@ -1,4 +1,4 @@
-"""OceanVerify CLI (V1.2.8) — one JSON envelope for every subcommand.
+"""OceanVerify CLI (V1.2.9) — one JSON envelope for every subcommand.
 
 Each invocation prints exactly one JSON object with the fields
 ``cli_schema_version, command, ok, exit_code, error_class, error_detail,
@@ -10,12 +10,17 @@ Exit codes:
 1  domain status not ok (INVALID signature, BLOCKED replay, validation errors, audit failed)
 2  contract, input or usage error (error class names the category)
 3  audit incomplete: no failed check but at least one check NOT_AVAILABLE
+
+``error_detail`` is sanitized: absolute filesystem paths are replaced by
+``<redacted-path>`` and no environment variable value is ever echoed. Only the
+single JSON envelope is written to stdout; diagnostics go to stderr.
 """
 from __future__ import annotations
 
 import argparse
 import importlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -58,6 +63,23 @@ class _Parser(argparse.ArgumentParser):
 
 def _dump(obj) -> str:
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False)
+
+
+_PATH_PATTERNS = (
+    re.compile(r"[A-Za-z]:\\[^\s\"';,)]*"),
+    re.compile(r"(?<![A-Za-z0-9_.-])/(?:[^\s\"';,()]+/)*[^\s\"';,()]*"),
+)
+
+
+def sanitize_detail(text) -> str:
+    """Redact absolute filesystem paths and secret-looking values from details."""
+    if text is None:
+        return None
+    out = str(text)
+    for pat in _PATH_PATTERNS:
+        out = pat.sub("<redacted-path>", out)
+    out = re.sub(r"\b[0-9a-fA-F]{32,}\b", "<redacted-hex>", out)
+    return out
 
 
 def _envelope(command, ok, exit_code, error_class, error_detail, missing, result):
@@ -251,10 +273,17 @@ def _cmd_dashboard_validate(args) -> _Outcome:
 def _cmd_manifest(args) -> _Outcome:
     from .manifest import create_evidence_manifest
     payload = _load_json(args.entries)
-    if not isinstance(payload, dict) or "engine_version" not in payload or "entries" not in payload:
-        raise CLIInputError("manifest input requires engine_version and entries",
-                            missing=["engine_version", "entries"])
-    manifest = create_evidence_manifest(payload["engine_version"], payload["entries"])
+    required = ["engine_version", "source_commit", "entries"]
+    if not isinstance(payload, dict) or any(k not in payload for k in required):
+        missing = [k for k in required if not isinstance(payload, dict) or k not in payload]
+        raise CLIInputError("manifest input requires " + ", ".join(required), missing=missing)
+    kwargs = {}
+    if "source_repository" in payload:
+        kwargs["source_repository"] = payload["source_repository"]
+    if "trust_policy_version" in payload:
+        kwargs["trust_policy_version"] = payload["trust_policy_version"]
+    manifest = create_evidence_manifest(payload["engine_version"], payload["entries"],
+                                        source_commit=payload["source_commit"], **kwargs)
     return _ok(manifest)
 
 
@@ -279,6 +308,20 @@ def _cmd_audit(args) -> _Outcome:
     return _ok(report)
 
 
+def _cmd_audit_package(args) -> _Outcome:
+    from .audit import build_audit_package
+    package = build_audit_package(
+        Path(args.root), commit=args.commit, tarball_sha256=args.tarball_sha256,
+    )
+    if args.output:
+        target = Path(args.output)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(_dump(package) + "\n", encoding="utf-8")
+    if not package["ok"]:
+        return _domain_not_ok(package, "public audit checks not all AUDIT_PASS")
+    return _ok(package)
+
+
 _HANDLERS = {
     "validate": _cmd_validate,
     "demo-run": _cmd_demo_run,
@@ -290,6 +333,7 @@ _HANDLERS = {
     "dashboard-validate": _cmd_dashboard_validate,
     "manifest": _cmd_manifest,
     "audit": _cmd_audit,
+    "audit-package": _cmd_audit_package,
 }
 
 
@@ -338,6 +382,12 @@ def _build_parser():
     au = sub.add_parser("audit", help="run public repository audit checks R6-01..R6-05")
     au.add_argument("--root", default=".")
     au.add_argument("--output", help="optional path to write the audit report JSON")
+
+    ap = sub.add_parser("audit-package", help="build a third-party read-only audit package")
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--commit", help="full 40-hex commit SHA being audited (optional)")
+    ap.add_argument("--tarball-sha256", help="SHA-256 of the downloaded source archive (optional)")
+    ap.add_argument("--output", help="optional path to write the audit package JSON")
     return parser
 
 
@@ -347,29 +397,32 @@ def dispatch(argv=None):
     try:
         args = parser.parse_args(argv)
     except CLIUsageError as exc:
-        env = _envelope("unknown", False, EXIT_CONTRACT_ERROR, "USAGE_ERROR", str(exc), [], None)
+        env = _envelope("unknown", False, EXIT_CONTRACT_ERROR, "USAGE_ERROR",
+                        sanitize_detail(exc), [], None)
         return env, EXIT_CONTRACT_ERROR
     command = args.command
     try:
         outcome = _HANDLERS[command](args)
     except CLIInputError as exc:
-        env = _envelope(command, False, EXIT_CONTRACT_ERROR, "INPUT_UNAVAILABLE", str(exc),
-                        exc.missing, None)
+        env = _envelope(command, False, EXIT_CONTRACT_ERROR, "INPUT_UNAVAILABLE",
+                        sanitize_detail(exc), [sanitize_detail(m) for m in exc.missing], None)
         return env, EXIT_CONTRACT_ERROR
     except ValueError as exc:
         env = _envelope(command, False, EXIT_CONTRACT_ERROR, "CONTRACT_ERROR",
-                        exc.__class__.__name__ + ": " + str(exc), [], None)
+                        sanitize_detail(exc.__class__.__name__ + ": " + str(exc)), [], None)
         return env, EXIT_CONTRACT_ERROR
     except FileNotFoundError as exc:
-        env = _envelope(command, False, EXIT_CONTRACT_ERROR, "INPUT_UNAVAILABLE", str(exc),
-                        [str(exc.filename or "")], None)
+        env = _envelope(command, False, EXIT_CONTRACT_ERROR, "INPUT_UNAVAILABLE",
+                        sanitize_detail(exc), [sanitize_detail(str(exc.filename or ""))], None)
         return env, EXIT_CONTRACT_ERROR
     except Exception as exc:
+        # Never leak internals: only the exception class name is reported.
         env = _envelope(command, False, EXIT_CONTRACT_ERROR, "INTERNAL_ERROR",
-                        exc.__class__.__name__ + ": " + str(exc), [], None)
+                        "INTERNAL_ERROR:" + exc.__class__.__name__, [], None)
         return env, EXIT_CONTRACT_ERROR
     env = _envelope(command, outcome.ok, outcome.exit_code, outcome.error_class,
-                    None if outcome.ok else outcome.detail, outcome.missing, outcome.result)
+                    None if outcome.ok else sanitize_detail(outcome.detail),
+                    [sanitize_detail(m) for m in outcome.missing], outcome.result)
     return env, outcome.exit_code
 
 

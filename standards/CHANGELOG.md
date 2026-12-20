@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.2.9 — 2026-12-20 (release integrity anchors & trust-root separation)
+
+- Feature freeze retained: no new analysis algorithm and no new OVE module.
+- Trust-root fields in the evidence manifest: full 40-hex `source_commit`,
+  `source_repository` and `trust_policy_version` (manifest schema 1.1). Entry
+  source commits are full 40-hex; a cross-version or cross-commit link is
+  reported, never silently accepted.
+- Verification class separation in signature verification: HMAC-SHA256 yields
+  `MAC_VERIFIED` (symmetric MAC only); asymmetric schemes yield
+  `SIGNATURE_VERIFIED` when a provider verifies them. Neither is a public-key
+  identity claim for a symmetric key.
+- Evidence-chain audit separates `chain_status` (CHAIN_COMPLETE /
+  CHAIN_INCOMPLETE / CHAIN_MISMATCH), `integrity_status`,
+  `trust_verification_status` and `engineering_validity=NOT_JUDGED`. Replay
+  match still never produces an engineering PASS.
+- OVC-07 `audit-package` CLI: build a read-only third-party audit package with
+  per-file SHA-256 digest manifest, aggregate tree digest, the public audit
+  result and external anchors (`source_commit`, `tarball_sha256`) declared by
+  the verifier. Local paths are redacted in the public CLI envelope.
+- Remote replay provenance additionally records Python/OS/pip-freeze and
+  clears PYTHONPATH; all runtime facts are computed at run time.
+- Audit contract fixtures and negative tests are updated to the new manifest
+  and CLI envelope semantics. No private content is added.
+
 ## 1.2.8 — 2026-12-20 (independent audit & evidence assurance)
 - Feature freeze: no new analysis algorithm and no new OVE module.
 - Audit toolkit `oceanverify/audit.py`: R6-01 signature terminology; R6-02
@@ -29,43 +53,6 @@
 - Tests: `tests/test_v128_audit.py` adds cross-module negative tests for
   invalid signatures, tampered replay records, private fields, missing sources,
   cross-version evidence and CLI envelope consistency.
-
-- Public gate: the cross-repository risk rule contract is now anchored. The expected
-  canonical digest of the contract and the digest of the shared fixture corpus are
-  embedded in `gate_public.py`, the contract is parsed with duplicate-key and BOM
-  rejection, and the generic risk-form detector plus the implementation-layer pattern
-  detector now also scan the gate and tool sources (self-test sample lines excepted).
-- Angle detection no longer requires a following word character; the previous form
-  silently missed a degree marker at the end of a line or before punctuation.
-- Shared behaviour coverage: `tests/contract-fixtures/` with `expected-results.json`,
-  `tools/contract_conformance.py` (result digest must match the anchored value) and
-  `tools/verify_contract_mirror.py` (byte-identical copies across repositories).
-- CI runs the conformance check and the mirror check; the remote tarball replay runs
-  the conformance check inside the extracted tree.
-
-- Contract version governance: `standards/public-risk-rule-contract.lock.json` records
-  the canonical source repository, commit and path; `tools/verify_contract_version.py`
-  checks version monotonicity, lock digest, canonical-source byte identity and the
-  baseline comparison independently of the gate anchors.
-- Contract negative tests: `tools/contract_negative_tests.py` requires fifteen
-  mutations to be refused.
-- Cross-repository differential report: `reports/contract_conformance.json` records
-  contract version, contract digest, corpus digest, detected categories per case id
-  and the result digest, never the fixture text.
-
-- Anti-bypass contract governance: immutable trusted baseline lock, verification-tool
-  integrity manifest anchored in gate sources, machine-checkable change classes linked
-  to the behaviour result digest, and required-check coverage enforcement.
-- Conformance evidence split into a byte-identical shared payload and a per-repository
-  execution attestation; comparison now checks corpus identity, every case outcome and
-  canonical digests separately.
-- Fixture baseline lock with published history plus a deterministic mutation corpus
-  of 456 cases covering whitespace, newline, case, comments, context boundaries,
-  strings and token order.
-- Third-party release replay from a fixed commit archive in a clean directory; status
-  is MATCH, MISMATCH, INDETERMINATE or BLOCKED.
-- Script declaration initialisers are now exempted from the generic detector while
-  named-parameter assignments inside loop bodies remain detectable.
 
 ## 1.2.7 — 2026-12-20 (integration, CLI and release assurance)
 - OVE-13/OVE-17 integration: `oceanverify/integration.py` binds a replay record

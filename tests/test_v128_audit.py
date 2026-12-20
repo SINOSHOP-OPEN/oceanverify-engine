@@ -54,7 +54,7 @@ def _record():
         "schema_version": "1.0",
         "package_id": "PKG-AUDIT-01",
         "project_id": "OV-AUDIT",
-        "source_commit": "0123456789abcdef",
+        "source_commit": "a"*40,
         "engine_version": VERSION,
         "inputs": inputs,
         "input_digest": calculate_digest(canonicalize(inputs)),
@@ -80,17 +80,17 @@ def _manifest(engine_version=None, source_commit=None, include_ove13=True):
             "module_id": "OVE-13",
             "record_id": "R-13",
             "record_digest": bundle["replay_record_digest"],
-            "source_commit": source_commit or "0123456789abcdef",
+            "source_commit": source_commit or "a"*40,
             "review_status": "NOT_REVIEWED",
         })
     entries.append({
         "module_id": "OVE-17",
         "record_id": "R-17",
         "record_digest": "b" * 64,
-        "source_commit": "0123456789abcdef",
+        "source_commit": "a"*40,
         "review_status": "NOT_REVIEWED",
     })
-    return create_evidence_manifest(engine_version or VERSION, entries)
+    return create_evidence_manifest(engine_version or VERSION, entries, source_commit=source_commit or "a"*40)
 
 
 def _copy_tree(tmp_path):
@@ -112,13 +112,13 @@ def _copy_tree(tmp_path):
 def test_chain_audit_complete_and_never_pass():
     bundle = _bundle()
     report = audit_evidence_chain(bundle, _manifest(), public_key=KEY)
-    assert report["chain_status"] == "COMPLETE"
+    assert report["chain_status"] == "CHAIN_COMPLETE"
     assert report["links"]["replay_record_digest_bound"] is True
     assert report["links"]["envelope_payload_digest_bound"] is True
     assert report["links"]["manifest_entry_bound"] is True
     assert report["links"]["manifest_engine_version_match"] is True
     assert report["links"]["manifest_source_commit_match"] is True
-    assert report["links"]["signature_status"] == "VERIFIED"
+    assert report["links"]["signature_status"] == "MAC_VERIFIED"
     assert report["trust_status"] == "SIGNATURE_VALID"
     assert report["evidence_trust_display"] == "SOFTWARE_EVIDENCE_ONLY"
     assert report["replay_match_produces_pass"] is False
@@ -128,7 +128,7 @@ def test_chain_audit_complete_and_never_pass():
 
 def test_chain_audit_requires_public_key():
     report = audit_evidence_chain(_bundle(), _manifest())
-    assert report["chain_status"] == "INCOMPLETE"
+    assert report["chain_status"] == "CHAIN_INCOMPLETE"
     assert report["links"]["signature_status"] == NOT_AVAILABLE
     assert report["trust_status"] == NOT_AVAILABLE
     assert "SIGNATURE_NOT_VERIFIED:NO_PUBLIC_KEY" in report["findings"]
@@ -138,7 +138,7 @@ def test_chain_audit_detects_modified_replay_record():
     bundle = _bundle()
     bundle["replay_record"]["comparison"] = "MISMATCH"
     report = audit_evidence_chain(bundle, _manifest(), public_key=KEY)
-    assert report["chain_status"] == "MISMATCH"
+    assert report["chain_status"] == "CHAIN_MISMATCH"
     assert report["links"]["replay_record_digest_bound"] is False
     assert "REPLAY_RECORD_MODIFIED" in report["findings"]
     assert report["trust_status"] == "WITHHELD"
@@ -148,7 +148,7 @@ def test_chain_audit_detects_modified_replay_record():
 def test_chain_audit_withholds_on_invalid_signature():
     bundle = _bundle()
     report = audit_evidence_chain(bundle, _manifest(), public_key=b"wrong-public-key")
-    assert report["chain_status"] == "INCOMPLETE"
+    assert report["chain_status"] == "CHAIN_INCOMPLETE"
     assert report["links"]["signature_status"] == "NOT_VERIFIED"
     assert report["trust_status"] == "WITHHELD"
     assert report["evidence_trust_display"] == "NOT_TRUSTED"
@@ -158,30 +158,30 @@ def test_chain_audit_detects_cross_version_links():
     bundle = _bundle()
     mixed_version = audit_evidence_chain(
         bundle, _manifest(engine_version="1.2.7"), public_key=KEY)
-    assert mixed_version["chain_status"] == "INCOMPLETE"
+    assert mixed_version["chain_status"] == "CHAIN_INCOMPLETE"
     assert mixed_version["links"]["manifest_engine_version_match"] is False
     assert "CROSS_VERSION_LINK:engine_version" in mixed_version["findings"]
 
     mixed_commit = audit_evidence_chain(
-        bundle, _manifest(source_commit="fedcba9876543210"), public_key=KEY)
-    assert mixed_commit["chain_status"] == "INCOMPLETE"
+        bundle, _manifest(source_commit="f"*40), public_key=KEY)
+    assert mixed_commit["chain_status"] == "CHAIN_INCOMPLETE"
     assert mixed_commit["links"]["manifest_source_commit_match"] is False
     assert "CROSS_VERSION_LINK:source_commit" in mixed_commit["findings"]
 
 
 def test_chain_audit_missing_manifest_entry_or_invalid_inputs():
     report = audit_evidence_chain(_bundle(), _manifest(include_ove13=False), public_key=KEY)
-    assert report["chain_status"] == "INCOMPLETE"
+    assert report["chain_status"] == "CHAIN_INCOMPLETE"
     assert report["links"]["manifest_entry_bound"] is False
     assert "MISSING_MANIFEST_ENTRY:OVE-13" in report["findings"]
 
     bad_bundle = audit_evidence_chain({"bundle_type": "SIGNED_REPLAY_RECORD"},
                                       _manifest(), public_key=KEY)
-    assert bad_bundle["chain_status"] == "MISMATCH"
+    assert bad_bundle["chain_status"] == "CHAIN_MISMATCH"
     assert bad_bundle["findings"][0].startswith("BUNDLE_INVALID:")
 
     bad_manifest = audit_evidence_chain(_bundle(), {"schema_version": "1.0"}, public_key=KEY)
-    assert bad_manifest["chain_status"] == "MISMATCH"
+    assert bad_manifest["chain_status"] == "CHAIN_MISMATCH"
     assert bad_manifest["findings"][0].startswith("MANIFEST_INVALID:")
 
 
@@ -295,7 +295,10 @@ def test_cli_envelope_matrix_and_audit_exit_codes(tmp_path, capsys):
 
     env, code = dispatch(["uncertainty", "--record", str(tmp_path / "absent.json")])
     assert code == 2 and env["error_class"] == "INPUT_UNAVAILABLE"
-    assert env["missing"] == [str(tmp_path / "absent.json")]
+    # V1.2.9 sanitizes local paths in the public envelope; presence is checked
+    # by count and redaction, not by echoing the absolute path.
+    assert len(env["missing"]) == 1
+    assert env["missing"][0] == "<redacted-path>"
 
     bad_json = tmp_path / "bad.json"
     bad_json.write_text("{not json", encoding="utf-8")
@@ -319,7 +322,7 @@ def test_cli_audit_output_file_and_stdout_envelope(tmp_path, capsys):
 def test_dashboard_source_snapshot_and_private_field_rejection():
     record = build_dashboard_record({
         "VERSION": VERSION,
-        "source_commit": "0123456789abcdef",
+        "source_commit": "a"*40,
         "checked_at": "2026-12-20T00:00:00+08:00",
         "ci_status": "success",
         "private_model": {"weights": [1, 2]},
@@ -333,7 +336,7 @@ def test_dashboard_source_snapshot_and_private_field_rejection():
     assert source["freshness_verified_against_live_repo"] is False
     assert source["unreviewed_logs_displayed"] is False
 
-    partial = build_dashboard_record({"VERSION": VERSION, "source_commit": "0123456789abcdef"})
+    partial = build_dashboard_record({"VERSION": VERSION, "source_commit": "a"*40})
     assert partial["checked_at"] == DASH_NOT_AVAILABLE
     assert describe_dashboard_source(partial)["freshness_status"] == DASH_NOT_AVAILABLE
 
@@ -371,7 +374,7 @@ def test_boundary_declarations_in_reports():
         "observable_ids": ["obs-a"],
         "comparison_method": "OBSERVABLE_DIFFERENCE_RATIO",
         "acceptance_rule_reference": "RULE-01",
-        "source_revision": "0123456789abcdef",
+        "source_revision": "a"*40,
         "limitations": ["synthetic fixture"], "review_status": "NOT_REVIEWED",
     }
     policy = {"policy_version": "1.0", "method": "OBSERVABLE_DIFFERENCE_RATIO",

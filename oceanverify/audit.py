@@ -24,7 +24,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import platform
 import re
+import sys
 import tempfile
 from pathlib import Path
 
@@ -186,9 +188,28 @@ def check_r6_01_terminology(root: Path) -> dict:
 # ---------------------------------------------------------------------------
 
 def audit_evidence_chain(bundle: dict, manifest: dict, *, public_key: bytes | None = None,
-                         trust_policy: dict | None = None) -> dict:
-    """Audit the chain Replay Record -> Record Digest -> Signature Envelope ->
-    Trust Verification -> Evidence Manifest without claiming engineering PASS."""
+                         trust_policy: dict | None = None,
+                         expected_source_commit: str | None = None,
+                         expected_repository: str | None = None) -> dict:
+    """Audit Replay Record -> Record Digest -> Signature Envelope -> Trust
+    Verification -> Evidence Manifest without claiming engineering validity.
+
+    The result separates four concepts explicitly:
+
+    - ``chain_status``: CHAIN_COMPLETE / CHAIN_INCOMPLETE / CHAIN_MISMATCH
+      (whether manifest entries and cross-version links agree; says nothing
+      about trust or engineering validity);
+    - ``integrity_status``: INTEGRITY_VALID / INTEGRITY_INVALID (digests match
+      the content and the envelope binds the same digest);
+    - ``trust_verification_status``: TRUST_VERIFIED / TRUST_NOT_VERIFIED /
+      NOT_AVAILABLE and ``trust_verified`` boolean (signature verified under
+      the supplied key and trust policy; HMAC yields MAC_VERIFIED, never a
+      public-key identity claim);
+    - ``engineering_validity``: always NOT_JUDGED.
+
+    ``expected_source_commit`` / ``expected_repository`` compare the manifest
+    trust root against the commit/repository the verifier actually audited.
+    """
     findings = []
     links = {
         "replay_record_digest_bound": False,
@@ -196,42 +217,49 @@ def audit_evidence_chain(bundle: dict, manifest: dict, *, public_key: bytes | No
         "manifest_entry_bound": False,
         "manifest_engine_version_match": False,
         "manifest_source_commit_match": False,
+        "manifest_trust_root_match": NOT_AVAILABLE,
         "signature_status": NOT_AVAILABLE,
     }
     trust_status = NOT_AVAILABLE
+    trust_verification_status = "NOT_AVAILABLE"
+    trust_verified = False
     evidence_trust_display = "NOT_TRUSTED"
+    integrity_status = "INTEGRITY_INVALID"
     signature_verification = None
+    manifest_trust_status = "NOT_AVAILABLE"
+    base = {
+        "audit_type": "EVIDENCE_CHAIN_AUDIT",
+        "schema_version": AUDIT_SCHEMA_VERSION,
+        "trust_verified": False,
+        "engineering_validity": "NOT_JUDGED",
+        "replay_match_produces_pass": False,
+        "review_status": REVIEW_STATUS,
+        "limitations": list(AUDIT_LIMITATIONS),
+    }
+
+    if isinstance(manifest, dict):
+        base["manifest_source_repository"] = manifest.get("source_repository", NOT_AVAILABLE)
+        base["manifest_source_commit"] = manifest.get("source_commit", NOT_AVAILABLE)
+        base["manifest_trust_policy_version"] = manifest.get("trust_policy_version", NOT_AVAILABLE)
 
     try:
         validate_signed_replay_bundle(bundle)
     except Exception as exc:  # integration/contract errors
-        return {
-            "audit_type": "EVIDENCE_CHAIN_AUDIT",
-            "schema_version": AUDIT_SCHEMA_VERSION,
-            "chain_status": "MISMATCH",
-            "links": links,
-            "trust_status": "WITHHELD",
-            "evidence_trust_display": "NOT_TRUSTED",
-            "findings": ["BUNDLE_INVALID:" + str(exc)],
-            "replay_match_produces_pass": False,
-            "review_status": REVIEW_STATUS,
-            "limitations": list(AUDIT_LIMITATIONS),
-        }
+        return dict(base, chain_status="CHAIN_MISMATCH", integrity_status=integrity_status,
+                    links=links, trust_status="WITHHELD",
+                    trust_verification_status="TRUST_NOT_VERIFIED",
+                    manifest_trust_status=NOT_AVAILABLE,
+                    evidence_trust_display="NOT_TRUSTED",
+                    findings=["BUNDLE_INVALID:" + str(exc)])
     try:
         validate_evidence_manifest(manifest)
     except (ManifestError, ValueError) as exc:
-        return {
-            "audit_type": "EVIDENCE_CHAIN_AUDIT",
-            "schema_version": AUDIT_SCHEMA_VERSION,
-            "chain_status": "MISMATCH",
-            "links": links,
-            "trust_status": "WITHHELD",
-            "evidence_trust_display": "NOT_TRUSTED",
-            "findings": ["MANIFEST_INVALID:" + str(exc)],
-            "replay_match_produces_pass": False,
-            "review_status": REVIEW_STATUS,
-            "limitations": list(AUDIT_LIMITATIONS),
-        }
+        return dict(base, chain_status="CHAIN_MISMATCH", integrity_status=integrity_status,
+                    links=links, trust_status="WITHHELD",
+                    trust_verification_status="TRUST_NOT_VERIFIED",
+                    manifest_trust_status=NOT_AVAILABLE,
+                    evidence_trust_display="NOT_TRUSTED",
+                    findings=["MANIFEST_INVALID:" + str(exc)])
 
     record = bundle["replay_record"]
     recomputed = calculate_digest(canonicalize(record))
@@ -243,6 +271,8 @@ def audit_evidence_chain(bundle: dict, manifest: dict, *, public_key: bytes | No
     )
     if not links["envelope_payload_digest_bound"]:
         findings.append("ENVELOPE_DIGEST_MISMATCH")
+    if links["replay_record_digest_bound"] and links["envelope_payload_digest_bound"]:
+        integrity_status = "INTEGRITY_VALID"
 
     entries = manifest["entries"]
     ove13 = [e for e in entries if e["module_id"] == "OVE-13"]
@@ -255,46 +285,70 @@ def audit_evidence_chain(bundle: dict, manifest: dict, *, public_key: bytes | No
         findings.append("CROSS_VERSION_LINK:engine_version")
     if matching:
         links["manifest_source_commit_match"] = all(
-            e["source_commit"] == record["source_commit"] for e in matching
+            e["source_commit"] == record["source_commit"]
+            and e["source_commit"] == manifest["source_commit"] for e in matching
         )
     if not links["manifest_source_commit_match"]:
         findings.append("CROSS_VERSION_LINK:source_commit")
 
+    if expected_source_commit is None and expected_repository is None:
+        links["manifest_trust_root_match"] = NOT_AVAILABLE
+        manifest_trust_status = "NOT_AVAILABLE"
+    else:
+        repo_ok = (expected_repository is None
+                   or manifest["source_repository"] == expected_repository)
+        commit_ok = (expected_source_commit is None
+                     or manifest["source_commit"] == expected_source_commit)
+        root_ok = repo_ok and commit_ok
+        links["manifest_trust_root_match"] = root_ok
+        manifest_trust_status = "TRUSTED_SOURCE" if root_ok else "UNTRUSTED_SOURCE"
+        if not root_ok:
+            findings.append("UNTRUSTED_MANIFEST_SOURCE")
+
     if public_key is None:
         links["signature_status"] = NOT_AVAILABLE
         trust_status = "NOT_AVAILABLE"
+        trust_verification_status = "NOT_AVAILABLE"
         findings.append("SIGNATURE_NOT_VERIFIED:NO_PUBLIC_KEY")
     else:
         signature_verification = verify_signed_replay_bundle(
             bundle, public_key, trust_policy=trust_policy
         )
         verified = signature_verification["bundle_status"] == "SIGNED_REPLAY_VERIFIED"
-        links["signature_status"] = "VERIFIED" if verified else "NOT_VERIFIED"
+        vclass = signature_verification.get("verification_class", "NOT_VERIFIED")
+        links["signature_status"] = vclass if verified else "NOT_VERIFIED"
+        links["verification_class"] = vclass
         trust_status = signature_verification["trust_status"]
+        trust_verified = bool(verified)
+        trust_verification_status = (
+            signature_verification.get("trust_verification_status")
+            or ("TRUST_VERIFIED" if verified else "TRUST_NOT_VERIFIED")
+        )
         evidence_trust_display = signature_verification["evidence_trust_display"]
+        base["trust_policy_version"] = signature_verification.get("trust_policy_version")
         if not verified:
             findings.append("SIGNATURE_NOT_VERIFIED:" + str(signature_verification.get("reason", "")))
 
-    if not (links["replay_record_digest_bound"] and links["envelope_payload_digest_bound"]):
-        chain_status = "MISMATCH"
+    if integrity_status == "INTEGRITY_INVALID":
+        chain_status = "CHAIN_MISMATCH"
     elif findings:
-        chain_status = "INCOMPLETE"
+        chain_status = "CHAIN_INCOMPLETE"
     else:
-        chain_status = "COMPLETE"
+        chain_status = "CHAIN_COMPLETE"
 
-    return {
-        "audit_type": "EVIDENCE_CHAIN_AUDIT",
-        "schema_version": AUDIT_SCHEMA_VERSION,
-        "chain_status": chain_status,
-        "links": links,
-        "trust_status": trust_status,
-        "evidence_trust_display": evidence_trust_display,
-        "signature_reason": (signature_verification or {}).get("reason", NOT_AVAILABLE),
-        "findings": findings,
-        "replay_match_produces_pass": False,
-        "review_status": REVIEW_STATUS,
-        "limitations": list(AUDIT_LIMITATIONS),
-    }
+    return dict(
+        base,
+        chain_status=chain_status,
+        integrity_status=integrity_status,
+        links=links,
+        trust_status=trust_status,
+        trust_verification_status=trust_verification_status,
+        trust_verified=trust_verified,
+        manifest_trust_status=manifest_trust_status,
+        evidence_trust_display=evidence_trust_display,
+        signature_reason=(signature_verification or {}).get("reason", NOT_AVAILABLE),
+        findings=findings,
+    )
 
 
 def check_r6_02_chain_contract(root: Path) -> dict:
@@ -477,9 +531,9 @@ def _cli_matrix():
                 entries.append({
                     "module_id": mid, "record_id": "AUD-" + mid,
                     "record_digest": ("%x" % (i + 1)) * 64,
-                    "source_commit": "0123456789abcdef", "review_status": "NOT_REVIEWED",
+                    "source_commit": "a"*40, "review_status": "NOT_REVIEWED",
                 })
-            put("entries.json", {"engine_version": "fixture", "entries": entries})
+            put("entries.json", {"engine_version": "fixture", "source_commit": "a"*40, "entries": entries})
             put("demo_record.json", {"broken": True})
 
             cases = [
@@ -520,10 +574,113 @@ def _cli_matrix():
     return rows
 
 
+def _cli_negative_rows():
+    """Negative paths for every subcommand plus an adapter that raises."""
+    from .cli import dispatch
+
+    rows = []
+
+    def row(env, command, case, want_exit, want_class):
+        detail = env.get("error_detail")
+        rows.append({
+            "command": command,
+            "case": case,
+            "exit_code": env.get("exit_code"),
+            "error_class": env.get("error_class"),
+            "envelope_keys_ok": set(env) == set(CLI_ENVELOPE_FIELDS),
+            "ok_matches_exit": env.get("ok") is (env.get("exit_code") == 0),
+            "expected_exit_ok": env.get("exit_code") == want_exit,
+            "expected_class_ok": env.get("error_class") == want_class,
+            "missing_is_list": isinstance(env.get("missing"), list),
+            "detail_is_str_or_none": detail is None or isinstance(detail, str),
+        })
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        absent = base / "absent.json"
+        bad_json = base / "bad.json"
+        bad_json.write_text("{not json", encoding="utf-8")
+        empty = base / "empty.json"
+        empty.write_text("{}", encoding="utf-8")
+        (base / "boom_adapter.py").write_text(
+            "def explode(inputs):\n"
+            "    raise RuntimeError('secret-key-material at ' + __file__)\n",
+            encoding="utf-8",
+        )
+        import importlib
+        sys.path.insert(0, str(base))
+        try:
+            importlib.invalidate_caches()
+            missing_cases = [
+                ("replay", ["replay", "--package", str(absent)]),
+                ("verify-signature", ["verify-signature", "--envelope", str(absent), "--key-hex", "00"]),
+                ("uncertainty", ["uncertainty", "--record", str(absent)]),
+                ("convergence", ["convergence", "--record", str(absent),
+                                 "--results", str(absent), "--policy", str(absent)]),
+                ("cross-validate", ["cross-validate", "--record", str(absent),
+                                    "--model-a", str(absent), "--model-b", str(absent)]),
+                ("dashboard-validate", ["dashboard-validate", "--readings", str(absent)]),
+                ("manifest", ["manifest", "--entries", str(absent)]),
+            ]
+            for command, argv in missing_cases:
+                env, _ = dispatch(argv)
+                row(env, command, "missing_input", 2, "INPUT_UNAVAILABLE")
+            bad_cases = [
+                ("manifest", ["manifest", "--entries", str(empty)]),
+                ("uncertainty", ["uncertainty", "--record", str(empty)]),
+                ("convergence", ["convergence", "--record", str(empty),
+                                 "--results", str(empty), "--policy", str(empty)]),
+                ("cross-validate", ["cross-validate", "--record", str(empty),
+                                    "--model-a", str(empty), "--model-b", str(empty)]),
+                ("dashboard-validate", ["dashboard-validate", "--readings", str(bad_json)]),
+            ]
+            for command, argv in bad_cases:
+                env, _ = dispatch(argv)
+                row(env, command, "invalid_or_contract_input", 2, env.get("error_class"))
+            env, _ = dispatch(["replay"])
+            row(env, "replay", "usage_error", 2, "USAGE_ERROR")
+            env, _ = dispatch(["no-such-command"])
+            row(env, "unknown", "unknown_command", 2, "USAGE_ERROR")
+            boom_pkg = base / "boom_package.json"
+            boom_pkg.write_text(json.dumps({
+                "schema_version": "1.0", "package_id": "PKG-BOOM-01",
+                "project_id": "OV-BOOM", "source_commit": "a"*40,
+                "engine_version": "fixture", "inputs": {"steps": [1]},
+                "input_digest": calculate_digest(canonicalize({"steps": [1]})),
+                "expected_outputs": {"total": 1},
+                "expected_output_digest": calculate_digest(canonicalize({"total": 1})),
+                "verification_scope": "PUBLIC_METHOD_REPLAY",
+            }), encoding="utf-8")
+            env, _ = dispatch(["replay", "--package", str(boom_pkg),
+                               "--adapter", "boom_adapter:explode"])
+            detail = str(env.get("error_detail") or "")
+            rows.append({
+                "command": "replay",
+                "case": "internal_error_sanitized",
+                "exit_code": env.get("exit_code"),
+                "error_class": env.get("error_class"),
+                "envelope_keys_ok": set(env) == set(CLI_ENVELOPE_FIELDS),
+                "ok_matches_exit": env.get("ok") is False,
+                "expected_exit_ok": env.get("exit_code") == 1,
+                "expected_class_ok": env.get("error_class") == "DOMAIN_STATUS_NOT_OK",
+                "missing_is_list": isinstance(env.get("missing"), list),
+                "detail_is_str_or_none": isinstance(env.get("error_detail"), str),
+                "no_path_leak": str(base) not in detail and "boom_adapter" not in detail,
+                "no_secret_leak": "secret-key-material" not in detail,
+            })
+            env, _ = dispatch(["audit", "--root", str(base / "absent_root")])
+            row(env, "audit", "root_unavailable", 3, "AUDIT_INCOMPLETE")
+            env, _ = dispatch(["audit-package", "--root", str(base / "absent_root")])
+            row(env, "audit-package", "root_unavailable", 1, "DOMAIN_STATUS_NOT_OK")
+        finally:
+            sys.path.remove(str(base))
+    return rows
+
+
 def check_r6_03_cli_contract() -> dict:
     title = "CLI JSON envelope, error class and exit-code consistency"
     try:
-        rows = _cli_matrix()
+        rows = _cli_matrix() + _cli_negative_rows()
     except Exception as exc:
         return _result("R6-03", title, AUDIT_FAIL,
                        {"error": exc.__class__.__name__ + ": " + str(exc), "rows": []},
@@ -531,7 +688,9 @@ def check_r6_03_cli_contract() -> dict:
     passed = bool(rows) and all(
         r["envelope_keys_ok"] and r["ok_matches_exit"] and r["expected_exit_ok"]
         and r["expected_class_ok"] and r["missing_is_list"]
-        and (r.get("missing_lists_path", True))
+        and r.get("detail_is_str_or_none", True)
+        and r.get("missing_lists_path", True)
+        and r.get("no_path_leak", True) and r.get("no_secret_leak", True)
         for r in rows
     )
     return _result("R6-03", title, AUDIT_PASS if passed else AUDIT_FAIL,
@@ -565,6 +724,11 @@ def check_r6_04_remote_replay(root: Path) -> dict:
         "runs_version_gate": "verify_version.py" in workflow,
         "runs_public_audit": "oceanverify.cli audit" in workflow,
         "import_origin_guard": "oceanverify.__file__" in workflow,
+        "records_python_version": ("python -VV" in workflow or "python --version" in workflow),
+        "records_os": "uname -a" in workflow,
+        "records_pip_freeze": "pip freeze" in workflow,
+        "clears_pythonpath": ("unset PYTHONPATH" in workflow or "PYTHONPATH=" in workflow),
+        "records_commit_digest": "commit=${{ github.sha }}" in workflow,
     }
     passed = all(tokens.values())
     evidence = {"checks": tokens, "workflow_sha256": _sha256_text(workflow)}
@@ -690,4 +854,95 @@ def run_public_audit(root) -> dict:
         "review_status": REVIEW_STATUS,
         "boundary_statement": BOUNDARY_STATEMENT,
         "limitations": list(AUDIT_LIMITATIONS),
+    }
+
+
+# ---------------------------------------------------------------------------
+# OVC-07: third-party read-only audit package with external digest anchors
+# ---------------------------------------------------------------------------
+
+_AUDIT_PACKAGE_EXCLUDE_DIRS = {
+    ".git", "__pycache__", ".pytest_cache", "build", "dist", ".venv", "venv",
+    "*.egg-info", ".mypy_cache", ".ruff_cache", "htmlcov",
+}
+_AUDIT_PACKAGE_TEXT_SUFFIXES = {
+    ".py", ".md", ".json", ".yaml", ".yml", ".toml", ".txt", ".cfg", ".ini",
+    ".txt", ".sh", ".example", "",
+}
+
+
+def _public_tree_files(root: Path) -> list[Path]:
+    files = []
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root)
+        parts = set(rel.parts)
+        if parts & _AUDIT_PACKAGE_EXCLUDE_DIRS:
+            continue
+        if any(p.endswith(".egg-info") for p in rel.parts):
+            continue
+        if path.suffix.lower() not in _AUDIT_PACKAGE_TEXT_SUFFIXES and path.name not in {
+            "VERSION", "LICENSE", "CNAME", "Dockerfile", "Makefile",
+        }:
+            continue
+        files.append(path)
+    return sorted(files, key=lambda p: str(p.relative_to(root)).replace("\\", "/"))
+
+
+def build_audit_package(root, *, commit: str | None = None,
+                        tarball_sha256: str | None = None) -> dict:
+    """Build a read-only, third-party audit package for the public tree.
+
+    The package binds: (1) a per-file SHA-256 manifest over public text files,
+    (2) an aggregate tree digest computed over the sorted manifest, (3) the
+    public audit results, and (4) external anchors (full commit and downloaded
+    tarball SHA-256) that are supplied by the verifier, not invented here.
+    It stores no private content and never claims engineering validity.
+    """
+    root = Path(root)
+    if not root.is_dir():
+        return {
+            "package_type": "PUBLIC_AUDIT_PACKAGE",
+            "schema_version": AUDIT_SCHEMA_VERSION,
+            "ok": False,
+            "missing": [str(root)],
+            "error_class": "ROOT_UNAVAILABLE",
+            "review_status": REVIEW_STATUS,
+            "engineering_validity": "NOT_JUDGED",
+        }
+    import hashlib as _hl
+    files = _public_tree_files(root)
+    entries = []
+    for path in files:
+        data = path.read_bytes()
+        rel = str(path.relative_to(root)).replace("\\", "/")
+        entries.append({"path": rel, "sha256": _hl.sha256(data).hexdigest(), "bytes": len(data)})
+    canonical_manifest = json.dumps(entries, sort_keys=True, separators=(",", ":"))
+    tree_digest = _hl.sha256(canonical_manifest.encode("utf-8")).hexdigest()
+    audit = run_public_audit(root)
+    external_anchors = {
+        "source_commit": commit or "NOT_DECLARED",
+        "tarball_sha256": tarball_sha256 or "NOT_DECLARED",
+        "commit_declared_by_verifier": bool(commit),
+        "tarball_declared_by_verifier": bool(tarball_sha256),
+    }
+    ok = audit["ok"] and bool(entries)
+    return {
+        "package_type": "PUBLIC_AUDIT_PACKAGE",
+        "schema_version": AUDIT_SCHEMA_VERSION,
+        "ok": ok,
+        "file_count": len(entries),
+        "tree_digest": tree_digest,
+        "tree_digest_algorithm": "SHA-256 over sorted per-file digest manifest",
+        "files": entries,
+        "external_anchors": external_anchors,
+        "public_audit": audit,
+        "review_status": REVIEW_STATUS,
+        "engineering_validity": "NOT_JUDGED",
+        "replay_match_produces_pass": False,
+        "limitations": list(AUDIT_LIMITATIONS) + [
+            "Tree digest binds the public file set only; it does not establish authorship or correctness.",
+            "External anchors are declared by the verifier and are not independently confirmed by this package.",
+        ],
     }
