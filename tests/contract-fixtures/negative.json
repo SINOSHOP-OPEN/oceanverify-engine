@@ -1,0 +1,14 @@
+{
+  "group": "negative",
+  "intent": "every case in this file must produce no hit",
+  "cases": [
+    {"id": "N01", "category": "none", "text": "the record is verified by script"},
+    {"id": "N02", "category": "RC-04", "text": "two decimals only 0.12"},
+    {"id": "N03", "category": "RC-08", "text": "k = 0"},
+    {"id": "N04", "category": "none", "text": "release version 1.2.8"},
+    {"id": "N05", "category": "none", "text": "digest algorithm sha256"},
+    {"id": "N06", "category": "RC-01", "text": "42 items counted"},
+    {"id": "N07", "category": "RC-02", "text": "percent sign without number %"},
+    {"id": "N08", "category": "RC-03", "text": "degree marker without number 度"}
+  ]
+}

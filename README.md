@@ -38,6 +38,9 @@ and publishes.
 | Dashboard whitelist | [oceanverify/dashboard.py](oceanverify/dashboard.py) |
 | Integration & manifest contract | [standards/integration-manifest.md](standards/integration-manifest.md) |
 | Public audit & evidence assurance (V1.2.8) | [standards/public-audit.md](standards/public-audit.md) |
+| Cross-repo risk rule contract | [standards/public-risk-rule-contract.json](standards/public-risk-rule-contract.json) |
+| Shared conformance corpus | [tests/contract-fixtures/](tests/contract-fixtures/) |
+| Conformance and mirror tools | [tools/](tools/) |
 | Capability registry (six public modules) | [registry/capabilities.json](registry/capabilities.json) |
 | Replay engine | [oceanverify/replay/](oceanverify/replay/) |
 | Signature envelope layer | [oceanverify/signatures/](oceanverify/signatures/) |
@@ -398,3 +401,10 @@ Never commit credentials, private keys, personal data, export-controlled data,
 or restricted engineering models. Hashes establish integrity relative to a
 known digest; they do not prove correctness or authorship. Use signed attestations
 and protected branches for stronger provenance.
+
+The public-layer risk rule contract is shared with the policy repository. It declares rule
+categories and exclusion boundaries only. Category coverage and behaviour coverage are
+verified separately: the shared fixture corpus under `tests/contract-fixtures/` decides
+behaviour, and both repositories must produce the same result digest on it. The expected
+digests of the contract and the corpus are anchored inside the gate source, so any change
+to either appears as a gate-source diff.

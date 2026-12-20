@@ -30,6 +30,19 @@
   invalid signatures, tampered replay records, private fields, missing sources,
   cross-version evidence and CLI envelope consistency.
 
+- Public gate: the cross-repository risk rule contract is now anchored. The expected
+  canonical digest of the contract and the digest of the shared fixture corpus are
+  embedded in `gate_public.py`, the contract is parsed with duplicate-key and BOM
+  rejection, and the generic risk-form detector plus the implementation-layer pattern
+  detector now also scan the gate and tool sources (self-test sample lines excepted).
+- Angle detection no longer requires a following word character; the previous form
+  silently missed a degree marker at the end of a line or before punctuation.
+- Shared behaviour coverage: `tests/contract-fixtures/` with `expected-results.json`,
+  `tools/contract_conformance.py` (result digest must match the anchored value) and
+  `tools/verify_contract_mirror.py` (byte-identical copies across repositories).
+- CI runs the conformance check and the mirror check; the remote tarball replay runs
+  the conformance check inside the extracted tree.
+
 ## 1.2.7 — 2026-12-20 (integration, CLI and release assurance)
 - OVE-13/OVE-17 integration: `oceanverify/integration.py` binds a replay record
   to a signature envelope; replay record digest and signature are verified

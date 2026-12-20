@@ -1,0 +1,13 @@
+{
+  "group": "boundary",
+  "intent": "cases at the edge of a rule; the expected outcome of each case is given in expected-results.json",
+  "cases": [
+    {"id": "B01", "category": "RC-04", "text": "exactly three decimals 0.123"},
+    {"id": "B02", "category": "RC-04", "text": "two decimals 0.12"},
+    {"id": "B03", "category": "RC-01", "text": "unit without space 12MPa"},
+    {"id": "B04", "category": "RC-08", "text": "lowercase symbol gm = 1"},
+    {"id": "B05", "category": "RC-02", "text": "three digit percent 100 %"},
+    {"id": "B06", "category": "RC-03", "text": "degree symbol at end 15°"},
+    {"id": "B07", "category": "EX-02", "text": "var K = 0.1234"}
+  ]
+}

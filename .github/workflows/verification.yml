@@ -24,6 +24,10 @@ jobs:
           python -m oceanverify.cli validate examples/demo/verification.json --evidence-root examples/demo
       - name: Public-layer gate
         run: python gate_public.py
+      - name: Shared contract conformance
+        run: python tools/contract_conformance.py
+      - name: Cross-repository contract mirror
+        run: python tools/verify_contract_mirror.py
       - name: Version consistency gate
         run: python verify_version.py
       - name: Public audit self-check (R6-01..R6-05)

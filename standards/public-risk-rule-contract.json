@@ -1,12 +1,53 @@
 {
   "contract_id": "public-risk-rule-contract",
-  "contract_version": "1.0.0",
+  "contract_version": "2.0.0",
   "title": "Public-layer risk rule contract",
   "statement": "This contract defines rule CATEGORIES and exclusion BOUNDARIES only. It contains no project-specific value, no numeric fingerprint, no physical implementation feature and no calibration constant. Project-specific rules, if ever needed, live in a private rule library that never enters a public repository.",
   "applies_to": [
     "oceanverify",
     "oceanverify-engine"
   ],
+  "canonicalization": {
+    "input_encoding": "utf-8",
+    "byte_order_mark": "rejected",
+    "duplicate_keys": "rejected",
+    "serialization": "json.dumps with sort_keys=true, separators=(',',':'), ensure_ascii=false",
+    "excluded_keys": [
+      "canonical_sha256"
+    ],
+    "digest_algorithm": "sha256",
+    "digest_encoding": "lowercase-hex"
+  },
+  "source_anchor": {
+    "origin_repository": "SINOSHOP-OPEN/oceanverify",
+    "origin_path": "standards/public-risk-rule-contract.json",
+    "mirror_repositories": [
+      "SINOSHOP-OPEN/oceanverify-engine"
+    ],
+    "mirror_path": "standards/public-risk-rule-contract.json",
+    "mirror_ref": "main",
+    "mirrored_paths": [
+      "standards/public-risk-rule-contract.json",
+      "tests/contract-fixtures/positive.json",
+      "tests/contract-fixtures/negative.json",
+      "tests/contract-fixtures/exclusions.json",
+      "tests/contract-fixtures/boundary.json",
+      "tests/contract-fixtures/expected-results.json",
+      "tools/contract_conformance.py"
+    ],
+    "baseline_commit": "9b0ddc207f157c0e739134dd205839195f639307",
+    "baseline_meaning": "the origin-repository commit this contract version was published on top of; it is not the commit that contains this file",
+    "anchor_mechanism": "every gate source embeds the expected canonical digest as a constant and cross-checks it against the file, so a contract edit always appears as a gate-source diff; a cross-repository mirror check additionally requires the copies in all applying repositories to be byte-identical"
+  },
+  "coverage_model": {
+    "category_coverage": "a gate declares which category ids it implements; every category and exclusion declared by this contract must be implemented",
+    "behavior_coverage": "a shared fixture corpus decides how each category behaves; every applying repository must produce the same result digest on the same corpus",
+    "separation_rule": "declaring a category is not evidence of behaviour; category coverage and behaviour coverage are verified by different checks and neither substitutes for the other",
+    "corpus_path": "tests/contract-fixtures",
+    "corpus_digest": "sha256 of the canonical serialization of the map from corpus file path to the sha256 of its bytes; every gate source embeds it as an anchor",
+    "expected_results_path": "tests/contract-fixtures/expected-results.json",
+    "result_digest": "sha256 of the canonical serialization of the id-to-outcome map a repository produces on the shared corpus"
+  },
   "rule_categories": [
     {
       "id": "RC-01",
@@ -23,7 +64,7 @@
     {
       "id": "RC-03",
       "name": "angle",
-      "intent": "a numeric value followed by a degree marker",
+      "intent": "a numeric value followed by a degree marker, with or without a following word character",
       "public_requirement": "must be detected"
     },
     {
@@ -69,12 +110,13 @@
     {
       "id": "EX-02",
       "name": "script-context",
-      "intent": "loop counters and variable initialisation inside scripts are control flow, not engineering parameters",
+      "intent": "a value that follows a script control-flow or declaration prefix is control flow, not an engineering parameter; a value that is itself the initialiser of a named-parameter assignment is not exempted",
       "public_requirement": "must be exempted"
     }
   ],
   "self_check": {
     "scanner_not_exempt": true,
+    "scanner_not_exempt_scope": "the forbidden-character check, the generic risk-form detector and the implementation-layer pattern detector also scan the gate and tool sources, except lines that carry an explicit self-test sample marker; word-list and registry-identifier detectors scan public content only, because their own definition lists would match themselves",
     "no_hidden_construction": true,
     "hidden_construction_forms": [
       "char-code-construction",
@@ -83,9 +125,33 @@
     ],
     "private_fingerprints": "never-in-public-source"
   },
+  "change_control": {
+    "version_scheme": "semver",
+    "major": "a rule category or exclusion is added, removed or renamed, or detection behaviour changes",
+    "minor": "metadata, wording or governance text changes that do not alter detection behaviour",
+    "patch": "typographical correction",
+    "required_on_change": [
+      "bump contract_version",
+      "recompute canonical_sha256",
+      "update the digest anchor embedded in every gate source",
+      "update the shared corpus and expected results when behaviour changes",
+      "obtain review from two independent reviewers"
+    ],
+    "silent_edit_rule": "a contract edit that is not accompanied by the matching gate-source anchor edit fails the gate; a contract edit that is accompanied by it is still visible as a gate-source diff and must be reviewed"
+  },
   "governance": {
     "contract_change_requires": "version bump plus self-check digest update",
-    "drift_detection": "each repository verifies its own copy against the embedded canonical digest; an edited copy fails its own gate"
+    "drift_detection": "each repository verifies its own copy against the digest anchor embedded in its gate source and against the copy published by the origin repository"
   },
-  "canonical_sha256": "c1f48b09a82225a96e96c93dff5b452fc07206312fd93755fd0d29fa9123b040"
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "summary": "initial category and exclusion contract with a self-verifying digest"
+    },
+    {
+      "version": "2.0.0",
+      "summary": "explicit canonicalisation and duplicate-key rejection, source anchor and mirror check, separated category and behaviour coverage with a shared fixture corpus, change control; the angle category no longer requires a following word character and scanner self-coverage is mandatory for every content detector"
+    }
+  ],
+  "canonical_sha256": "fe7188dbd60aa53da4e7cf01af4e34bddb3f3861f0cd6ba0d011c2e623c7478e"
 }
