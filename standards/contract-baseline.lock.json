@@ -6,6 +6,6 @@
   "baseline_tool_manifest_sha256": "7c9fa5bb2ac8c68de11ccd170c85a4c05fbeb7d05981ebfdbcfda61f2b39a721",
   "canonical_sha256": "a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19",
   "canonical_source": "SINOSHOP-OPEN/oceanverify-engine",
-  "release_commit": "PENDING",
+  "release_commit": "ccb675305808e2df124573527a2fe2377ce7dee3",
   "trusted_baseline_commit": "767d32c1fb289a825924701e7c9a0ec0117ea386"
 }

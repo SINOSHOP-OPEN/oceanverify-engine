@@ -1,7 +1,7 @@
 {
   "canonical_sha256": "35936a4a0c2be3d6a8abfa91d6a9a63b593d0ff56c429156559b49e16c416c94",
   "manifest_version": "1.0.0",
-  "release_commit": "PENDING",
+  "release_commit": "ccb675305808e2df124573527a2fe2377ce7dee3",
   "repositories": {
     "SINOSHOP-OPEN/oceanverify": {
       "gate": "gate_v22.py",

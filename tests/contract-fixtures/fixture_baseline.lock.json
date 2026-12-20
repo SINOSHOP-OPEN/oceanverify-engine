@@ -11,5 +11,5 @@
   ],
   "mutation_expected_sha256": "43eeb3c693a1f8c6393a8933f2b97916b9f252d4be7800130dcb4b3b81e13a22",
   "mutation_set_sha256": "c189a6fbdf14606dd3c30aa6ae3d8e8eedb58badfaa6dd8452caf680e4278c4c",
-  "release_commit": "PENDING"
+  "release_commit": "ccb675305808e2df124573527a2fe2377ce7dee3"
 }

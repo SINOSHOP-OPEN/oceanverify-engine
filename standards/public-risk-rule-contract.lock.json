@@ -4,6 +4,6 @@
   "schema_version": "1",
   "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
   "canonical_source": "SINOSHOP-OPEN/oceanverify-engine",
-  "canonical_commit": "PENDING",
+  "canonical_commit": "ccb675305808e2df124573527a2fe2377ce7dee3",
   "canonical_path": "standards/public-risk-rule-contract.json"
 }
