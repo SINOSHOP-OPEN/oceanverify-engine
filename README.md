@@ -408,3 +408,15 @@ verified separately: the shared fixture corpus under `tests/contract-fixtures/` 
 behaviour, and both repositories must produce the same result digest on it. The expected
 digests of the contract and the corpus are anchored inside the gate source, so any change
 to either appears as a gate-source diff.
+
+## Public verification for engineers
+
+- Method and evidence boundary: [docs/public-verification.md](docs/public-verification.md).
+- One command: `python tools/verify_public.py`; add `--with-release` for clean-room replay.
+- Evidence is split: `reports/release/conformance-payload.json` must be identical in
+  both repositories, while `reports/release/execution-attestation.json` records each
+  repository's execution identity and must not be byte-identical.
+- Trusted baseline: `standards/contract-baseline.lock.json`; tool manifest:
+  `standards/verification-tool-manifest.json`; fixture lock and history:
+  `tests/contract-fixtures/fixture_baseline.lock.json` and `history/`.
+- Missing or unreachable evidence is `INDETERMINATE` / `BLOCKED`, never PASS.

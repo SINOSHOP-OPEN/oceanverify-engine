@@ -1,0 +1,2589 @@
+{
+  "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
+  "contract_id": "public-risk-rule-contract",
+  "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
+  "contract_version": "3.0.0",
+  "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743",
+  "fixture_results": {
+    "B01": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B02": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B03": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "B04": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B05": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "B06": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "B07": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C01": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C02": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C03": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C04": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C05": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C06": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C07": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C08": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C09": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "C10": {
+      "categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "C11": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C12": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C15": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C16": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C17": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C18": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C19": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C21": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C22": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C23": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C24": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C25": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C26": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E02": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N03": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P01": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P02": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P03": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "P04": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "P05": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "P06": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "P07": {
+      "categories": [
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "P08": {
+      "categories": [
+        "RC-07"
+      ],
+      "outcome": "detect"
+    },
+    "P09": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P10": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    }
+  },
+  "fixture_set_sha256": "1aa91567a3785632a6604bc3e648f082ab2fd372798c54b05d3e4e879a775e9e",
+  "mutation_result_digest": "43eeb3c693a1f8c6393a8933f2b97916b9f252d4be7800130dcb4b3b81e13a22",
+  "mutation_results": {
+    "B01-case": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B01-comment": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B01-nl": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B01-order": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B01-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B01-string": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B01-style": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B01-ws": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B02-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B02-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B02-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B02-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B02-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B02-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B02-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B02-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B03-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "B03-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "B03-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "B03-order": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "B03-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B03-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "B03-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "B03-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "B04-case": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "B04-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B04-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B04-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B04-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B04-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B04-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B04-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B05-case": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "B05-comment": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "B05-nl": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "B05-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B05-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B05-string": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "B05-style": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "B05-ws": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "B06-case": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "B06-comment": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "B06-nl": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "B06-order": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "B06-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "B06-string": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "B06-style": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "B06-ws": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "B07-case": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B07-comment": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "B07-nl": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "B07-order": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "B07-script": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "B07-string": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "B07-style": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "B07-ws": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C01-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C01-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C01-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C01-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C01-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C01-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C01-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C01-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C02-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C02-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C02-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C02-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C02-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C02-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C02-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C02-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C03-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C03-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C03-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C03-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C03-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C03-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C03-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C03-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C04-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C04-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C04-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C04-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C04-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C04-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C04-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C04-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C05-case": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C05-comment": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C05-nl": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C05-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C05-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C05-string": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C05-style": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C05-ws": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C06-case": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C06-comment": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C06-nl": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C06-order": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C06-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C06-string": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C06-style": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C06-ws": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C07-case": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C07-comment": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C07-nl": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C07-order": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C07-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C07-string": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C07-style": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C07-ws": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "C08-case": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C08-comment": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C08-nl": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C08-order": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C08-script": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C08-string": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C08-style": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C08-ws": {
+      "categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C09-case": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "C09-comment": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "C09-nl": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "C09-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C09-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C09-string": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "C09-style": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "C09-ws": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "C10-case": {
+      "categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "C10-comment": {
+      "categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "C10-nl": {
+      "categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "C10-order": {
+      "categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "C10-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C10-string": {
+      "categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "C10-style": {
+      "categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "C10-ws": {
+      "categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "C11-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C11-comment": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C11-nl": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C11-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C11-script": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C11-string": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C11-style": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C11-ws": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C12-case": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C12-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C12-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C12-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C12-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C12-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C12-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C12-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C13-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C14-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C15-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C15-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C15-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C15-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C15-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C15-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C15-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C15-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C16-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C16-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C16-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C16-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C16-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C16-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C16-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C16-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C17-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C17-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C17-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C17-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C17-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C17-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C17-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C17-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C18-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C18-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C18-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C18-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C18-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C18-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C18-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C18-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C19-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C19-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C19-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C19-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C19-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C19-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C19-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C19-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C20-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C21-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C21-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C21-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C21-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C21-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C21-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C21-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C21-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "C22-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C22-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C22-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C22-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C22-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C22-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C22-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C22-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C23-case": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C23-comment": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C23-nl": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C23-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C23-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C23-string": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C23-style": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C23-ws": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "C24-case": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C24-comment": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C24-nl": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C24-order": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C24-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C24-string": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C24-style": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C24-ws": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "C25-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C25-comment": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C25-nl": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C25-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C25-script": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C25-string": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C25-style": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C25-ws": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "C26-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C26-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C26-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C26-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C26-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C26-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C26-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "C26-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E01-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E02-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E02-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E02-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E02-order": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "E02-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E02-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E02-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E02-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E03-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E04-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E05-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E06-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N01-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N02-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N03-case": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "N03-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N03-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N03-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N03-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N03-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N03-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N03-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N04-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N05-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N06-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N07-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "N08-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P01-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P01-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P01-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P01-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P01-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P01-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P01-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P01-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P02-case": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P02-comment": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P02-nl": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P02-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P02-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P02-string": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P02-style": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P02-ws": {
+      "categories": [
+        "RC-01"
+      ],
+      "outcome": "detect"
+    },
+    "P03-case": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "P03-comment": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "P03-nl": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "P03-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P03-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P03-string": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "P03-style": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "P03-ws": {
+      "categories": [
+        "RC-02"
+      ],
+      "outcome": "detect"
+    },
+    "P04-case": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "P04-comment": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "P04-nl": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "P04-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P04-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P04-string": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "P04-style": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "P04-ws": {
+      "categories": [
+        "RC-03"
+      ],
+      "outcome": "detect"
+    },
+    "P05-case": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "P05-comment": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "P05-nl": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "P05-order": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "P05-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P05-string": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "P05-style": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "P05-ws": {
+      "categories": [
+        "RC-04"
+      ],
+      "outcome": "detect"
+    },
+    "P06-case": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "P06-comment": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "P06-nl": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "P06-order": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "P06-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P06-string": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "P06-style": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "P06-ws": {
+      "categories": [
+        "RC-05"
+      ],
+      "outcome": "detect"
+    },
+    "P07-case": {
+      "categories": [
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "P07-comment": {
+      "categories": [
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "P07-nl": {
+      "categories": [
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "P07-order": {
+      "categories": [
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "P07-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P07-string": {
+      "categories": [
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "P07-style": {
+      "categories": [
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "P07-ws": {
+      "categories": [
+        "RC-06"
+      ],
+      "outcome": "detect"
+    },
+    "P08-case": {
+      "categories": [
+        "RC-07"
+      ],
+      "outcome": "detect"
+    },
+    "P08-comment": {
+      "categories": [
+        "RC-07"
+      ],
+      "outcome": "detect"
+    },
+    "P08-nl": {
+      "categories": [
+        "RC-07"
+      ],
+      "outcome": "detect"
+    },
+    "P08-order": {
+      "categories": [
+        "RC-07"
+      ],
+      "outcome": "detect"
+    },
+    "P08-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P08-string": {
+      "categories": [
+        "RC-07"
+      ],
+      "outcome": "detect"
+    },
+    "P08-style": {
+      "categories": [
+        "RC-07"
+      ],
+      "outcome": "detect"
+    },
+    "P08-ws": {
+      "categories": [
+        "RC-07"
+      ],
+      "outcome": "detect"
+    },
+    "P09-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P09-comment": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P09-nl": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P09-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P09-script": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P09-string": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P09-style": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P09-ws": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P10-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P10-comment": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P10-nl": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P10-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "P10-script": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P10-string": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P10-style": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    },
+    "P10-ws": {
+      "categories": [
+        "RC-08"
+      ],
+      "outcome": "detect"
+    }
+  },
+  "report_type": "CONFORMANCE_PAYLOAD",
+  "result_digest": "d43cc45f388a3f50ca45ec6af0227e75c4a575ddcedcadc8836613db12b36b2e"
+}

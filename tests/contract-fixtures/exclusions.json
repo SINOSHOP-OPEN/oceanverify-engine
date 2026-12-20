@@ -4,7 +4,7 @@
   "cases": [
     {"id": "E01", "category": "EX-01", "text": "width: 48 %"},
     {"id": "E02", "category": "EX-01", "text": "opacity: 0.1234"},
-    {"id": "E03", "category": "EX-02", "text": "for (let i = 0; i < 3; i++) { K = 1 }"},
+    {"id": "E03", "category": "EX-02", "text": "for (let i = 0; i < 3; i++) { var x = 48 % }"},
     {"id": "E04", "category": "EX-02", "text": "var cfg = [1, 2, 48 %]"},
     {"id": "E05", "category": "EX-01", "text": "<style>.a { margin: 12 MPa }</style>"},
     {"id": "E06", "category": "EX-02", "text": "total = obj.scale * 48 %"}

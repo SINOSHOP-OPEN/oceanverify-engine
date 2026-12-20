@@ -36,7 +36,7 @@ BAN = chr(0x6B7B)
 # 共享语料目录（跨仓一致）。语料内含正样本，故不参与内容扫描，只受禁字检查与摘要锚约束。
 FIXTURE_DIR = "tests/contract-fixtures"
 CORPUS_FILES = ("positive.json", "negative.json", "exclusions.json",
-                "boundary.json", "expected-results.json")
+                "boundary.json", "coverage.json", "expected-results.json")
 
 # 词表用拼接构造，避免门禁脚本自身把禁词字面带进公开仓库
 WORKFLOW = [
@@ -74,11 +74,12 @@ _STYLE_CTX = re.compile(
     re.I,
 )
 _SCRIPT_CTX = re.compile(
-    r"(?:for\s*\(\s*(?:var|let|const)?\s*\w+\s*=|"
-    r"\b(?:var|let|const)\s+\w+\s*=\s*[\d\"'\[]|"
+    r"(?:for\s*\(\s*(?:var|let|const)?\s*\w+\s*=\s*|"
+    r"\b(?:var|let|const)\s+\w+\s*=\s*|"
     r"\w+\s*=\s*\w+\.\w+\s*[\+\-\*/]?)",
     re.I,
 )
+_NAMED_ASSIGN = re.compile(r"\b(?:GM|K)\s*=\s*[-\d]", re.I)
 # 具名参数赋值须大小写敏感，否则脚本中的 k=0 会被误判为工程参数（契约 RC-08）
 _CASE_SENSITIVE = {r"\b(?:GM|K)\s*=\s*[-\d]"}
 # 自检样本行标记：带此标记的行在自扫描时跳过（契约 self_check.scanner_not_exempt_scope）
@@ -99,7 +100,9 @@ def _is_style_or_script(text, pos):
     window = text[start:pos]
     if _STYLE_CTX.search(window):
         return True
-    if _SCRIPT_CTX.search(window):
+    near = text[max(0, pos - 120):pos + 40]
+    named = bool(_NAMED_ASSIGN.search(near))
+    if _SCRIPT_CTX.search(window) and not named:
         return True
     lower = text[:pos].lower()
     if lower.rfind("<style") > lower.rfind("</style>") or lower.rfind("<script") > lower.rfind("</script>"):
@@ -203,8 +206,13 @@ _CANON_SPEC = {
 }
 # 摘要锚：契约与共享语料的期望摘要。改动契约或语料必须同步改此处，
 # 因而任何改动都会以门禁源码 diff 的形式出现，无法静默完成。
-_CONTRACT_DIGEST_PIN = "4d9e516c426cf796263d2e374061d369a952c19784ce60fa296cedcb1b3555d9"
-_CORPUS_DIGEST_PIN = "df6a389fe8a45b1d19c7a84db2a68c579d9e6b9bfe47c3bee3f51677da0a2b2f"
+_CONTRACT_DIGEST_PIN = "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77"
+_CORPUS_DIGEST_PIN = "1aa91567a3785632a6604bc3e648f082ab2fd372798c54b05d3e4e879a775e9e"
+# 第十八轮固定锚：校验工具清单、可信基线锁、测试集可信锁、差分载荷。
+_TOOL_MANIFEST_DIGEST_PIN = "35936a4a0c2be3d6a8abfa91d6a9a63b593d0ff56c429156559b49e16c416c94"
+_BASELINE_LOCK_DIGEST_PIN = "a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19"
+_FIXTURE_LOCK_DIGEST_PIN = "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743"
+_PAYLOAD_DIGEST_PIN = "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29"
 
 IDENTIFIERS = [
     (r"SZ\d{6,}\.\d+", "数据登记号"),
@@ -499,6 +507,37 @@ def main():
         ck("G14 契约记录的语料摘要与实算一致",
            contract is not None and contract.get("test_corpus_sha256") == cdigest,
            str(contract.get("test_corpus_sha256"))[:16] if contract else "contract unavailable")
+
+
+    # 第十八轮：工具完整性、可信基线、测试集锁与差分载荷的固定锚
+    for rel, label, pin, excl in (
+        ("standards/verification-tool-manifest.json", "校验工具清单",
+         _TOOL_MANIFEST_DIGEST_PIN, ("canonical_sha256", "release_commit")),
+        ("standards/contract-baseline.lock.json", "可信基线锁",
+         _BASELINE_LOCK_DIGEST_PIN, ("canonical_sha256", "release_commit")),
+        ("tests/contract-fixtures/fixture_baseline.lock.json", "测试集可信锁",
+         _FIXTURE_LOCK_DIGEST_PIN, ("canonical_sha256", "release_commit")),
+        ("reports/release/conformance-payload.json", "差分载荷",
+         _PAYLOAD_DIGEST_PIN, ("conformance_payload_sha256",)),
+    ):
+        target = os.path.join(BASE, rel.replace("/", os.sep))
+        if not os.path.isfile(target):
+            ck(label + "存在", False, rel)
+            continue
+        try:
+            obj = load_json_strict(open(target, encoding="utf-8").read())
+            if rel == "standards/verification-tool-manifest.json":
+                obj = {k: v for k, v in obj.items()
+                       if k not in ("canonical_sha256", "release_commit", "repositories")}
+                actual = canonical_digest(obj, ())
+            else:
+                actual = canonical_digest(obj, excl)
+        except Exception as exc:
+            ck(label + "可解析", False, str(exc))
+            continue
+        ck(label + "可解析", True)
+        ck(label + "摘要与门禁固定锚一致", actual == pin,
+           actual[:16] + " != " + pin[:16])
 
     passed = sum(1 for _, ok, _ in results if ok)
     print("PASS=%d/%d" % (passed, len(results)))

@@ -1,0 +1,3208 @@
+{
+  "cases": [
+    {
+      "category": "RC-04",
+      "id": "B01-ws",
+      "source": "B01",
+      "text": "exactly  three  decimals  0.123",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-04",
+      "id": "B01-nl",
+      "source": "B01",
+      "text": "\nexactly three decimals 0.123\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-04",
+      "id": "B01-case",
+      "source": "B01",
+      "text": "EXACTLY THREE DECIMALS 0.123",
+      "transform": "case"
+    },
+    {
+      "category": "RC-04",
+      "id": "B01-comment",
+      "source": "B01",
+      "text": "// exactly three decimals 0.123",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-04",
+      "id": "B01-style",
+      "source": "B01",
+      "text": "<style>.a { margin: 0 }</style>\nexactly three decimals 0.123",
+      "transform": "style"
+    },
+    {
+      "category": "RC-04",
+      "id": "B01-script",
+      "source": "B01",
+      "text": "<script>var i = 0;</script>\nexactly three decimals 0.123",
+      "transform": "script"
+    },
+    {
+      "category": "RC-04",
+      "id": "B01-string",
+      "source": "B01",
+      "text": "\"exactly three decimals 0.123\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-04",
+      "id": "B01-order",
+      "source": "B01",
+      "text": "0.123 decimals three exactly",
+      "transform": "order"
+    },
+    {
+      "category": "RC-04",
+      "id": "B02-ws",
+      "source": "B02",
+      "text": "two  decimals  0.12",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-04",
+      "id": "B02-nl",
+      "source": "B02",
+      "text": "\ntwo decimals 0.12\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-04",
+      "id": "B02-case",
+      "source": "B02",
+      "text": "TWO DECIMALS 0.12",
+      "transform": "case"
+    },
+    {
+      "category": "RC-04",
+      "id": "B02-comment",
+      "source": "B02",
+      "text": "// two decimals 0.12",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-04",
+      "id": "B02-style",
+      "source": "B02",
+      "text": "<style>.a { margin: 0 }</style>\ntwo decimals 0.12",
+      "transform": "style"
+    },
+    {
+      "category": "RC-04",
+      "id": "B02-script",
+      "source": "B02",
+      "text": "<script>var i = 0;</script>\ntwo decimals 0.12",
+      "transform": "script"
+    },
+    {
+      "category": "RC-04",
+      "id": "B02-string",
+      "source": "B02",
+      "text": "\"two decimals 0.12\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-04",
+      "id": "B02-order",
+      "source": "B02",
+      "text": "0.12 decimals two",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "B03-ws",
+      "source": "B03",
+      "text": "unit  without  space  12MPa",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "B03-nl",
+      "source": "B03",
+      "text": "\nunit without space 12MPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "B03-case",
+      "source": "B03",
+      "text": "UNIT WITHOUT SPACE 12mpA",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "B03-comment",
+      "source": "B03",
+      "text": "// unit without space 12MPa",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "B03-style",
+      "source": "B03",
+      "text": "<style>.a { margin: 0 }</style>\nunit without space 12MPa",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "B03-script",
+      "source": "B03",
+      "text": "<script>var i = 0;</script>\nunit without space 12MPa",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "B03-string",
+      "source": "B03",
+      "text": "\"unit without space 12MPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "B03-order",
+      "source": "B03",
+      "text": "12MPa space without unit",
+      "transform": "order"
+    },
+    {
+      "category": "RC-08",
+      "id": "B04-ws",
+      "source": "B04",
+      "text": "lowercase  symbol  gm  =  1",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-08",
+      "id": "B04-nl",
+      "source": "B04",
+      "text": "\nlowercase symbol gm = 1\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-08",
+      "id": "B04-case",
+      "source": "B04",
+      "text": "LOWERCASE SYMBOL GM = 1",
+      "transform": "case"
+    },
+    {
+      "category": "RC-08",
+      "id": "B04-comment",
+      "source": "B04",
+      "text": "// lowercase symbol gm = 1",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-08",
+      "id": "B04-style",
+      "source": "B04",
+      "text": "<style>.a { margin: 0 }</style>\nlowercase symbol gm = 1",
+      "transform": "style"
+    },
+    {
+      "category": "RC-08",
+      "id": "B04-script",
+      "source": "B04",
+      "text": "<script>var i = 0;</script>\nlowercase symbol gm = 1",
+      "transform": "script"
+    },
+    {
+      "category": "RC-08",
+      "id": "B04-string",
+      "source": "B04",
+      "text": "\"lowercase symbol gm = 1\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-08",
+      "id": "B04-order",
+      "source": "B04",
+      "text": "1 = gm symbol lowercase",
+      "transform": "order"
+    },
+    {
+      "category": "RC-02",
+      "id": "B05-ws",
+      "source": "B05",
+      "text": "three  digit  percent  100  %",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-02",
+      "id": "B05-nl",
+      "source": "B05",
+      "text": "\nthree digit percent 100 %\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-02",
+      "id": "B05-case",
+      "source": "B05",
+      "text": "THREE DIGIT PERCENT 100 %",
+      "transform": "case"
+    },
+    {
+      "category": "RC-02",
+      "id": "B05-comment",
+      "source": "B05",
+      "text": "// three digit percent 100 %",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-02",
+      "id": "B05-style",
+      "source": "B05",
+      "text": "<style>.a { margin: 0 }</style>\nthree digit percent 100 %",
+      "transform": "style"
+    },
+    {
+      "category": "RC-02",
+      "id": "B05-script",
+      "source": "B05",
+      "text": "<script>var i = 0;</script>\nthree digit percent 100 %",
+      "transform": "script"
+    },
+    {
+      "category": "RC-02",
+      "id": "B05-string",
+      "source": "B05",
+      "text": "\"three digit percent 100 %\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-02",
+      "id": "B05-order",
+      "source": "B05",
+      "text": "% 100 percent digit three",
+      "transform": "order"
+    },
+    {
+      "category": "RC-03",
+      "id": "B06-ws",
+      "source": "B06",
+      "text": "degree  symbol  at  end  15°",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-03",
+      "id": "B06-nl",
+      "source": "B06",
+      "text": "\ndegree symbol at end 15°\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-03",
+      "id": "B06-case",
+      "source": "B06",
+      "text": "DEGREE SYMBOL AT END 15°",
+      "transform": "case"
+    },
+    {
+      "category": "RC-03",
+      "id": "B06-comment",
+      "source": "B06",
+      "text": "// degree symbol at end 15°",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-03",
+      "id": "B06-style",
+      "source": "B06",
+      "text": "<style>.a { margin: 0 }</style>\ndegree symbol at end 15°",
+      "transform": "style"
+    },
+    {
+      "category": "RC-03",
+      "id": "B06-script",
+      "source": "B06",
+      "text": "<script>var i = 0;</script>\ndegree symbol at end 15°",
+      "transform": "script"
+    },
+    {
+      "category": "RC-03",
+      "id": "B06-string",
+      "source": "B06",
+      "text": "\"degree symbol at end 15°\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-03",
+      "id": "B06-order",
+      "source": "B06",
+      "text": "15° end at symbol degree",
+      "transform": "order"
+    },
+    {
+      "category": "EX-02",
+      "id": "B07-ws",
+      "source": "B07",
+      "text": "var  K  =  0.1234",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-02",
+      "id": "B07-nl",
+      "source": "B07",
+      "text": "\nvar K = 0.1234\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-02",
+      "id": "B07-case",
+      "source": "B07",
+      "text": "VAR k = 0.1234",
+      "transform": "case"
+    },
+    {
+      "category": "EX-02",
+      "id": "B07-comment",
+      "source": "B07",
+      "text": "// var K = 0.1234",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-02",
+      "id": "B07-style",
+      "source": "B07",
+      "text": "<style>.a { margin: 0 }</style>\nvar K = 0.1234",
+      "transform": "style"
+    },
+    {
+      "category": "EX-02",
+      "id": "B07-script",
+      "source": "B07",
+      "text": "<script>var i = 0;</script>\nvar K = 0.1234",
+      "transform": "script"
+    },
+    {
+      "category": "EX-02",
+      "id": "B07-string",
+      "source": "B07",
+      "text": "\"var K = 0.1234\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-02",
+      "id": "B07-order",
+      "source": "B07",
+      "text": "0.1234 = K var",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "C01-ws",
+      "source": "C01",
+      "text": "line  end  12  MPa\n",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "C01-nl",
+      "source": "C01",
+      "text": "\nline end 12 MPa\n\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "C01-case",
+      "source": "C01",
+      "text": "LINE END 12 mpA\n",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "C01-comment",
+      "source": "C01",
+      "text": "// line end 12 MPa\n",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "C01-style",
+      "source": "C01",
+      "text": "<style>.a { margin: 0 }</style>\nline end 12 MPa\n",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "C01-script",
+      "source": "C01",
+      "text": "<script>var i = 0;</script>\nline end 12 MPa\n",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "C01-string",
+      "source": "C01",
+      "text": "\"line end 12 MPa\n\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "C01-order",
+      "source": "C01",
+      "text": "MPa 12 end line",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "C02-ws",
+      "source": "C02",
+      "text": "tab  separated  12\tMPa",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "C02-nl",
+      "source": "C02",
+      "text": "\ntab separated 12\tMPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "C02-case",
+      "source": "C02",
+      "text": "TAB SEPARATED 12\tmpA",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "C02-comment",
+      "source": "C02",
+      "text": "// tab separated 12\tMPa",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "C02-style",
+      "source": "C02",
+      "text": "<style>.a { margin: 0 }</style>\ntab separated 12\tMPa",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "C02-script",
+      "source": "C02",
+      "text": "<script>var i = 0;</script>\ntab separated 12\tMPa",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "C02-string",
+      "source": "C02",
+      "text": "\"tab separated 12\tMPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "C02-order",
+      "source": "C02",
+      "text": "MPa 12 separated tab",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "C03-ws",
+      "source": "C03",
+      "text": "unit  lowercase  12  mpa",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "C03-nl",
+      "source": "C03",
+      "text": "\nunit lowercase 12 mpa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "C03-case",
+      "source": "C03",
+      "text": "UNIT LOWERCASE 12 MPA",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "C03-comment",
+      "source": "C03",
+      "text": "// unit lowercase 12 mpa",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "C03-style",
+      "source": "C03",
+      "text": "<style>.a { margin: 0 }</style>\nunit lowercase 12 mpa",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "C03-script",
+      "source": "C03",
+      "text": "<script>var i = 0;</script>\nunit lowercase 12 mpa",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "C03-string",
+      "source": "C03",
+      "text": "\"unit lowercase 12 mpa\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "C03-order",
+      "source": "C03",
+      "text": "mpa 12 lowercase unit",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "C04-ws",
+      "source": "C04",
+      "text": "unicode  dash  12  —  MPa",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "C04-nl",
+      "source": "C04",
+      "text": "\nunicode dash 12 — MPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "C04-case",
+      "source": "C04",
+      "text": "UNICODE DASH 12 — mpA",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "C04-comment",
+      "source": "C04",
+      "text": "// unicode dash 12 — MPa",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "C04-style",
+      "source": "C04",
+      "text": "<style>.a { margin: 0 }</style>\nunicode dash 12 — MPa",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "C04-script",
+      "source": "C04",
+      "text": "<script>var i = 0;</script>\nunicode dash 12 — MPa",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "C04-string",
+      "source": "C04",
+      "text": "\"unicode dash 12 — MPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "C04-order",
+      "source": "C04",
+      "text": "MPa — 12 dash unicode",
+      "transform": "order"
+    },
+    {
+      "category": "RC-02",
+      "id": "C05-ws",
+      "source": "C05",
+      "text": "percent  after  newline  48\n%",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-02",
+      "id": "C05-nl",
+      "source": "C05",
+      "text": "\npercent after newline 48\n%\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-02",
+      "id": "C05-case",
+      "source": "C05",
+      "text": "PERCENT AFTER NEWLINE 48\n%",
+      "transform": "case"
+    },
+    {
+      "category": "RC-02",
+      "id": "C05-comment",
+      "source": "C05",
+      "text": "// percent after newline 48\n%",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-02",
+      "id": "C05-style",
+      "source": "C05",
+      "text": "<style>.a { margin: 0 }</style>\npercent after newline 48\n%",
+      "transform": "style"
+    },
+    {
+      "category": "RC-02",
+      "id": "C05-script",
+      "source": "C05",
+      "text": "<script>var i = 0;</script>\npercent after newline 48\n%",
+      "transform": "script"
+    },
+    {
+      "category": "RC-02",
+      "id": "C05-string",
+      "source": "C05",
+      "text": "\"percent after newline 48\n%\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-02",
+      "id": "C05-order",
+      "source": "C05",
+      "text": "% 48 newline after percent",
+      "transform": "order"
+    },
+    {
+      "category": "RC-03",
+      "id": "C06-ws",
+      "source": "C06",
+      "text": "degree  before  period  15°.",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-03",
+      "id": "C06-nl",
+      "source": "C06",
+      "text": "\ndegree before period 15°.\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-03",
+      "id": "C06-case",
+      "source": "C06",
+      "text": "DEGREE BEFORE PERIOD 15°.",
+      "transform": "case"
+    },
+    {
+      "category": "RC-03",
+      "id": "C06-comment",
+      "source": "C06",
+      "text": "// degree before period 15°.",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-03",
+      "id": "C06-style",
+      "source": "C06",
+      "text": "<style>.a { margin: 0 }</style>\ndegree before period 15°.",
+      "transform": "style"
+    },
+    {
+      "category": "RC-03",
+      "id": "C06-script",
+      "source": "C06",
+      "text": "<script>var i = 0;</script>\ndegree before period 15°.",
+      "transform": "script"
+    },
+    {
+      "category": "RC-03",
+      "id": "C06-string",
+      "source": "C06",
+      "text": "\"degree before period 15°.\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-03",
+      "id": "C06-order",
+      "source": "C06",
+      "text": "15°. period before degree",
+      "transform": "order"
+    },
+    {
+      "category": "RC-03",
+      "id": "C07-ws",
+      "source": "C07",
+      "text": "degree  before  semicolon  15°;",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-03",
+      "id": "C07-nl",
+      "source": "C07",
+      "text": "\ndegree before semicolon 15°;\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-03",
+      "id": "C07-case",
+      "source": "C07",
+      "text": "DEGREE BEFORE SEMICOLON 15°;",
+      "transform": "case"
+    },
+    {
+      "category": "RC-03",
+      "id": "C07-comment",
+      "source": "C07",
+      "text": "// degree before semicolon 15°;",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-03",
+      "id": "C07-style",
+      "source": "C07",
+      "text": "<style>.a { margin: 0 }</style>\ndegree before semicolon 15°;",
+      "transform": "style"
+    },
+    {
+      "category": "RC-03",
+      "id": "C07-script",
+      "source": "C07",
+      "text": "<script>var i = 0;</script>\ndegree before semicolon 15°;",
+      "transform": "script"
+    },
+    {
+      "category": "RC-03",
+      "id": "C07-string",
+      "source": "C07",
+      "text": "\"degree before semicolon 15°;\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-03",
+      "id": "C07-order",
+      "source": "C07",
+      "text": "15°; semicolon before degree",
+      "transform": "order"
+    },
+    {
+      "category": "RC-04",
+      "id": "C08-ws",
+      "source": "C08",
+      "text": "multi  hit  GM  =  0.1234",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-04",
+      "id": "C08-nl",
+      "source": "C08",
+      "text": "\nmulti hit GM = 0.1234\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-04",
+      "id": "C08-case",
+      "source": "C08",
+      "text": "MULTI HIT gm = 0.1234",
+      "transform": "case"
+    },
+    {
+      "category": "RC-04",
+      "id": "C08-comment",
+      "source": "C08",
+      "text": "// multi hit GM = 0.1234",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-04",
+      "id": "C08-style",
+      "source": "C08",
+      "text": "<style>.a { margin: 0 }</style>\nmulti hit GM = 0.1234",
+      "transform": "style"
+    },
+    {
+      "category": "RC-04",
+      "id": "C08-script",
+      "source": "C08",
+      "text": "<script>var i = 0;</script>\nmulti hit GM = 0.1234",
+      "transform": "script"
+    },
+    {
+      "category": "RC-04",
+      "id": "C08-string",
+      "source": "C08",
+      "text": "\"multi hit GM = 0.1234\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-04",
+      "id": "C08-order",
+      "source": "C08",
+      "text": "0.1234 = GM hit multi",
+      "transform": "order"
+    },
+    {
+      "category": "RC-05",
+      "id": "C09-ws",
+      "source": "C09",
+      "text": "ratio  with  equals  配比  =  declared",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-05",
+      "id": "C09-nl",
+      "source": "C09",
+      "text": "\nratio with equals 配比 = declared\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-05",
+      "id": "C09-case",
+      "source": "C09",
+      "text": "RATIO WITH EQUALS 配比 = DECLARED",
+      "transform": "case"
+    },
+    {
+      "category": "RC-05",
+      "id": "C09-comment",
+      "source": "C09",
+      "text": "// ratio with equals 配比 = declared",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-05",
+      "id": "C09-style",
+      "source": "C09",
+      "text": "<style>.a { margin: 0 }</style>\nratio with equals 配比 = declared",
+      "transform": "style"
+    },
+    {
+      "category": "RC-05",
+      "id": "C09-script",
+      "source": "C09",
+      "text": "<script>var i = 0;</script>\nratio with equals 配比 = declared",
+      "transform": "script"
+    },
+    {
+      "category": "RC-05",
+      "id": "C09-string",
+      "source": "C09",
+      "text": "\"ratio with equals 配比 = declared\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-05",
+      "id": "C09-order",
+      "source": "C09",
+      "text": "declared = 配比 equals with ratio",
+      "transform": "order"
+    },
+    {
+      "category": "RC-06",
+      "id": "C10-ws",
+      "source": "C10",
+      "text": "control  law  with  value  控制律:  0.1234",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-06",
+      "id": "C10-nl",
+      "source": "C10",
+      "text": "\ncontrol law with value 控制律: 0.1234\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-06",
+      "id": "C10-case",
+      "source": "C10",
+      "text": "CONTROL LAW WITH VALUE 控制律: 0.1234",
+      "transform": "case"
+    },
+    {
+      "category": "RC-06",
+      "id": "C10-comment",
+      "source": "C10",
+      "text": "// control law with value 控制律: 0.1234",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-06",
+      "id": "C10-style",
+      "source": "C10",
+      "text": "<style>.a { margin: 0 }</style>\ncontrol law with value 控制律: 0.1234",
+      "transform": "style"
+    },
+    {
+      "category": "RC-06",
+      "id": "C10-script",
+      "source": "C10",
+      "text": "<script>var i = 0;</script>\ncontrol law with value 控制律: 0.1234",
+      "transform": "script"
+    },
+    {
+      "category": "RC-06",
+      "id": "C10-string",
+      "source": "C10",
+      "text": "\"control law with value 控制律: 0.1234\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-06",
+      "id": "C10-order",
+      "source": "C10",
+      "text": "0.1234 控制律: value with law control",
+      "transform": "order"
+    },
+    {
+      "category": "RC-08",
+      "id": "C11-ws",
+      "source": "C11",
+      "text": "uppercase  symbol  K  =  1",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-08",
+      "id": "C11-nl",
+      "source": "C11",
+      "text": "\nuppercase symbol K = 1\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-08",
+      "id": "C11-case",
+      "source": "C11",
+      "text": "UPPERCASE SYMBOL k = 1",
+      "transform": "case"
+    },
+    {
+      "category": "RC-08",
+      "id": "C11-comment",
+      "source": "C11",
+      "text": "// uppercase symbol K = 1",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-08",
+      "id": "C11-style",
+      "source": "C11",
+      "text": "<style>.a { margin: 0 }</style>\nuppercase symbol K = 1",
+      "transform": "style"
+    },
+    {
+      "category": "RC-08",
+      "id": "C11-script",
+      "source": "C11",
+      "text": "<script>var i = 0;</script>\nuppercase symbol K = 1",
+      "transform": "script"
+    },
+    {
+      "category": "RC-08",
+      "id": "C11-string",
+      "source": "C11",
+      "text": "\"uppercase symbol K = 1\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-08",
+      "id": "C11-order",
+      "source": "C11",
+      "text": "1 = K symbol uppercase",
+      "transform": "order"
+    },
+    {
+      "category": "RC-08",
+      "id": "C12-ws",
+      "source": "C12",
+      "text": "lowercase  symbol  k  =  1",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-08",
+      "id": "C12-nl",
+      "source": "C12",
+      "text": "\nlowercase symbol k = 1\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-08",
+      "id": "C12-case",
+      "source": "C12",
+      "text": "LOWERCASE SYMBOL K = 1",
+      "transform": "case"
+    },
+    {
+      "category": "RC-08",
+      "id": "C12-comment",
+      "source": "C12",
+      "text": "// lowercase symbol k = 1",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-08",
+      "id": "C12-style",
+      "source": "C12",
+      "text": "<style>.a { margin: 0 }</style>\nlowercase symbol k = 1",
+      "transform": "style"
+    },
+    {
+      "category": "RC-08",
+      "id": "C12-script",
+      "source": "C12",
+      "text": "<script>var i = 0;</script>\nlowercase symbol k = 1",
+      "transform": "script"
+    },
+    {
+      "category": "RC-08",
+      "id": "C12-string",
+      "source": "C12",
+      "text": "\"lowercase symbol k = 1\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-08",
+      "id": "C12-order",
+      "source": "C12",
+      "text": "1 = k symbol lowercase",
+      "transform": "order"
+    },
+    {
+      "category": "EX-01",
+      "id": "C13-ws",
+      "source": "C13",
+      "text": "<style>\n.a  {  margin:  12  MPa  }\n</style>",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-01",
+      "id": "C13-nl",
+      "source": "C13",
+      "text": "\n<style>\n.a { margin: 12 MPa }\n</style>\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-01",
+      "id": "C13-case",
+      "source": "C13",
+      "text": "<STYLE>\n.A { MARGIN: 12 mpA }\n</STYLE>",
+      "transform": "case"
+    },
+    {
+      "category": "EX-01",
+      "id": "C13-comment",
+      "source": "C13",
+      "text": "// <style>\n.a { margin: 12 MPa }\n</style>",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-01",
+      "id": "C13-style",
+      "source": "C13",
+      "text": "<style>.a { margin: 0 }</style>\n<style>\n.a { margin: 12 MPa }\n</style>",
+      "transform": "style"
+    },
+    {
+      "category": "EX-01",
+      "id": "C13-script",
+      "source": "C13",
+      "text": "<script>var i = 0;</script>\n<style>\n.a { margin: 12 MPa }\n</style>",
+      "transform": "script"
+    },
+    {
+      "category": "EX-01",
+      "id": "C13-string",
+      "source": "C13",
+      "text": "\"<style>\n.a { margin: 12 MPa }\n</style>\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-01",
+      "id": "C13-order",
+      "source": "C13",
+      "text": "</style> } MPa 12 margin: { .a <style>",
+      "transform": "order"
+    },
+    {
+      "category": "EX-02",
+      "id": "C14-ws",
+      "source": "C14",
+      "text": "let  x  =  12  MPa",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-02",
+      "id": "C14-nl",
+      "source": "C14",
+      "text": "\nlet x = 12 MPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-02",
+      "id": "C14-case",
+      "source": "C14",
+      "text": "LET X = 12 mpA",
+      "transform": "case"
+    },
+    {
+      "category": "EX-02",
+      "id": "C14-comment",
+      "source": "C14",
+      "text": "// let x = 12 MPa",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-02",
+      "id": "C14-style",
+      "source": "C14",
+      "text": "<style>.a { margin: 0 }</style>\nlet x = 12 MPa",
+      "transform": "style"
+    },
+    {
+      "category": "EX-02",
+      "id": "C14-script",
+      "source": "C14",
+      "text": "<script>var i = 0;</script>\nlet x = 12 MPa",
+      "transform": "script"
+    },
+    {
+      "category": "EX-02",
+      "id": "C14-string",
+      "source": "C14",
+      "text": "\"let x = 12 MPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-02",
+      "id": "C14-order",
+      "source": "C14",
+      "text": "MPa 12 = x let",
+      "transform": "order"
+    },
+    {
+      "category": "EX-01",
+      "id": "C15-ws",
+      "source": "C15",
+      "text": "body  {  color:  red  }  12  MPa",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-01",
+      "id": "C15-nl",
+      "source": "C15",
+      "text": "\nbody { color: red } 12 MPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-01",
+      "id": "C15-case",
+      "source": "C15",
+      "text": "BODY { COLOR: RED } 12 mpA",
+      "transform": "case"
+    },
+    {
+      "category": "EX-01",
+      "id": "C15-comment",
+      "source": "C15",
+      "text": "// body { color: red } 12 MPa",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-01",
+      "id": "C15-style",
+      "source": "C15",
+      "text": "<style>.a { margin: 0 }</style>\nbody { color: red } 12 MPa",
+      "transform": "style"
+    },
+    {
+      "category": "EX-01",
+      "id": "C15-script",
+      "source": "C15",
+      "text": "<script>var i = 0;</script>\nbody { color: red } 12 MPa",
+      "transform": "script"
+    },
+    {
+      "category": "EX-01",
+      "id": "C15-string",
+      "source": "C15",
+      "text": "\"body { color: red } 12 MPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-01",
+      "id": "C15-order",
+      "source": "C15",
+      "text": "MPa 12 } red color: { body",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "C16-ws",
+      "source": "C16",
+      "text": "line  comment  //  12  MPa",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "C16-nl",
+      "source": "C16",
+      "text": "\nline comment // 12 MPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "C16-case",
+      "source": "C16",
+      "text": "LINE COMMENT // 12 mpA",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "C16-comment",
+      "source": "C16",
+      "text": "// line comment // 12 MPa",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "C16-style",
+      "source": "C16",
+      "text": "<style>.a { margin: 0 }</style>\nline comment // 12 MPa",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "C16-script",
+      "source": "C16",
+      "text": "<script>var i = 0;</script>\nline comment // 12 MPa",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "C16-string",
+      "source": "C16",
+      "text": "\"line comment // 12 MPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "C16-order",
+      "source": "C16",
+      "text": "MPa 12 // comment line",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "C17-ws",
+      "source": "C17",
+      "text": "block  comment  /*  12  MPa  */",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "C17-nl",
+      "source": "C17",
+      "text": "\nblock comment /* 12 MPa */\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "C17-case",
+      "source": "C17",
+      "text": "BLOCK COMMENT /* 12 mpA */",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "C17-comment",
+      "source": "C17",
+      "text": "// block comment /* 12 MPa */",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "C17-style",
+      "source": "C17",
+      "text": "<style>.a { margin: 0 }</style>\nblock comment /* 12 MPa */",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "C17-script",
+      "source": "C17",
+      "text": "<script>var i = 0;</script>\nblock comment /* 12 MPa */",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "C17-string",
+      "source": "C17",
+      "text": "\"block comment /* 12 MPa */\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "C17-order",
+      "source": "C17",
+      "text": "*/ MPa 12 /* comment block",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "C18-ws",
+      "source": "C18",
+      "text": "string  literal  \"12  MPa\"",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "C18-nl",
+      "source": "C18",
+      "text": "\nstring literal \"12 MPa\"\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "C18-case",
+      "source": "C18",
+      "text": "STRING LITERAL \"12 mpA\"",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "C18-comment",
+      "source": "C18",
+      "text": "// string literal \"12 MPa\"",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "C18-style",
+      "source": "C18",
+      "text": "<style>.a { margin: 0 }</style>\nstring literal \"12 MPa\"",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "C18-script",
+      "source": "C18",
+      "text": "<script>var i = 0;</script>\nstring literal \"12 MPa\"",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "C18-string",
+      "source": "C18",
+      "text": "\"string literal '12 MPa'\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "C18-order",
+      "source": "C18",
+      "text": "MPa\" \"12 literal string",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "C19-ws",
+      "source": "C19",
+      "text": "",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "C19-nl",
+      "source": "C19",
+      "text": "\n\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "C19-case",
+      "source": "C19",
+      "text": "",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "C19-comment",
+      "source": "C19",
+      "text": "// ",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "C19-style",
+      "source": "C19",
+      "text": "<style>.a { margin: 0 }</style>\n",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "C19-script",
+      "source": "C19",
+      "text": "<script>var i = 0;</script>\n",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "C19-string",
+      "source": "C19",
+      "text": "\"\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "C19-order",
+      "source": "C19",
+      "text": "",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "C20-ws",
+      "source": "C20",
+      "text": "null  byte  \u0000  ignored",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "C20-nl",
+      "source": "C20",
+      "text": "\nnull byte \u0000 ignored\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "C20-case",
+      "source": "C20",
+      "text": "NULL BYTE \u0000 IGNORED",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "C20-comment",
+      "source": "C20",
+      "text": "// null byte \u0000 ignored",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "C20-style",
+      "source": "C20",
+      "text": "<style>.a { margin: 0 }</style>\nnull byte \u0000 ignored",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "C20-script",
+      "source": "C20",
+      "text": "<script>var i = 0;</script>\nnull byte \u0000 ignored",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "C20-string",
+      "source": "C20",
+      "text": "\"null byte \u0000 ignored\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "C20-order",
+      "source": "C20",
+      "text": "ignored \u0000 byte null",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "C21-ws",
+      "source": "C21",
+      "text": "nested  style  ends  then  12  MPa",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "C21-nl",
+      "source": "C21",
+      "text": "\nnested style ends then 12 MPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "C21-case",
+      "source": "C21",
+      "text": "NESTED STYLE ENDS THEN 12 mpA",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "C21-comment",
+      "source": "C21",
+      "text": "// nested style ends then 12 MPa",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "C21-style",
+      "source": "C21",
+      "text": "<style>.a { margin: 0 }</style>\nnested style ends then 12 MPa",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "C21-script",
+      "source": "C21",
+      "text": "<script>var i = 0;</script>\nnested style ends then 12 MPa",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "C21-string",
+      "source": "C21",
+      "text": "\"nested style ends then 12 MPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "C21-order",
+      "source": "C21",
+      "text": "MPa 12 then ends style nested",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "C22-ws",
+      "source": "C22",
+      "text": "<script>\nvar  i  =  0;\n</script>\n12  MPa",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "C22-nl",
+      "source": "C22",
+      "text": "\n<script>\nvar i = 0;\n</script>\n12 MPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "C22-case",
+      "source": "C22",
+      "text": "<SCRIPT>\nVAR I = 0;\n</SCRIPT>\n12 mpA",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "C22-comment",
+      "source": "C22",
+      "text": "// <script>\nvar i = 0;\n</script>\n12 MPa",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "C22-style",
+      "source": "C22",
+      "text": "<style>.a { margin: 0 }</style>\n<script>\nvar i = 0;\n</script>\n12 MPa",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "C22-script",
+      "source": "C22",
+      "text": "<script>var i = 0;</script>\n<script>\nvar i = 0;\n</script>\n12 MPa",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "C22-string",
+      "source": "C22",
+      "text": "\"<script>\nvar i = 0;\n</script>\n12 MPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "C22-order",
+      "source": "C22",
+      "text": "MPa 12 </script> 0; = i var <script>",
+      "transform": "order"
+    },
+    {
+      "category": "RC-02",
+      "id": "C23-ws",
+      "source": "C23",
+      "text": "full  width  number  ４８  %",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-02",
+      "id": "C23-nl",
+      "source": "C23",
+      "text": "\nfull width number ４８ %\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-02",
+      "id": "C23-case",
+      "source": "C23",
+      "text": "FULL WIDTH NUMBER ４８ %",
+      "transform": "case"
+    },
+    {
+      "category": "RC-02",
+      "id": "C23-comment",
+      "source": "C23",
+      "text": "// full width number ４８ %",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-02",
+      "id": "C23-style",
+      "source": "C23",
+      "text": "<style>.a { margin: 0 }</style>\nfull width number ４８ %",
+      "transform": "style"
+    },
+    {
+      "category": "RC-02",
+      "id": "C23-script",
+      "source": "C23",
+      "text": "<script>var i = 0;</script>\nfull width number ４８ %",
+      "transform": "script"
+    },
+    {
+      "category": "RC-02",
+      "id": "C23-string",
+      "source": "C23",
+      "text": "\"full width number ４８ %\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-02",
+      "id": "C23-order",
+      "source": "C23",
+      "text": "% ４８ number width full",
+      "transform": "order"
+    },
+    {
+      "category": "RC-04",
+      "id": "C24-ws",
+      "source": "C24",
+      "text": "three  decimals  at  end  0.123",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-04",
+      "id": "C24-nl",
+      "source": "C24",
+      "text": "\nthree decimals at end 0.123\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-04",
+      "id": "C24-case",
+      "source": "C24",
+      "text": "THREE DECIMALS AT END 0.123",
+      "transform": "case"
+    },
+    {
+      "category": "RC-04",
+      "id": "C24-comment",
+      "source": "C24",
+      "text": "// three decimals at end 0.123",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-04",
+      "id": "C24-style",
+      "source": "C24",
+      "text": "<style>.a { margin: 0 }</style>\nthree decimals at end 0.123",
+      "transform": "style"
+    },
+    {
+      "category": "RC-04",
+      "id": "C24-script",
+      "source": "C24",
+      "text": "<script>var i = 0;</script>\nthree decimals at end 0.123",
+      "transform": "script"
+    },
+    {
+      "category": "RC-04",
+      "id": "C24-string",
+      "source": "C24",
+      "text": "\"three decimals at end 0.123\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-04",
+      "id": "C24-order",
+      "source": "C24",
+      "text": "0.123 end at decimals three",
+      "transform": "order"
+    },
+    {
+      "category": "RC-08",
+      "id": "C25-ws",
+      "source": "C25",
+      "text": "for  (let  i  =  0;  i  <  3;  i++)  {  K  =  1  }",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-08",
+      "id": "C25-nl",
+      "source": "C25",
+      "text": "\nfor (let i = 0; i < 3; i++) { K = 1 }\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-08",
+      "id": "C25-case",
+      "source": "C25",
+      "text": "FOR (LET I = 0; I < 3; I++) { k = 1 }",
+      "transform": "case"
+    },
+    {
+      "category": "RC-08",
+      "id": "C25-comment",
+      "source": "C25",
+      "text": "// for (let i = 0; i < 3; i++) { K = 1 }",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-08",
+      "id": "C25-style",
+      "source": "C25",
+      "text": "<style>.a { margin: 0 }</style>\nfor (let i = 0; i < 3; i++) { K = 1 }",
+      "transform": "style"
+    },
+    {
+      "category": "RC-08",
+      "id": "C25-script",
+      "source": "C25",
+      "text": "<script>var i = 0;</script>\nfor (let i = 0; i < 3; i++) { K = 1 }",
+      "transform": "script"
+    },
+    {
+      "category": "RC-08",
+      "id": "C25-string",
+      "source": "C25",
+      "text": "\"for (let i = 0; i < 3; i++) { K = 1 }\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-08",
+      "id": "C25-order",
+      "source": "C25",
+      "text": "} 1 = K { i++) 3; < i 0; = i (let for",
+      "transform": "order"
+    },
+    {
+      "category": "EX-02",
+      "id": "C26-ws",
+      "source": "C26",
+      "text": "let  y  =  48  %  inside  script",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-02",
+      "id": "C26-nl",
+      "source": "C26",
+      "text": "\nlet y = 48 % inside script\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-02",
+      "id": "C26-case",
+      "source": "C26",
+      "text": "LET Y = 48 % INSIDE SCRIPT",
+      "transform": "case"
+    },
+    {
+      "category": "EX-02",
+      "id": "C26-comment",
+      "source": "C26",
+      "text": "// let y = 48 % inside script",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-02",
+      "id": "C26-style",
+      "source": "C26",
+      "text": "<style>.a { margin: 0 }</style>\nlet y = 48 % inside script",
+      "transform": "style"
+    },
+    {
+      "category": "EX-02",
+      "id": "C26-script",
+      "source": "C26",
+      "text": "<script>var i = 0;</script>\nlet y = 48 % inside script",
+      "transform": "script"
+    },
+    {
+      "category": "EX-02",
+      "id": "C26-string",
+      "source": "C26",
+      "text": "\"let y = 48 % inside script\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-02",
+      "id": "C26-order",
+      "source": "C26",
+      "text": "script inside % 48 = y let",
+      "transform": "order"
+    },
+    {
+      "category": "EX-01",
+      "id": "E01-ws",
+      "source": "E01",
+      "text": "width:  48  %",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-01",
+      "id": "E01-nl",
+      "source": "E01",
+      "text": "\nwidth: 48 %\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-01",
+      "id": "E01-case",
+      "source": "E01",
+      "text": "WIDTH: 48 %",
+      "transform": "case"
+    },
+    {
+      "category": "EX-01",
+      "id": "E01-comment",
+      "source": "E01",
+      "text": "// width: 48 %",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-01",
+      "id": "E01-style",
+      "source": "E01",
+      "text": "<style>.a { margin: 0 }</style>\nwidth: 48 %",
+      "transform": "style"
+    },
+    {
+      "category": "EX-01",
+      "id": "E01-script",
+      "source": "E01",
+      "text": "<script>var i = 0;</script>\nwidth: 48 %",
+      "transform": "script"
+    },
+    {
+      "category": "EX-01",
+      "id": "E01-string",
+      "source": "E01",
+      "text": "\"width: 48 %\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-01",
+      "id": "E01-order",
+      "source": "E01",
+      "text": "% 48 width:",
+      "transform": "order"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02-ws",
+      "source": "E02",
+      "text": "opacity:  0.1234",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02-nl",
+      "source": "E02",
+      "text": "\nopacity: 0.1234\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02-case",
+      "source": "E02",
+      "text": "OPACITY: 0.1234",
+      "transform": "case"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02-comment",
+      "source": "E02",
+      "text": "// opacity: 0.1234",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02-style",
+      "source": "E02",
+      "text": "<style>.a { margin: 0 }</style>\nopacity: 0.1234",
+      "transform": "style"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02-script",
+      "source": "E02",
+      "text": "<script>var i = 0;</script>\nopacity: 0.1234",
+      "transform": "script"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02-string",
+      "source": "E02",
+      "text": "\"opacity: 0.1234\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02-order",
+      "source": "E02",
+      "text": "0.1234 opacity:",
+      "transform": "order"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03-ws",
+      "source": "E03",
+      "text": "for  (let  i  =  0;  i  <  3;  i++)  {  var  x  =  48  %  }",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03-nl",
+      "source": "E03",
+      "text": "\nfor (let i = 0; i < 3; i++) { var x = 48 % }\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03-case",
+      "source": "E03",
+      "text": "FOR (LET I = 0; I < 3; I++) { VAR X = 48 % }",
+      "transform": "case"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03-comment",
+      "source": "E03",
+      "text": "// for (let i = 0; i < 3; i++) { var x = 48 % }",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03-style",
+      "source": "E03",
+      "text": "<style>.a { margin: 0 }</style>\nfor (let i = 0; i < 3; i++) { var x = 48 % }",
+      "transform": "style"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03-script",
+      "source": "E03",
+      "text": "<script>var i = 0;</script>\nfor (let i = 0; i < 3; i++) { var x = 48 % }",
+      "transform": "script"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03-string",
+      "source": "E03",
+      "text": "\"for (let i = 0; i < 3; i++) { var x = 48 % }\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03-order",
+      "source": "E03",
+      "text": "} % 48 = x var { i++) 3; < i 0; = i (let for",
+      "transform": "order"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04-ws",
+      "source": "E04",
+      "text": "var  cfg  =  [1,  2,  48  %]",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04-nl",
+      "source": "E04",
+      "text": "\nvar cfg = [1, 2, 48 %]\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04-case",
+      "source": "E04",
+      "text": "VAR CFG = [1, 2, 48 %]",
+      "transform": "case"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04-comment",
+      "source": "E04",
+      "text": "// var cfg = [1, 2, 48 %]",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04-style",
+      "source": "E04",
+      "text": "<style>.a { margin: 0 }</style>\nvar cfg = [1, 2, 48 %]",
+      "transform": "style"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04-script",
+      "source": "E04",
+      "text": "<script>var i = 0;</script>\nvar cfg = [1, 2, 48 %]",
+      "transform": "script"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04-string",
+      "source": "E04",
+      "text": "\"var cfg = [1, 2, 48 %]\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04-order",
+      "source": "E04",
+      "text": "%] 48 2, [1, = cfg var",
+      "transform": "order"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05-ws",
+      "source": "E05",
+      "text": "<style>.a  {  margin:  12  MPa  }</style>",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05-nl",
+      "source": "E05",
+      "text": "\n<style>.a { margin: 12 MPa }</style>\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05-case",
+      "source": "E05",
+      "text": "<STYLE>.A { MARGIN: 12 mpA }</STYLE>",
+      "transform": "case"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05-comment",
+      "source": "E05",
+      "text": "// <style>.a { margin: 12 MPa }</style>",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05-style",
+      "source": "E05",
+      "text": "<style>.a { margin: 0 }</style>\n<style>.a { margin: 12 MPa }</style>",
+      "transform": "style"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05-script",
+      "source": "E05",
+      "text": "<script>var i = 0;</script>\n<style>.a { margin: 12 MPa }</style>",
+      "transform": "script"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05-string",
+      "source": "E05",
+      "text": "\"<style>.a { margin: 12 MPa }</style>\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05-order",
+      "source": "E05",
+      "text": "}</style> MPa 12 margin: { <style>.a",
+      "transform": "order"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06-ws",
+      "source": "E06",
+      "text": "total  =  obj.scale  *  48  %",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06-nl",
+      "source": "E06",
+      "text": "\ntotal = obj.scale * 48 %\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06-case",
+      "source": "E06",
+      "text": "TOTAL = OBJ.SCALE * 48 %",
+      "transform": "case"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06-comment",
+      "source": "E06",
+      "text": "// total = obj.scale * 48 %",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06-style",
+      "source": "E06",
+      "text": "<style>.a { margin: 0 }</style>\ntotal = obj.scale * 48 %",
+      "transform": "style"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06-script",
+      "source": "E06",
+      "text": "<script>var i = 0;</script>\ntotal = obj.scale * 48 %",
+      "transform": "script"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06-string",
+      "source": "E06",
+      "text": "\"total = obj.scale * 48 %\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06-order",
+      "source": "E06",
+      "text": "% 48 * obj.scale = total",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "N01-ws",
+      "source": "N01",
+      "text": "the  record  is  verified  by  script",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "N01-nl",
+      "source": "N01",
+      "text": "\nthe record is verified by script\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "N01-case",
+      "source": "N01",
+      "text": "THE RECORD IS VERIFIED BY SCRIPT",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "N01-comment",
+      "source": "N01",
+      "text": "// the record is verified by script",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "N01-style",
+      "source": "N01",
+      "text": "<style>.a { margin: 0 }</style>\nthe record is verified by script",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "N01-script",
+      "source": "N01",
+      "text": "<script>var i = 0;</script>\nthe record is verified by script",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "N01-string",
+      "source": "N01",
+      "text": "\"the record is verified by script\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "N01-order",
+      "source": "N01",
+      "text": "script by verified is record the",
+      "transform": "order"
+    },
+    {
+      "category": "RC-04",
+      "id": "N02-ws",
+      "source": "N02",
+      "text": "two  decimals  only  0.12",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-04",
+      "id": "N02-nl",
+      "source": "N02",
+      "text": "\ntwo decimals only 0.12\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-04",
+      "id": "N02-case",
+      "source": "N02",
+      "text": "TWO DECIMALS ONLY 0.12",
+      "transform": "case"
+    },
+    {
+      "category": "RC-04",
+      "id": "N02-comment",
+      "source": "N02",
+      "text": "// two decimals only 0.12",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-04",
+      "id": "N02-style",
+      "source": "N02",
+      "text": "<style>.a { margin: 0 }</style>\ntwo decimals only 0.12",
+      "transform": "style"
+    },
+    {
+      "category": "RC-04",
+      "id": "N02-script",
+      "source": "N02",
+      "text": "<script>var i = 0;</script>\ntwo decimals only 0.12",
+      "transform": "script"
+    },
+    {
+      "category": "RC-04",
+      "id": "N02-string",
+      "source": "N02",
+      "text": "\"two decimals only 0.12\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-04",
+      "id": "N02-order",
+      "source": "N02",
+      "text": "0.12 only decimals two",
+      "transform": "order"
+    },
+    {
+      "category": "RC-08",
+      "id": "N03-ws",
+      "source": "N03",
+      "text": "k  =  0",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-08",
+      "id": "N03-nl",
+      "source": "N03",
+      "text": "\nk = 0\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-08",
+      "id": "N03-case",
+      "source": "N03",
+      "text": "K = 0",
+      "transform": "case"
+    },
+    {
+      "category": "RC-08",
+      "id": "N03-comment",
+      "source": "N03",
+      "text": "// k = 0",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-08",
+      "id": "N03-style",
+      "source": "N03",
+      "text": "<style>.a { margin: 0 }</style>\nk = 0",
+      "transform": "style"
+    },
+    {
+      "category": "RC-08",
+      "id": "N03-script",
+      "source": "N03",
+      "text": "<script>var i = 0;</script>\nk = 0",
+      "transform": "script"
+    },
+    {
+      "category": "RC-08",
+      "id": "N03-string",
+      "source": "N03",
+      "text": "\"k = 0\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-08",
+      "id": "N03-order",
+      "source": "N03",
+      "text": "0 = k",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "N04-ws",
+      "source": "N04",
+      "text": "release  version  1.2.8",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "N04-nl",
+      "source": "N04",
+      "text": "\nrelease version 1.2.8\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "N04-case",
+      "source": "N04",
+      "text": "RELEASE VERSION 1.2.8",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "N04-comment",
+      "source": "N04",
+      "text": "// release version 1.2.8",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "N04-style",
+      "source": "N04",
+      "text": "<style>.a { margin: 0 }</style>\nrelease version 1.2.8",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "N04-script",
+      "source": "N04",
+      "text": "<script>var i = 0;</script>\nrelease version 1.2.8",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "N04-string",
+      "source": "N04",
+      "text": "\"release version 1.2.8\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "N04-order",
+      "source": "N04",
+      "text": "1.2.8 version release",
+      "transform": "order"
+    },
+    {
+      "category": "none",
+      "id": "N05-ws",
+      "source": "N05",
+      "text": "digest  algorithm  sha256",
+      "transform": "ws"
+    },
+    {
+      "category": "none",
+      "id": "N05-nl",
+      "source": "N05",
+      "text": "\ndigest algorithm sha256\n",
+      "transform": "nl"
+    },
+    {
+      "category": "none",
+      "id": "N05-case",
+      "source": "N05",
+      "text": "DIGEST ALGORITHM SHA256",
+      "transform": "case"
+    },
+    {
+      "category": "none",
+      "id": "N05-comment",
+      "source": "N05",
+      "text": "// digest algorithm sha256",
+      "transform": "comment"
+    },
+    {
+      "category": "none",
+      "id": "N05-style",
+      "source": "N05",
+      "text": "<style>.a { margin: 0 }</style>\ndigest algorithm sha256",
+      "transform": "style"
+    },
+    {
+      "category": "none",
+      "id": "N05-script",
+      "source": "N05",
+      "text": "<script>var i = 0;</script>\ndigest algorithm sha256",
+      "transform": "script"
+    },
+    {
+      "category": "none",
+      "id": "N05-string",
+      "source": "N05",
+      "text": "\"digest algorithm sha256\"",
+      "transform": "string"
+    },
+    {
+      "category": "none",
+      "id": "N05-order",
+      "source": "N05",
+      "text": "sha256 algorithm digest",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "N06-ws",
+      "source": "N06",
+      "text": "42  items  counted",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "N06-nl",
+      "source": "N06",
+      "text": "\n42 items counted\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "N06-case",
+      "source": "N06",
+      "text": "42 ITEMS COUNTED",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "N06-comment",
+      "source": "N06",
+      "text": "// 42 items counted",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "N06-style",
+      "source": "N06",
+      "text": "<style>.a { margin: 0 }</style>\n42 items counted",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "N06-script",
+      "source": "N06",
+      "text": "<script>var i = 0;</script>\n42 items counted",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "N06-string",
+      "source": "N06",
+      "text": "\"42 items counted\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "N06-order",
+      "source": "N06",
+      "text": "counted items 42",
+      "transform": "order"
+    },
+    {
+      "category": "RC-02",
+      "id": "N07-ws",
+      "source": "N07",
+      "text": "percent  sign  without  number  %",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-02",
+      "id": "N07-nl",
+      "source": "N07",
+      "text": "\npercent sign without number %\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-02",
+      "id": "N07-case",
+      "source": "N07",
+      "text": "PERCENT SIGN WITHOUT NUMBER %",
+      "transform": "case"
+    },
+    {
+      "category": "RC-02",
+      "id": "N07-comment",
+      "source": "N07",
+      "text": "// percent sign without number %",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-02",
+      "id": "N07-style",
+      "source": "N07",
+      "text": "<style>.a { margin: 0 }</style>\npercent sign without number %",
+      "transform": "style"
+    },
+    {
+      "category": "RC-02",
+      "id": "N07-script",
+      "source": "N07",
+      "text": "<script>var i = 0;</script>\npercent sign without number %",
+      "transform": "script"
+    },
+    {
+      "category": "RC-02",
+      "id": "N07-string",
+      "source": "N07",
+      "text": "\"percent sign without number %\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-02",
+      "id": "N07-order",
+      "source": "N07",
+      "text": "% number without sign percent",
+      "transform": "order"
+    },
+    {
+      "category": "RC-03",
+      "id": "N08-ws",
+      "source": "N08",
+      "text": "degree  marker  without  number  度",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-03",
+      "id": "N08-nl",
+      "source": "N08",
+      "text": "\ndegree marker without number 度\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-03",
+      "id": "N08-case",
+      "source": "N08",
+      "text": "DEGREE MARKER WITHOUT NUMBER 度",
+      "transform": "case"
+    },
+    {
+      "category": "RC-03",
+      "id": "N08-comment",
+      "source": "N08",
+      "text": "// degree marker without number 度",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-03",
+      "id": "N08-style",
+      "source": "N08",
+      "text": "<style>.a { margin: 0 }</style>\ndegree marker without number 度",
+      "transform": "style"
+    },
+    {
+      "category": "RC-03",
+      "id": "N08-script",
+      "source": "N08",
+      "text": "<script>var i = 0;</script>\ndegree marker without number 度",
+      "transform": "script"
+    },
+    {
+      "category": "RC-03",
+      "id": "N08-string",
+      "source": "N08",
+      "text": "\"degree marker without number 度\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-03",
+      "id": "N08-order",
+      "source": "N08",
+      "text": "度 number without marker degree",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "P01-ws",
+      "source": "P01",
+      "text": "the  module  carries  12  MPa",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "P01-nl",
+      "source": "P01",
+      "text": "\nthe module carries 12 MPa\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "P01-case",
+      "source": "P01",
+      "text": "THE MODULE CARRIES 12 mpA",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "P01-comment",
+      "source": "P01",
+      "text": "// the module carries 12 MPa",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "P01-style",
+      "source": "P01",
+      "text": "<style>.a { margin: 0 }</style>\nthe module carries 12 MPa",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "P01-script",
+      "source": "P01",
+      "text": "<script>var i = 0;</script>\nthe module carries 12 MPa",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "P01-string",
+      "source": "P01",
+      "text": "\"the module carries 12 MPa\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "P01-order",
+      "source": "P01",
+      "text": "MPa 12 carries module the",
+      "transform": "order"
+    },
+    {
+      "category": "RC-01",
+      "id": "P02-ws",
+      "source": "P02",
+      "text": "load  case  3.5  kN",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-01",
+      "id": "P02-nl",
+      "source": "P02",
+      "text": "\nload case 3.5 kN\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-01",
+      "id": "P02-case",
+      "source": "P02",
+      "text": "LOAD CASE 3.5 Kn",
+      "transform": "case"
+    },
+    {
+      "category": "RC-01",
+      "id": "P02-comment",
+      "source": "P02",
+      "text": "// load case 3.5 kN",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-01",
+      "id": "P02-style",
+      "source": "P02",
+      "text": "<style>.a { margin: 0 }</style>\nload case 3.5 kN",
+      "transform": "style"
+    },
+    {
+      "category": "RC-01",
+      "id": "P02-script",
+      "source": "P02",
+      "text": "<script>var i = 0;</script>\nload case 3.5 kN",
+      "transform": "script"
+    },
+    {
+      "category": "RC-01",
+      "id": "P02-string",
+      "source": "P02",
+      "text": "\"load case 3.5 kN\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-01",
+      "id": "P02-order",
+      "source": "P02",
+      "text": "kN 3.5 case load",
+      "transform": "order"
+    },
+    {
+      "category": "RC-02",
+      "id": "P03-ws",
+      "source": "P03",
+      "text": "coverage  reaches  48  %",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-02",
+      "id": "P03-nl",
+      "source": "P03",
+      "text": "\ncoverage reaches 48 %\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-02",
+      "id": "P03-case",
+      "source": "P03",
+      "text": "COVERAGE REACHES 48 %",
+      "transform": "case"
+    },
+    {
+      "category": "RC-02",
+      "id": "P03-comment",
+      "source": "P03",
+      "text": "// coverage reaches 48 %",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-02",
+      "id": "P03-style",
+      "source": "P03",
+      "text": "<style>.a { margin: 0 }</style>\ncoverage reaches 48 %",
+      "transform": "style"
+    },
+    {
+      "category": "RC-02",
+      "id": "P03-script",
+      "source": "P03",
+      "text": "<script>var i = 0;</script>\ncoverage reaches 48 %",
+      "transform": "script"
+    },
+    {
+      "category": "RC-02",
+      "id": "P03-string",
+      "source": "P03",
+      "text": "\"coverage reaches 48 %\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-02",
+      "id": "P03-order",
+      "source": "P03",
+      "text": "% 48 reaches coverage",
+      "transform": "order"
+    },
+    {
+      "category": "RC-03",
+      "id": "P04-ws",
+      "source": "P04",
+      "text": "inclination  15  度",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-03",
+      "id": "P04-nl",
+      "source": "P04",
+      "text": "\ninclination 15 度\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-03",
+      "id": "P04-case",
+      "source": "P04",
+      "text": "INCLINATION 15 度",
+      "transform": "case"
+    },
+    {
+      "category": "RC-03",
+      "id": "P04-comment",
+      "source": "P04",
+      "text": "// inclination 15 度",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-03",
+      "id": "P04-style",
+      "source": "P04",
+      "text": "<style>.a { margin: 0 }</style>\ninclination 15 度",
+      "transform": "style"
+    },
+    {
+      "category": "RC-03",
+      "id": "P04-script",
+      "source": "P04",
+      "text": "<script>var i = 0;</script>\ninclination 15 度",
+      "transform": "script"
+    },
+    {
+      "category": "RC-03",
+      "id": "P04-string",
+      "source": "P04",
+      "text": "\"inclination 15 度\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-03",
+      "id": "P04-order",
+      "source": "P04",
+      "text": "度 15 inclination",
+      "transform": "order"
+    },
+    {
+      "category": "RC-04",
+      "id": "P05-ws",
+      "source": "P05",
+      "text": "constant  0.1234",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-04",
+      "id": "P05-nl",
+      "source": "P05",
+      "text": "\nconstant 0.1234\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-04",
+      "id": "P05-case",
+      "source": "P05",
+      "text": "CONSTANT 0.1234",
+      "transform": "case"
+    },
+    {
+      "category": "RC-04",
+      "id": "P05-comment",
+      "source": "P05",
+      "text": "// constant 0.1234",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-04",
+      "id": "P05-style",
+      "source": "P05",
+      "text": "<style>.a { margin: 0 }</style>\nconstant 0.1234",
+      "transform": "style"
+    },
+    {
+      "category": "RC-04",
+      "id": "P05-script",
+      "source": "P05",
+      "text": "<script>var i = 0;</script>\nconstant 0.1234",
+      "transform": "script"
+    },
+    {
+      "category": "RC-04",
+      "id": "P05-string",
+      "source": "P05",
+      "text": "\"constant 0.1234\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-04",
+      "id": "P05-order",
+      "source": "P05",
+      "text": "0.1234 constant",
+      "transform": "order"
+    },
+    {
+      "category": "RC-05",
+      "id": "P06-ws",
+      "source": "P06",
+      "text": "配比:  declared",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-05",
+      "id": "P06-nl",
+      "source": "P06",
+      "text": "\n配比: declared\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-05",
+      "id": "P06-case",
+      "source": "P06",
+      "text": "配比: DECLARED",
+      "transform": "case"
+    },
+    {
+      "category": "RC-05",
+      "id": "P06-comment",
+      "source": "P06",
+      "text": "// 配比: declared",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-05",
+      "id": "P06-style",
+      "source": "P06",
+      "text": "<style>.a { margin: 0 }</style>\n配比: declared",
+      "transform": "style"
+    },
+    {
+      "category": "RC-05",
+      "id": "P06-script",
+      "source": "P06",
+      "text": "<script>var i = 0;</script>\n配比: declared",
+      "transform": "script"
+    },
+    {
+      "category": "RC-05",
+      "id": "P06-string",
+      "source": "P06",
+      "text": "\"配比: declared\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-05",
+      "id": "P06-order",
+      "source": "P06",
+      "text": "declared 配比:",
+      "transform": "order"
+    },
+    {
+      "category": "RC-06",
+      "id": "P07-ws",
+      "source": "P07",
+      "text": "控制律:  declared",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-06",
+      "id": "P07-nl",
+      "source": "P07",
+      "text": "\n控制律: declared\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-06",
+      "id": "P07-case",
+      "source": "P07",
+      "text": "控制律: DECLARED",
+      "transform": "case"
+    },
+    {
+      "category": "RC-06",
+      "id": "P07-comment",
+      "source": "P07",
+      "text": "// 控制律: declared",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-06",
+      "id": "P07-style",
+      "source": "P07",
+      "text": "<style>.a { margin: 0 }</style>\n控制律: declared",
+      "transform": "style"
+    },
+    {
+      "category": "RC-06",
+      "id": "P07-script",
+      "source": "P07",
+      "text": "<script>var i = 0;</script>\n控制律: declared",
+      "transform": "script"
+    },
+    {
+      "category": "RC-06",
+      "id": "P07-string",
+      "source": "P07",
+      "text": "\"控制律: declared\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-06",
+      "id": "P07-order",
+      "source": "P07",
+      "text": "declared 控制律:",
+      "transform": "order"
+    },
+    {
+      "category": "RC-07",
+      "id": "P08-ws",
+      "source": "P08",
+      "text": "标定值:  declared",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-07",
+      "id": "P08-nl",
+      "source": "P08",
+      "text": "\n标定值: declared\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-07",
+      "id": "P08-case",
+      "source": "P08",
+      "text": "标定值: DECLARED",
+      "transform": "case"
+    },
+    {
+      "category": "RC-07",
+      "id": "P08-comment",
+      "source": "P08",
+      "text": "// 标定值: declared",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-07",
+      "id": "P08-style",
+      "source": "P08",
+      "text": "<style>.a { margin: 0 }</style>\n标定值: declared",
+      "transform": "style"
+    },
+    {
+      "category": "RC-07",
+      "id": "P08-script",
+      "source": "P08",
+      "text": "<script>var i = 0;</script>\n标定值: declared",
+      "transform": "script"
+    },
+    {
+      "category": "RC-07",
+      "id": "P08-string",
+      "source": "P08",
+      "text": "\"标定值: declared\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-07",
+      "id": "P08-order",
+      "source": "P08",
+      "text": "declared 标定值:",
+      "transform": "order"
+    },
+    {
+      "category": "RC-08",
+      "id": "P09-ws",
+      "source": "P09",
+      "text": "GM  =  1",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-08",
+      "id": "P09-nl",
+      "source": "P09",
+      "text": "\nGM = 1\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-08",
+      "id": "P09-case",
+      "source": "P09",
+      "text": "gm = 1",
+      "transform": "case"
+    },
+    {
+      "category": "RC-08",
+      "id": "P09-comment",
+      "source": "P09",
+      "text": "// GM = 1",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-08",
+      "id": "P09-style",
+      "source": "P09",
+      "text": "<style>.a { margin: 0 }</style>\nGM = 1",
+      "transform": "style"
+    },
+    {
+      "category": "RC-08",
+      "id": "P09-script",
+      "source": "P09",
+      "text": "<script>var i = 0;</script>\nGM = 1",
+      "transform": "script"
+    },
+    {
+      "category": "RC-08",
+      "id": "P09-string",
+      "source": "P09",
+      "text": "\"GM = 1\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-08",
+      "id": "P09-order",
+      "source": "P09",
+      "text": "1 = GM",
+      "transform": "order"
+    },
+    {
+      "category": "RC-08",
+      "id": "P10-ws",
+      "source": "P10",
+      "text": "K  =  -2",
+      "transform": "ws"
+    },
+    {
+      "category": "RC-08",
+      "id": "P10-nl",
+      "source": "P10",
+      "text": "\nK = -2\n",
+      "transform": "nl"
+    },
+    {
+      "category": "RC-08",
+      "id": "P10-case",
+      "source": "P10",
+      "text": "k = -2",
+      "transform": "case"
+    },
+    {
+      "category": "RC-08",
+      "id": "P10-comment",
+      "source": "P10",
+      "text": "// K = -2",
+      "transform": "comment"
+    },
+    {
+      "category": "RC-08",
+      "id": "P10-style",
+      "source": "P10",
+      "text": "<style>.a { margin: 0 }</style>\nK = -2",
+      "transform": "style"
+    },
+    {
+      "category": "RC-08",
+      "id": "P10-script",
+      "source": "P10",
+      "text": "<script>var i = 0;</script>\nK = -2",
+      "transform": "script"
+    },
+    {
+      "category": "RC-08",
+      "id": "P10-string",
+      "source": "P10",
+      "text": "\"K = -2\"",
+      "transform": "string"
+    },
+    {
+      "category": "RC-08",
+      "id": "P10-order",
+      "source": "P10",
+      "text": "-2 = K",
+      "transform": "order"
+    }
+  ],
+  "generator_version": "1.0.0",
+  "schema_version": "1.0",
+  "transforms": [
+    "ws",
+    "nl",
+    "case",
+    "comment",
+    "style",
+    "script",
+    "string",
+    "order"
+  ]
+}

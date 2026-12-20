@@ -1,0 +1,11 @@
+{
+  "baseline_contract_sha256": "4d9e516c426cf796263d2e374061d369a952c19784ce60fa296cedcb1b3555d9",
+  "baseline_contract_version": "2.1.0",
+  "baseline_id": "oceanverify-public-risk-rule-contract",
+  "baseline_result_digest": "6a73b0818947947e6feaab345b82a65ea92716027d6b1acee1fdbdbb0970e098",
+  "baseline_tool_manifest_sha256": "7c9fa5bb2ac8c68de11ccd170c85a4c05fbeb7d05981ebfdbcfda61f2b39a721",
+  "canonical_sha256": "a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19",
+  "canonical_source": "SINOSHOP-OPEN/oceanverify-engine",
+  "release_commit": "PENDING",
+  "trusted_baseline_commit": "767d32c1fb289a825924701e7c9a0ec0117ea386"
+}

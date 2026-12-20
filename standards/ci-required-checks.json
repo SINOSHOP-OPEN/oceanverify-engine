@@ -1,0 +1,29 @@
+{
+  "manifest_version": "1.0.0",
+  "note": "Commands that must be present in the workflow for every relevant change path. Presence is checked by tools/verify_ci_required.py; a green badge alone is not evidence.",
+  "required_commands": {
+    "SINOSHOP-OPEN/oceanverify": [
+      "python gate_v22.py",
+      "python tools/contract_conformance.py --check-report",
+      "python tools/verify_contract_version.py",
+      "python tools/contract_negative_tests.py",
+      "python tools/verify_contract_mirror.py",
+      "python tools/verify_fixture_baseline.py",
+      "python tools/verify_tool_integrity.py",
+      "python tools/verify_conformance.py",
+      "python tools/verify_ci_required.py"
+    ],
+    "SINOSHOP-OPEN/oceanverify-engine": [
+      "pytest -q",
+      "python gate_public.py",
+      "python tools/contract_conformance.py --check-report",
+      "python tools/verify_contract_version.py",
+      "python tools/contract_negative_tests.py",
+      "python tools/verify_contract_mirror.py",
+      "python tools/verify_fixture_baseline.py",
+      "python tools/verify_tool_integrity.py",
+      "python tools/verify_conformance.py",
+      "python tools/verify_ci_required.py"
+    ]
+  }
+}

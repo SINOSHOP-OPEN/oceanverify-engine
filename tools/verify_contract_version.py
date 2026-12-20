@@ -1,38 +1,20 @@
 # -*- coding: utf-8 -*-
 """Contract version governance check (identical in every applying repository).
 
-Version monotonicity, digest agreement with the lock, digest agreement with the
-gate anchor and byte identity across repositories are independent conditions.
-This script verifies the version and lock conditions; the gate verifies the
-anchor conditions and the mirror check verifies byte identity.
+Four conditions stay independent: version monotonicity, lock digest, gate anchor
+and cross-repository byte identity. This script adds an immutable trusted
+baseline and a machine-checkable change class derived from both the contract
+diff and the behaviour result digest.
 
-Offline conditions (always verified):
-  V1  the version lock parses strictly (no duplicate key, no BOM)
-  V2  lock contract id equals the contract id
-  V3  lock contract version equals the contract version
-  V4  lock digest equals the recomputed canonical digest
-  V5  the contract's own digest field equals the recomputed canonical digest
-  V6  the canonicalisation identifier is registered
-  V7  the contract contains no floating point value
-  V8  the contract text is already in NFC
-  V9  the corpus digest recorded in the contract equals the recomputed one
-  V10 the canonical path named by the lock exists and is byte-identical
-
-Online conditions (skipped only with --offline):
-  V11 the canonical source repository at the locked commit publishes exactly
-      the local contract bytes
-  V12 against the previous commit that touched the contract in the canonical
-      source: content change requires a version bump, a semantic change
-      requires a major bump, a metadata change must not bump major, a structure
-      change requires a schema version change, and a version bump without any
-      content change is reported as REVIEW_REQUIRED
-
-Exit 0 = pass, exit 2 = fail, exit 3 = review required, exit 1 = indeterminate.
-An unreachable canonical source is never reported as pass.
+Offline conditions include V1-V10 plus V13-V17. Online conditions V11-V12
+verify the canonical source commit and that the local baseline copy is exactly
+what the trusted baseline commit published. An unreachable source is
+INDETERMINATE, never PASS.
 """
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -42,12 +24,17 @@ import urllib.request
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTRACT_REL = "standards/public-risk-rule-contract.json"
 LOCK_REL = "standards/public-risk-rule-contract.lock.json"
+BASELINE_LOCK_REL = "standards/contract-baseline.lock.json"
+BASELINE_CONTRACT_REL = "standards/baseline/public-risk-rule-contract.2.1.0.json"
+CONFORMANCE_TOOL_REL = "tools/contract_conformance.py"
 FIXTURE_DIR = "tests/contract-fixtures"
 CORPUS_FILES = ("positive.json", "negative.json", "exclusions.json",
-                "boundary.json", "expected-results.json")
+                "boundary.json", "coverage.json", "expected-results.json")
 REGISTERED_CANON_IDS = {"OV-CANONICAL-JSON-1"}
 SEMANTIC_KEYS = ("rule_categories", "exclusions", "self_check")
 FORMAT_KEYS = ("canonicalization",)
+DOC_KEYS = ("title", "statement", "changelog", "governance", "change_control",
+            "source_anchor")
 
 results = []
 
@@ -58,10 +45,10 @@ def ck(name, ok, info=""):
 
 def _no_dup_pairs(pairs):
     out = {}
-    for k, v in pairs:
-        if k in out:
-            raise ValueError("duplicate key: " + str(k))
-        out[k] = v
+    for key, value in pairs:
+        if key in out:
+            raise ValueError("duplicate key: " + str(key))
+        out[key] = value
     return out
 
 
@@ -86,8 +73,7 @@ def corpus_digest(base):
             return None
         with open(path, "rb") as fh:
             mapping[rel] = hashlib.sha256(fh.read()).hexdigest()
-    canon = json.dumps(mapping, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
+    return canonical_digest(mapping)
 
 
 def has_float(obj):
@@ -105,6 +91,31 @@ def semver(text):
     if len(parts) != 3 or not all(p.isdigit() for p in parts):
         return None
     return tuple(int(p) for p in parts)
+
+
+def result_digest_anchor():
+    path = os.path.join(BASE, CONFORMANCE_TOOL_REL.replace("/", os.sep))
+    if not os.path.isfile(path):
+        return None
+    text = open(path, encoding="utf-8").read()
+    m = re.search(r'_RESULT_DIGEST_PIN\s*=\s*"([0-9a-f]{64})"', text)
+    return m.group(1) if m else None
+
+
+def classify(baseline, current, baseline_result, current_result):
+    if baseline == current:
+        return "NO_CHANGE"
+    if canonical_digest(baseline) == canonical_digest(current):
+        return "NO_CHANGE"
+    if set(baseline) != set(current) or baseline.get("schema_version") != current.get("schema_version"):
+        return "SCHEMA_CHANGE"
+    if baseline_result and current_result and baseline_result != current_result:
+        return "RULE_SEMANTIC_CHANGE"
+    if any(baseline.get(k) != current.get(k) for k in SEMANTIC_KEYS + FORMAT_KEYS):
+        return "RULE_SEMANTIC_CHANGE"
+    if baseline.get("test_corpus_sha256") != current.get("test_corpus_sha256"):
+        return "COVERAGE_CHANGE"
+    return "DOCUMENTATION_CHANGE"
 
 
 def _get(url, headers, timeout=45):
@@ -143,16 +154,6 @@ def fetch_file(repo, ref, rel):
     raise RuntimeError("; ".join(errors[-2:]))
 
 
-def fetch_commits(repo, rel):
-    headers = {"User-Agent": "oceanverify-contract-version",
-               "Accept": "application/vnd.github+json"}
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        headers["Authorization"] = "Bearer " + token
-    url = "https://api.github.com/repos/%s/commits?path=%s&per_page=30" % (repo, rel)
-    return json.loads(_get(url, headers).decode("utf-8"))
-
-
 def main():
     offline = "--offline" in sys.argv[1:]
     cpath = os.path.join(BASE, CONTRACT_REL.replace("/", os.sep))
@@ -179,7 +180,6 @@ def main():
         lock = None
 
     digest = canonical_digest(contract)
-
     if lock is not None:
         ck("V1 版本锁可解析（拒绝重复键与 BOM）", True)
         ck("V2 锁与契约同标识", lock.get("contract_id") == contract.get("contract_id"),
@@ -206,6 +206,49 @@ def main():
        cdigest is not None and contract.get("test_corpus_sha256") == cdigest,
        str(contract.get("test_corpus_sha256"))[:16])
 
+    baseline_path = os.path.join(BASE, BASELINE_LOCK_REL.replace("/", os.sep))
+    baseline_contract_path = os.path.join(BASE, BASELINE_CONTRACT_REL.replace("/", os.sep))
+    baseline = None
+    if not os.path.isfile(baseline_path) or not os.path.isfile(baseline_contract_path):
+        ck("V13 可信基线文件齐全", False)
+    else:
+        with open(baseline_path, encoding="utf-8") as fh:
+            baseline_lock = load_json_strict(fh.read())
+        baseline_digest = canonical_digest(baseline_lock, ("canonical_sha256", "release_commit"))
+        ck("V13 可信基线文件齐全且锁自洽",
+           baseline_lock.get("canonical_sha256") == baseline_digest
+           and re.fullmatch(r"[0-9a-f]{40}", str(baseline_lock.get("trusted_baseline_commit"))) is not None,
+           str(baseline_lock.get("trusted_baseline_commit"))[:12])
+        raw = open(baseline_contract_path, "rb").read()
+        baseline = load_json_strict(raw.decode("utf-8"))
+        ck("V14 基线契约副本摘要与锁一致",
+           canonical_digest(baseline) == baseline_lock.get("baseline_contract_sha256"),
+           str(baseline_lock.get("baseline_contract_sha256"))[:16])
+        current_result = result_digest_anchor()
+        change_class = classify(baseline, contract,
+                                baseline_lock.get("baseline_result_digest"), current_result)
+        print("CHANGE_CLASS=" + change_class)
+        cur_v, base_v = semver(contract.get("contract_version")), semver(baseline.get("contract_version"))
+        ck("V15 版本号可解析", cur_v is not None and base_v is not None,
+           "%s / %s" % (contract.get("contract_version"), baseline.get("contract_version")))
+        if cur_v and base_v:
+            if change_class == "NO_CHANGE":
+                ck("V16 无变化不得升版", cur_v == base_v)
+            elif change_class == "RULE_SEMANTIC_CHANGE" or change_class == "INCOMPATIBLE_CHANGE":
+                ck("V16 语义或行为变化必须升主版本", cur_v[0] > base_v[0],
+                   "%s -> %s" % (base_v, cur_v))
+            elif change_class == "SCHEMA_CHANGE":
+                ck("V16 结构变化必须升 schema_version 且至少升次版本",
+                   baseline.get("schema_version") != contract.get("schema_version") and cur_v >= base_v)
+            elif change_class == "COVERAGE_CHANGE":
+                ck("V16 覆盖变化必须升次版本", cur_v >= base_v and cur_v[1] > base_v[1],
+                   "%s -> %s" % (base_v, cur_v))
+            else:
+                ck("V16 文档变化不得升主版本", cur_v[0] == base_v[0] and cur_v > base_v)
+        ck("V17 行为摘要变化必须归类为语义变化",
+           not (baseline_lock.get("baseline_result_digest") != current_result
+                and change_class not in ("RULE_SEMANTIC_CHANGE", "INCOMPATIBLE_CHANGE")))
+
     review = False
     if not offline and lock is not None:
         src = lock.get("canonical_source")
@@ -218,56 +261,14 @@ def main():
             return 1
         ck("V11 规范源提交发布的契约与本地字节一致",
            remote is not None and remote == contract_bytes, str(src) + "@" + str(commit)[:8])
-
-        try:
-            commits = fetch_commits(src, rel)
-        except Exception as exc:  # noqa: BLE001 - reported, never swallowed
-            print("CANONICAL_HISTORY_UNREACHABLE", str(exc)[:200])
-            return 1
-        shas = [c["sha"] for c in commits]
-        if commit not in shas:
-            print("LOCK_COMMIT_NOT_IN_HISTORY", str(commit)[:12])
-            return 1
-        idx = shas.index(commit)
-        if idx + 1 >= len(shas):
-            print("BASELINE=none (first published version)")
-        else:
-            prev_sha = shas[idx + 1]
+        if baseline is not None:
             try:
-                prev_bytes = fetch_file(src, prev_sha, rel)
+                trusted = fetch_file(src, baseline_lock.get("trusted_baseline_commit"), rel)
             except Exception as exc:  # noqa: BLE001 - reported, never swallowed
                 print("BASELINE_UNREACHABLE", str(exc)[:200])
                 return 1
-            prev = load_json_strict(prev_bytes.decode("utf-8"))
-            cur_v = semver(contract.get("contract_version"))
-            prev_v = semver(prev.get("contract_version"))
-            ck("V12 基线版本号可解析", cur_v is not None and prev_v is not None,
-               "%s / %s" % (contract.get("contract_version"), prev.get("contract_version")))
-            if cur_v and prev_v:
-                if prev_bytes == contract_bytes:
-                    if cur_v != prev_v:
-                        review = True
-                        ck("V12 版本升级但内容未变（需人工复核）", False,
-                           "prev=%s cur=%s" % (prev_v, cur_v))
-                    else:
-                        ck("V12 内容与版本均未变", True)
-                else:
-                    ck("V12 内容变化必须提升版本", cur_v > prev_v,
-                       "prev=%s cur=%s" % (prev_v, cur_v))
-                    semantic_changed = any(prev.get(k) != contract.get(k) for k in SEMANTIC_KEYS)
-                    format_changed = any(prev.get(k) != contract.get(k) for k in FORMAT_KEYS)
-                    struct_changed = set(prev) != set(contract)
-                    if semantic_changed:
-                        ck("V12 语义变化必须提升主版本", cur_v[0] > prev_v[0],
-                           "prev=%s cur=%s" % (prev_v, cur_v))
-                    else:
-                        ck("V12 非语义变化不得提升主版本", cur_v[0] == prev_v[0],
-                           "prev=%s cur=%s" % (prev_v, cur_v))
-                    if format_changed or struct_changed:
-                        ck("V12 格式或结构变化必须提升 schema_version",
-                           prev.get("schema_version") != contract.get("schema_version"),
-                           "prev=%s cur=%s" % (prev.get("schema_version"),
-                                               contract.get("schema_version")))
+            ck("V12 可信基线提交发布的契约与本地副本一致",
+               trusted is not None and trusted == open(baseline_contract_path, "rb").read())
 
     passed = sum(1 for _, ok, _ in results if ok)
     print("PASS=%d/%d" % (passed, len(results)))

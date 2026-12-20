@@ -1,0 +1,32 @@
+{
+  "group": "coverage",
+  "intent": "systematic coverage dimensions required by the contract governance review; outcomes are locked in expected-results.json",
+  "cases": [
+    {"id": "C01", "category": "RC-01", "text": "line end 12 MPa\n"},
+    {"id": "C02", "category": "RC-01", "text": "tab separated 12\tMPa"},
+    {"id": "C03", "category": "RC-01", "text": "unit lowercase 12 mpa"},
+    {"id": "C04", "category": "RC-01", "text": "unicode dash 12 — MPa"},
+    {"id": "C05", "category": "RC-02", "text": "percent after newline 48\n%"},
+    {"id": "C06", "category": "RC-03", "text": "degree before period 15°."},
+    {"id": "C07", "category": "RC-03", "text": "degree before semicolon 15°;"},
+    {"id": "C08", "category": "RC-04", "text": "multi hit GM = 0.1234"},
+    {"id": "C09", "category": "RC-05", "text": "ratio with equals 配比 = declared"},
+    {"id": "C10", "category": "RC-06", "text": "control law with value 控制律: 0.1234"},
+    {"id": "C11", "category": "RC-08", "text": "uppercase symbol K = 1"},
+    {"id": "C12", "category": "RC-08", "text": "lowercase symbol k = 1"},
+    {"id": "C13", "category": "EX-01", "text": "<style>\n.a { margin: 12 MPa }\n</style>"},
+    {"id": "C14", "category": "EX-02", "text": "let x = 12 MPa"},
+    {"id": "C15", "category": "EX-01", "text": "body { color: red } 12 MPa"},
+    {"id": "C16", "category": "none", "text": "line comment // 12 MPa"},
+    {"id": "C17", "category": "none", "text": "block comment /* 12 MPa */"},
+    {"id": "C18", "category": "none", "text": "string literal \"12 MPa\""},
+    {"id": "C19", "category": "none", "text": ""},
+    {"id": "C20", "category": "none", "text": "null byte \u0000 ignored"},
+    {"id": "C21", "category": "RC-01", "text": "nested style ends then 12 MPa"},
+    {"id": "C22", "category": "none", "text": "<script>\nvar i = 0;\n</script>\n12 MPa"},
+    {"id": "C23", "category": "RC-02", "text": "full width number ４８ %"},
+    {"id": "C24", "category": "RC-04", "text": "three decimals at end 0.123"},
+    {"id": "C25", "category": "RC-08", "text": "for (let i = 0; i < 3; i++) { K = 1 }"},
+    {"id": "C26", "category": "EX-02", "text": "let y = 48 % inside script"}
+  ]
+}

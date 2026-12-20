@@ -39,6 +39,9 @@ jobs:
           python gate_public.py
           python tools/contract_conformance.py --check-report
           python tools/verify_contract_version.py --offline
+          python tools/verify_fixture_baseline.py
+          python tools/verify_tool_integrity.py
+          python tools/verify_conformance.py
           python verify_version.py
           python -m oceanverify.cli audit --root . --output audit-report.json > audit-envelope.json
           python -c "import json; d = json.load(open('audit-report.json')); print(d['summary']); assert d['ok'] is True"

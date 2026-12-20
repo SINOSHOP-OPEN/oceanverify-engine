@@ -1,0 +1,21 @@
+{
+  "canonical_sha256": "7c9fa5bb2ac8c68de11ccd170c85a4c05fbeb7d05981ebfdbcfda61f2b39a721",
+  "manifest_version": "0.9.0",
+  "release_commit": "767d32c1fb289a825924701e7c9a0ec0117ea386",
+  "repositories": {
+    "SINOSHOP-OPEN/oceanverify": {
+      "gate": "gate_v22.py",
+      "gate_sha256": "9dd4e94a703d2621382515903285f5770e2f1c8adf8ec132776e0471bb61d29c"
+    },
+    "SINOSHOP-OPEN/oceanverify-engine": {
+      "gate": "gate_public.py",
+      "gate_sha256": "fcdb20b4c137b24f8173addb6ff629dcde448d8c425cd7cdb20aaa78d416fea1"
+    }
+  },
+  "tools": {
+    "tools/contract_conformance.py": "dc5dcdeed069d6ccef01158874751ef816a136a24c951dd51a85f01d8bc146a2",
+    "tools/contract_negative_tests.py": "0fba591f810155cd5c2ef2c51558ca904e682f3d579d86857c63a0cdf3f30fbb",
+    "tools/verify_contract_mirror.py": "3cc89a69d660ff0201c609c4b626a42fe0c7aa96bf188cc96ae62fd6c9c706bd",
+    "tools/verify_contract_version.py": "b10df8b4a8631a6f5a81e45e2dd7a8d27944632ebde2d1e60aacedaa5a21e13c"
+  }
+}

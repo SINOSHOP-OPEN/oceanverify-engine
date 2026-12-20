@@ -1,0 +1,16 @@
+{
+  "group": "positive",
+  "intent": "every case in this file must be reported as a risk-form hit",
+  "cases": [
+    {"id": "P01", "category": "RC-01", "text": "the module carries 12 MPa"},
+    {"id": "P02", "category": "RC-01", "text": "load case 3.5 kN"},
+    {"id": "P03", "category": "RC-02", "text": "coverage reaches 48 %"},
+    {"id": "P04", "category": "RC-03", "text": "inclination 15 度"},
+    {"id": "P05", "category": "RC-04", "text": "constant 0.1234"},
+    {"id": "P06", "category": "RC-05", "text": "配比: declared"},
+    {"id": "P07", "category": "RC-06", "text": "控制律: declared"},
+    {"id": "P08", "category": "RC-07", "text": "标定值: declared"},
+    {"id": "P09", "category": "RC-08", "text": "GM = 1"},
+    {"id": "P10", "category": "RC-08", "text": "K = -2"}
+  ]
+}

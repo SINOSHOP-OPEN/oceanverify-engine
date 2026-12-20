@@ -172,6 +172,60 @@ def m_content_form(root):
     open(p, "w", encoding="utf-8").write(s + "\n\n" + LEAK_FORM + "\n")
 
 
+def m_tool_changed(root):
+    p = os.path.join(root, "tools", "verify_conformance.py")
+    s = open(p, encoding="utf-8").read()
+    open(p, "w", encoding="utf-8").write(s + "\n# tampered\n")
+
+
+def m_baseline_short_commit(root):
+    p = os.path.join(root, "standards", "contract-baseline.lock.json")
+    obj = read_json(p)
+    obj["trusted_baseline_commit"] = "abc123"
+    write_json(p, obj)
+
+
+def m_fixture_and_expected(root):
+    p = os.path.join(root, FIXTURE_DIR, "positive.json")
+    obj = read_json(p)
+    obj["cases"].append({"id": "P98", "category": "RC-01", "text": "extra case"})
+    write_json(p, obj)
+    q = os.path.join(root, FIXTURE_DIR, "expected-results.json")
+    exp = read_json(q)
+    exp["results"]["P98"] = "detect"
+    write_json(q, exp)
+
+
+def m_history_removed(root):
+    path = os.path.join(root, FIXTURE_DIR, "history")
+    shutil.rmtree(path, ignore_errors=True)
+
+
+def m_mutation_expected_changed(root):
+    p = os.path.join(root, FIXTURE_DIR, "mutation-expected.json")
+    obj = read_json(p)
+    key = sorted(obj["results"])[0]
+    obj["results"][key] = "detect" if obj["results"][key] == "ignore" else "ignore"
+    write_json(p, obj)
+
+
+def m_payload_result_changed(root):
+    p = os.path.join(root, "reports", "release", "conformance-payload.json")
+    obj = read_json(p)
+    key = next(k for k in sorted(obj["fixture_results"])
+               if obj["fixture_results"][k]["outcome"] == "ignore")
+    obj["fixture_results"][key]["outcome"] = "detect"
+    write_json(p, obj)
+
+
+def m_version_rollback(root):
+    p = os.path.join(root, CONTRACT_REL)
+    obj = read_json(p)
+    obj["contract_version"] = "2.1.0"
+    obj["canonical_sha256"] = canon_digest(obj)
+    write_json(p, obj)
+
+
 def main():
     case("N01 契约被改且摘要同步重算", m_contract_rehash, "gate")
     case("N02 契约重复键", m_contract_dup_key, "gate")
@@ -188,6 +242,13 @@ def main():
     case("N13 检测器被削弱", m_detector_weakened, "conformance")
     case("N14 工具源码写入风险形式", m_tool_leak, "gate")
     case("N15 公开内容写入实现层编号", m_content_form, "gate")
+    case("N16 校验工具源码被改", m_tool_changed, "tool-integrity")
+    case("N17 可信基线提交不是完整 SHA", m_baseline_short_commit, "tool-integrity")
+    case("N18 语料与期望结果同步篡改", m_fixture_and_expected, "fixture")
+    case("N19 历史测试集被删除", m_history_removed, "fixture")
+    case("N20 变异期望结果被改", m_mutation_expected_changed, "fixture")
+    case("N21 差分载荷逐项结果被改", m_payload_result_changed, "payload")
+    case("N22 契约版本回退且重算摘要", m_version_rollback, "version")
 
     failures = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -204,6 +265,12 @@ def main():
                 code, out = run(root, g)
             elif target == "conformance":
                 code, out = run(root, os.path.join("tools", "contract_conformance.py"))
+            elif target == "tool-integrity":
+                code, out = run(root, os.path.join("tools", "verify_tool_integrity.py"))
+            elif target == "fixture":
+                code, out = run(root, os.path.join("tools", "verify_fixture_baseline.py"))
+            elif target == "payload":
+                code, out = run(root, os.path.join("tools", "verify_conformance.py"))
             else:
                 code, out = run(root, os.path.join("tools", "verify_contract_version.py"),
                                 "--offline")

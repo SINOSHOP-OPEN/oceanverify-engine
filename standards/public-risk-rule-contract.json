@@ -1,6 +1,6 @@
 {
   "contract_id": "public-risk-rule-contract",
-  "contract_version": "2.1.0",
+  "contract_version": "3.0.0",
   "schema_version": "1",
   "title": "Public-layer risk rule contract",
   "statement": "This contract defines rule CATEGORIES and exclusion BOUNDARIES only. It contains no project-specific value, no numeric fingerprint, no physical implementation feature and no calibration constant. Project-specific rules, if ever needed, live in a private rule library that never enters a public repository.",
@@ -45,10 +45,32 @@
       "tools/contract_negative_tests.py",
       "tools/verify_contract_mirror.py",
       "tools/verify_contract_version.py",
-      "reports/contract_conformance.json"
+      "reports/contract_conformance.json",
+      "tests/contract-fixtures/coverage.json",
+      "tests/contract-fixtures/fixture_baseline.lock.json",
+      "tests/contract-fixtures/mutations.json",
+      "tests/contract-fixtures/mutation-expected.json",
+      "tests/contract-fixtures/history/1.0.0/positive.json",
+      "tests/contract-fixtures/history/1.0.0/negative.json",
+      "tests/contract-fixtures/history/1.0.0/exclusions.json",
+      "tests/contract-fixtures/history/1.0.0/boundary.json",
+      "tests/contract-fixtures/history/1.0.0/expected-results.json",
+      "tools/generate_mutations.py",
+      "tools/verify_tool_integrity.py",
+      "tools/verify_fixture_baseline.py",
+      "tools/verify_conformance.py",
+      "tools/verify_release.py",
+      "tools/verify_public.py",
+      "reports/release/conformance-payload.json",
+      "reports/release/release-manifest.json",
+      "reports/release/artifact-sha256.json",
+      "standards/contract-baseline.lock.json",
+      "standards/verification-tool-manifest.json",
+      "standards/ci-required-checks.json",
+      "standards/baseline/public-risk-rule-contract.2.1.0.json"
     ],
-    "baseline_commit": "ae812c5107b6c7c56b4349bed4a3a8df1d8f2a03",
-    "baseline_meaning": "the canonical-source commit this contract version was published on top of; it is not the commit that contains this file",
+    "baseline_commit": "767d32c1fb289a825924701e7c9a0ec0117ea386",
+    "baseline_meaning": "the immutable trusted baseline commit used for change classification; never a movable branch",
     "anchor_mechanism": "the version lock records the canonical source repository, commit and path; every gate source embeds the expected canonical digest as a constant, so a contract edit always appears as a gate-source diff; a cross-repository mirror check additionally requires the copies in all applying repositories to be byte-identical"
   },
   "coverage_model": {
@@ -60,7 +82,28 @@
     "expected_results_path": "tests/contract-fixtures/expected-results.json",
     "result_digest": "sha256 of the canonical serialization of the id-to-outcome map a repository produces on the shared corpus",
     "report_path": "reports/contract_conformance.json",
-    "report_rule": "the report records contract version, contract digest, corpus digest, per-case detected categories and the result digest; it never records the raw fixture text"
+    "report_rule": "the report records contract version, contract digest, corpus digest, per-case detected categories and the result digest; it never records the raw fixture text",
+    "corpus_files": [
+      "positive.json",
+      "negative.json",
+      "exclusions.json",
+      "boundary.json",
+      "coverage.json",
+      "expected-results.json"
+    ],
+    "fixture_baseline_path": "tests/contract-fixtures/fixture_baseline.lock.json",
+    "mutation_corpus_path": "tests/contract-fixtures/mutations.json",
+    "mutation_expected_path": "tests/contract-fixtures/mutation-expected.json",
+    "payload_path": "reports/release/conformance-payload.json",
+    "attestation_path": "reports/release/execution-attestation.json",
+    "comparison_levels": [
+      "L1 fixture-set digest",
+      "L2 per-fixture outcome",
+      "L3 canonical result digest"
+    ],
+    "payload_rule": "the shared conformance payload must be byte-identical across repositories; execution attestation is per-repository and must not be byte-identical",
+    "attestation_rule": "records repository, source commit, detector version, environment, execution time and payload digest; it never alters behaviour evidence",
+    "mutation_rule": "mutations are generated deterministically from the locked corpus; each mutation outcome must match its locked expectation"
   },
   "rule_categories": [
     {
@@ -153,11 +196,32 @@
       "obtain review from two independent reviewers"
     ],
     "independent_conditions": "version monotonicity against the canonical-source history, digest agreement with the lock, digest agreement with the gate anchor and byte identity across repositories are separate conditions; satisfying one never satisfies another",
-    "silent_edit_rule": "a contract edit that is not accompanied by the matching gate-source anchor edit fails the gate; a contract edit that is accompanied by it is still visible as a gate-source diff and must be reviewed"
+    "silent_edit_rule": "a contract edit that is not accompanied by the matching gate-source anchor edit fails the gate; a contract edit that is accompanied by it is still visible as a gate-source diff and must be reviewed",
+    "change_classes": {
+      "NO_CHANGE": "contract bytes identical to trusted baseline",
+      "DOCUMENTATION_CHANGE": "only human-readable text or changelog changes",
+      "SCHEMA_CHANGE": "key set or schema_version changes",
+      "RULE_SEMANTIC_CHANGE": "rule_categories, exclusions or self_check changes",
+      "COVERAGE_CHANGE": "only corpus, expected results or mutation corpus changes",
+      "INCOMPATIBLE_CHANGE": "canonicalization identifier changes or a behaviour change is classified incompatible"
+    },
+    "version_mapping": {
+      "NO_CHANGE": "no bump",
+      "DOCUMENTATION_CHANGE": "patch",
+      "SCHEMA_CHANGE": "schema_version bump plus minor",
+      "COVERAGE_CHANGE": "minor",
+      "RULE_SEMANTIC_CHANGE": "major",
+      "INCOMPATIBLE_CHANGE": "major"
+    },
+    "behaviour_link": "a changed result digest or mutation result digest forbids NO_CHANGE and DOCUMENTATION_CHANGE classification"
   },
   "governance": {
     "contract_change_requires": "version bump plus lock update plus gate anchor update",
-    "drift_detection": "each repository verifies its own copy against the digest anchor embedded in its gate source, against the version lock, against the canonical source commit and against the copy published by the other applying repository"
+    "drift_detection": "each repository verifies its own copy against the digest anchor embedded in its gate source, against the version lock, against the canonical source commit and against the copy published by the other applying repository",
+    "tool_integrity": "verification tools and gate sources are listed in standards/verification-tool-manifest.json; their digests are anchored in every gate source and compared with the immutable baseline",
+    "fixture_baseline": "tests/contract-fixtures/fixture_baseline.lock.json separately locks corpus, expected results, mutation set and mutation expectations; history keeps published fixture versions",
+    "release_replay": "third-party replay uses a fixed commit tarball in a clean out-of-repository directory and reports MATCH, MISMATCH, INDETERMINATE or BLOCKED",
+    "indeterminate_rule": "unreachable canonical source, missing baseline or interrupted replay is never reported as PASS"
   },
   "changelog": [
     {
@@ -171,8 +235,12 @@
     {
       "version": "2.1.0",
       "summary": "schema version, named canonicalisation identifier, number-type and Unicode-normalisation constraints, corpus digest inside the contract, canonical source moved to the engine repository, version lock and cross-repository differential report; no detection behaviour change"
+    },
+    {
+      "version": "3.0.0",
+      "summary": "anti-bypass governance: immutable baseline, tool integrity manifest, change classification, split conformance payload and execution attestation, fixture baseline lock with history, deterministic mutation corpus and independent release replay; EX-02 now exempts script declaration initialisers while named-parameter assignments inside loop bodies remain detectable"
     }
   ],
-  "test_corpus_sha256": "df6a389fe8a45b1d19c7a84db2a68c579d9e6b9bfe47c3bee3f51677da0a2b2f",
-  "canonical_sha256": "4d9e516c426cf796263d2e374061d369a952c19784ce60fa296cedcb1b3555d9"
+  "test_corpus_sha256": "1aa91567a3785632a6604bc3e648f082ab2fd372798c54b05d3e4e879a775e9e",
+  "canonical_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77"
 }

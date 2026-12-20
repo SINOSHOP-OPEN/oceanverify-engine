@@ -183,7 +183,7 @@
           "tarball_digest_recorded": true,
           "triggers_on_push": true
         },
-        "workflow_sha256": "e63d59b11abb5596660ca9a8a35e570a5152ea9699461b915abbccc179aab57d"
+        "workflow_sha256": "b84f07a36bf78d5677c10f04befe979a35bd266bcd61fba125fb5450b723b533"
       },
       "status": "AUDIT_PASS",
       "title": "remote tarball replay provenance"

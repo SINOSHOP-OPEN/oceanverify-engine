@@ -53,6 +53,20 @@
   contract version, contract digest, corpus digest, detected categories per case id
   and the result digest, never the fixture text.
 
+- Anti-bypass contract governance: immutable trusted baseline lock, verification-tool
+  integrity manifest anchored in gate sources, machine-checkable change classes linked
+  to the behaviour result digest, and required-check coverage enforcement.
+- Conformance evidence split into a byte-identical shared payload and a per-repository
+  execution attestation; comparison now checks corpus identity, every case outcome and
+  canonical digests separately.
+- Fixture baseline lock with published history plus a deterministic mutation corpus
+  of 456 cases covering whitespace, newline, case, comments, context boundaries,
+  strings and token order.
+- Third-party release replay from a fixed commit archive in a clean directory; status
+  is MATCH, MISMATCH, INDETERMINATE or BLOCKED.
+- Script declaration initialisers are now exempted from the generic detector while
+  named-parameter assignments inside loop bodies remain detectable.
+
 ## 1.2.7 — 2026-12-20 (integration, CLI and release assurance)
 - OVE-13/OVE-17 integration: `oceanverify/integration.py` binds a replay record
   to a signature envelope; replay record digest and signature are verified

@@ -1,0 +1,13 @@
+{
+  "canonical_sha256": "3557c7636f45e9ea4bebdf437ca1709b40bdbd841784c8354e767d6c6b9780f6",
+  "contract_version": "2.1.0",
+  "expected_results_sha256": "6a73b0818947947e6feaab345b82a65ea92716027d6b1acee1fdbdbb0970e098",
+  "fixture_set_id": "oceanverify-contract-fixtures",
+  "fixture_set_sha256": "df6a389fe8a45b1d19c7a84db2a68c579d9e6b9bfe47c3bee3f51677da0a2b2f",
+  "fixture_version": "1.0.0",
+  "generator_version": "NOT_APPLICABLE",
+  "history": [],
+  "mutation_expected_sha256": "NOT_APPLICABLE",
+  "mutation_set_sha256": "NOT_APPLICABLE",
+  "release_commit": "ae812c5107b6c7c56b4349bed4a3a8df1d8f2a03"
+}
