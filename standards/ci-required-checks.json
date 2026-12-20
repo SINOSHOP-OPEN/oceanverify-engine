@@ -11,7 +11,13 @@
       "python tools/verify_fixture_baseline.py",
       "python tools/verify_tool_integrity.py",
       "python tools/verify_conformance.py",
-      "python tools/verify_ci_required.py"
+      "python tools/verify_ci_required.py",
+      "python tools/render_readme.py --check --all",
+      "python tools/verify_locale.py",
+      "python tools/verify_translation.py",
+      "python tools/verify_protected_facts.py",
+      "python tools/verify_decision_structure.py",
+      "python tools/verify_release_anchor.py"
     ],
     "SINOSHOP-OPEN/oceanverify-engine": [
       "pytest -q",
@@ -23,7 +29,13 @@
       "python tools/verify_fixture_baseline.py",
       "python tools/verify_tool_integrity.py",
       "python tools/verify_conformance.py",
-      "python tools/verify_ci_required.py"
+      "python tools/verify_ci_required.py",
+      "python tools/render_readme.py --check --all",
+      "python tools/verify_locale.py",
+      "python tools/verify_translation.py",
+      "python tools/verify_protected_facts.py",
+      "python tools/verify_decision_structure.py",
+      "python tools/verify_release_anchor.py"
     ]
   }
 }

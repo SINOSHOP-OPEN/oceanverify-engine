@@ -1,0 +1,6647 @@
+{
+  "cases": {
+    "B01": {
+      "actual_outcome": "detect",
+      "case_id": "B01",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "B01-case": {
+      "actual_outcome": "detect",
+      "case_id": "B01-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B01-comment": {
+      "actual_outcome": "detect",
+      "case_id": "B01-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B01-nl": {
+      "actual_outcome": "detect",
+      "case_id": "B01-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B01-order": {
+      "actual_outcome": "detect",
+      "case_id": "B01-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B01-script": {
+      "actual_outcome": "ignore",
+      "case_id": "B01-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B01-string": {
+      "actual_outcome": "detect",
+      "case_id": "B01-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B01-style": {
+      "actual_outcome": "detect",
+      "case_id": "B01-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B01-ws": {
+      "actual_outcome": "detect",
+      "case_id": "B01-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B02": {
+      "actual_outcome": "ignore",
+      "case_id": "B02",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "B02-case": {
+      "actual_outcome": "ignore",
+      "case_id": "B02-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B02-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "B02-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B02-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "B02-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B02-order": {
+      "actual_outcome": "ignore",
+      "case_id": "B02-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B02-script": {
+      "actual_outcome": "ignore",
+      "case_id": "B02-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B02-string": {
+      "actual_outcome": "ignore",
+      "case_id": "B02-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B02-style": {
+      "actual_outcome": "ignore",
+      "case_id": "B02-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B02-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "B02-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B03": {
+      "actual_outcome": "detect",
+      "case_id": "B03",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "B03-case": {
+      "actual_outcome": "detect",
+      "case_id": "B03-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B03-comment": {
+      "actual_outcome": "detect",
+      "case_id": "B03-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B03-nl": {
+      "actual_outcome": "detect",
+      "case_id": "B03-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B03-order": {
+      "actual_outcome": "detect",
+      "case_id": "B03-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B03-script": {
+      "actual_outcome": "ignore",
+      "case_id": "B03-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B03-string": {
+      "actual_outcome": "detect",
+      "case_id": "B03-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B03-style": {
+      "actual_outcome": "detect",
+      "case_id": "B03-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B03-ws": {
+      "actual_outcome": "detect",
+      "case_id": "B03-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B04": {
+      "actual_outcome": "ignore",
+      "case_id": "B04",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "B04-case": {
+      "actual_outcome": "detect",
+      "case_id": "B04-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B04-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "B04-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B04-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "B04-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B04-order": {
+      "actual_outcome": "ignore",
+      "case_id": "B04-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B04-script": {
+      "actual_outcome": "ignore",
+      "case_id": "B04-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B04-string": {
+      "actual_outcome": "ignore",
+      "case_id": "B04-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B04-style": {
+      "actual_outcome": "ignore",
+      "case_id": "B04-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B04-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "B04-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B05": {
+      "actual_outcome": "detect",
+      "case_id": "B05",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "B05-case": {
+      "actual_outcome": "detect",
+      "case_id": "B05-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B05-comment": {
+      "actual_outcome": "detect",
+      "case_id": "B05-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B05-nl": {
+      "actual_outcome": "detect",
+      "case_id": "B05-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B05-order": {
+      "actual_outcome": "ignore",
+      "case_id": "B05-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B05-script": {
+      "actual_outcome": "ignore",
+      "case_id": "B05-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B05-string": {
+      "actual_outcome": "detect",
+      "case_id": "B05-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B05-style": {
+      "actual_outcome": "detect",
+      "case_id": "B05-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B05-ws": {
+      "actual_outcome": "detect",
+      "case_id": "B05-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B06": {
+      "actual_outcome": "detect",
+      "case_id": "B06",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "B06-case": {
+      "actual_outcome": "detect",
+      "case_id": "B06-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B06-comment": {
+      "actual_outcome": "detect",
+      "case_id": "B06-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B06-nl": {
+      "actual_outcome": "detect",
+      "case_id": "B06-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B06-order": {
+      "actual_outcome": "detect",
+      "case_id": "B06-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B06-script": {
+      "actual_outcome": "ignore",
+      "case_id": "B06-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B06-string": {
+      "actual_outcome": "detect",
+      "case_id": "B06-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B06-style": {
+      "actual_outcome": "detect",
+      "case_id": "B06-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B06-ws": {
+      "actual_outcome": "detect",
+      "case_id": "B06-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B07": {
+      "actual_outcome": "detect",
+      "case_id": "B07",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "B07-case": {
+      "actual_outcome": "detect",
+      "case_id": "B07-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B07-comment": {
+      "actual_outcome": "detect",
+      "case_id": "B07-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B07-nl": {
+      "actual_outcome": "detect",
+      "case_id": "B07-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B07-order": {
+      "actual_outcome": "detect",
+      "case_id": "B07-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B07-script": {
+      "actual_outcome": "detect",
+      "case_id": "B07-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B07-string": {
+      "actual_outcome": "detect",
+      "case_id": "B07-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B07-style": {
+      "actual_outcome": "detect",
+      "case_id": "B07-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "B07-ws": {
+      "actual_outcome": "detect",
+      "case_id": "B07-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C01": {
+      "actual_outcome": "detect",
+      "case_id": "C01",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C01-case": {
+      "actual_outcome": "detect",
+      "case_id": "C01-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C01-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C01-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C01-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C01-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C01-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C01-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C01-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C01-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C01-string": {
+      "actual_outcome": "detect",
+      "case_id": "C01-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C01-style": {
+      "actual_outcome": "detect",
+      "case_id": "C01-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C01-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C01-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C02": {
+      "actual_outcome": "detect",
+      "case_id": "C02",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C02-case": {
+      "actual_outcome": "detect",
+      "case_id": "C02-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C02-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C02-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C02-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C02-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C02-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C02-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C02-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C02-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C02-string": {
+      "actual_outcome": "detect",
+      "case_id": "C02-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C02-style": {
+      "actual_outcome": "detect",
+      "case_id": "C02-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C02-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C02-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C03": {
+      "actual_outcome": "detect",
+      "case_id": "C03",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C03-case": {
+      "actual_outcome": "detect",
+      "case_id": "C03-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C03-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C03-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C03-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C03-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C03-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C03-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C03-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C03-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C03-string": {
+      "actual_outcome": "detect",
+      "case_id": "C03-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C03-style": {
+      "actual_outcome": "detect",
+      "case_id": "C03-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C03-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C03-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C04": {
+      "actual_outcome": "ignore",
+      "case_id": "C04",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "C04-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C04-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C04-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "C04-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C04-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "C04-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C04-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C04-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C04-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C04-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C04-string": {
+      "actual_outcome": "ignore",
+      "case_id": "C04-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C04-style": {
+      "actual_outcome": "ignore",
+      "case_id": "C04-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C04-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "C04-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C05": {
+      "actual_outcome": "detect",
+      "case_id": "C05",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C05-case": {
+      "actual_outcome": "detect",
+      "case_id": "C05-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C05-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C05-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C05-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C05-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C05-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C05-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C05-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C05-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C05-string": {
+      "actual_outcome": "detect",
+      "case_id": "C05-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C05-style": {
+      "actual_outcome": "detect",
+      "case_id": "C05-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C05-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C05-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C06": {
+      "actual_outcome": "detect",
+      "case_id": "C06",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C06-case": {
+      "actual_outcome": "detect",
+      "case_id": "C06-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C06-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C06-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C06-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C06-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C06-order": {
+      "actual_outcome": "detect",
+      "case_id": "C06-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C06-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C06-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C06-string": {
+      "actual_outcome": "detect",
+      "case_id": "C06-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C06-style": {
+      "actual_outcome": "detect",
+      "case_id": "C06-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C06-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C06-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C07": {
+      "actual_outcome": "detect",
+      "case_id": "C07",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C07-case": {
+      "actual_outcome": "detect",
+      "case_id": "C07-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C07-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C07-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C07-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C07-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C07-order": {
+      "actual_outcome": "detect",
+      "case_id": "C07-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C07-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C07-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C07-string": {
+      "actual_outcome": "detect",
+      "case_id": "C07-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C07-style": {
+      "actual_outcome": "detect",
+      "case_id": "C07-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C07-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C07-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C08": {
+      "actual_outcome": "detect",
+      "case_id": "C08",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C08-case": {
+      "actual_outcome": "detect",
+      "case_id": "C08-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C08-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C08-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C08-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C08-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C08-order": {
+      "actual_outcome": "detect",
+      "case_id": "C08-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C08-script": {
+      "actual_outcome": "detect",
+      "case_id": "C08-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C08-string": {
+      "actual_outcome": "detect",
+      "case_id": "C08-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C08-style": {
+      "actual_outcome": "detect",
+      "case_id": "C08-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C08-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C08-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C09": {
+      "actual_outcome": "detect",
+      "case_id": "C09",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C09-case": {
+      "actual_outcome": "detect",
+      "case_id": "C09-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C09-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C09-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C09-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C09-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C09-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C09-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C09-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C09-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C09-string": {
+      "actual_outcome": "detect",
+      "case_id": "C09-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C09-style": {
+      "actual_outcome": "detect",
+      "case_id": "C09-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C09-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C09-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C10": {
+      "actual_outcome": "detect",
+      "case_id": "C10",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-06"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C10-case": {
+      "actual_outcome": "detect",
+      "case_id": "C10-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C10-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C10-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C10-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C10-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C10-order": {
+      "actual_outcome": "detect",
+      "case_id": "C10-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C10-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C10-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C10-string": {
+      "actual_outcome": "detect",
+      "case_id": "C10-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C10-style": {
+      "actual_outcome": "detect",
+      "case_id": "C10-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C10-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C10-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04",
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-04",
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C11": {
+      "actual_outcome": "detect",
+      "case_id": "C11",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C11-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C11-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C11-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C11-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C11-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C11-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C11-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C11-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C11-script": {
+      "actual_outcome": "detect",
+      "case_id": "C11-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C11-string": {
+      "actual_outcome": "detect",
+      "case_id": "C11-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C11-style": {
+      "actual_outcome": "detect",
+      "case_id": "C11-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C11-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C11-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C12": {
+      "actual_outcome": "ignore",
+      "case_id": "C12",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "C12-case": {
+      "actual_outcome": "detect",
+      "case_id": "C12-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C12-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "C12-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C12-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "C12-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C12-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C12-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C12-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C12-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C12-string": {
+      "actual_outcome": "ignore",
+      "case_id": "C12-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C12-style": {
+      "actual_outcome": "ignore",
+      "case_id": "C12-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C12-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "C12-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C13": {
+      "actual_outcome": "ignore",
+      "case_id": "C13",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "C13-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C13-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C13-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "C13-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C13-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "C13-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C13-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C13-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C13-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C13-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C13-string": {
+      "actual_outcome": "ignore",
+      "case_id": "C13-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C13-style": {
+      "actual_outcome": "ignore",
+      "case_id": "C13-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C13-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "C13-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C14": {
+      "actual_outcome": "ignore",
+      "case_id": "C14",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "C14-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C14-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C14-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "C14-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C14-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "C14-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C14-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C14-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C14-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C14-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C14-string": {
+      "actual_outcome": "ignore",
+      "case_id": "C14-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C14-style": {
+      "actual_outcome": "ignore",
+      "case_id": "C14-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C14-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "C14-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C15": {
+      "actual_outcome": "detect",
+      "case_id": "C15",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C15-case": {
+      "actual_outcome": "detect",
+      "case_id": "C15-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C15-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C15-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C15-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C15-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C15-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C15-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C15-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C15-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C15-string": {
+      "actual_outcome": "detect",
+      "case_id": "C15-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C15-style": {
+      "actual_outcome": "detect",
+      "case_id": "C15-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C15-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C15-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C16": {
+      "actual_outcome": "detect",
+      "case_id": "C16",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C16-case": {
+      "actual_outcome": "detect",
+      "case_id": "C16-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C16-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C16-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C16-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C16-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C16-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C16-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C16-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C16-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C16-string": {
+      "actual_outcome": "detect",
+      "case_id": "C16-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C16-style": {
+      "actual_outcome": "detect",
+      "case_id": "C16-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C16-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C16-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C17": {
+      "actual_outcome": "detect",
+      "case_id": "C17",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C17-case": {
+      "actual_outcome": "detect",
+      "case_id": "C17-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C17-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C17-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C17-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C17-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C17-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C17-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C17-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C17-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C17-string": {
+      "actual_outcome": "detect",
+      "case_id": "C17-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C17-style": {
+      "actual_outcome": "detect",
+      "case_id": "C17-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C17-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C17-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C18": {
+      "actual_outcome": "detect",
+      "case_id": "C18",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C18-case": {
+      "actual_outcome": "detect",
+      "case_id": "C18-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C18-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C18-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C18-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C18-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C18-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C18-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C18-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C18-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C18-string": {
+      "actual_outcome": "detect",
+      "case_id": "C18-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C18-style": {
+      "actual_outcome": "detect",
+      "case_id": "C18-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C18-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C18-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C19": {
+      "actual_outcome": "ignore",
+      "case_id": "C19",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "C19-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C19-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C19-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "C19-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C19-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "C19-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C19-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C19-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C19-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C19-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C19-string": {
+      "actual_outcome": "ignore",
+      "case_id": "C19-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C19-style": {
+      "actual_outcome": "ignore",
+      "case_id": "C19-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C19-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "C19-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C20": {
+      "actual_outcome": "ignore",
+      "case_id": "C20",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "C20-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C20-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C20-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "C20-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C20-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "C20-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C20-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C20-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C20-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C20-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C20-string": {
+      "actual_outcome": "ignore",
+      "case_id": "C20-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C20-style": {
+      "actual_outcome": "ignore",
+      "case_id": "C20-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C20-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "C20-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C21": {
+      "actual_outcome": "detect",
+      "case_id": "C21",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C21-case": {
+      "actual_outcome": "detect",
+      "case_id": "C21-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C21-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C21-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C21-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C21-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C21-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C21-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C21-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C21-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C21-string": {
+      "actual_outcome": "detect",
+      "case_id": "C21-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C21-style": {
+      "actual_outcome": "detect",
+      "case_id": "C21-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C21-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C21-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C22": {
+      "actual_outcome": "ignore",
+      "case_id": "C22",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "C22-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C22-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C22-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "C22-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C22-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "C22-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C22-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C22-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C22-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C22-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C22-string": {
+      "actual_outcome": "ignore",
+      "case_id": "C22-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C22-style": {
+      "actual_outcome": "ignore",
+      "case_id": "C22-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C22-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "C22-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C23": {
+      "actual_outcome": "detect",
+      "case_id": "C23",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C23-case": {
+      "actual_outcome": "detect",
+      "case_id": "C23-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C23-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C23-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C23-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C23-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C23-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C23-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C23-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C23-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C23-string": {
+      "actual_outcome": "detect",
+      "case_id": "C23-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C23-style": {
+      "actual_outcome": "detect",
+      "case_id": "C23-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C23-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C23-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C24": {
+      "actual_outcome": "detect",
+      "case_id": "C24",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C24-case": {
+      "actual_outcome": "detect",
+      "case_id": "C24-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C24-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C24-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C24-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C24-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C24-order": {
+      "actual_outcome": "detect",
+      "case_id": "C24-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C24-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C24-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C24-string": {
+      "actual_outcome": "detect",
+      "case_id": "C24-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C24-style": {
+      "actual_outcome": "detect",
+      "case_id": "C24-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C24-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C24-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C25": {
+      "actual_outcome": "detect",
+      "case_id": "C25",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "C25-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C25-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C25-comment": {
+      "actual_outcome": "detect",
+      "case_id": "C25-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C25-nl": {
+      "actual_outcome": "detect",
+      "case_id": "C25-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C25-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C25-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C25-script": {
+      "actual_outcome": "detect",
+      "case_id": "C25-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C25-string": {
+      "actual_outcome": "detect",
+      "case_id": "C25-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C25-style": {
+      "actual_outcome": "detect",
+      "case_id": "C25-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C25-ws": {
+      "actual_outcome": "detect",
+      "case_id": "C25-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C26": {
+      "actual_outcome": "ignore",
+      "case_id": "C26",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "C26-case": {
+      "actual_outcome": "ignore",
+      "case_id": "C26-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C26-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "C26-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C26-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "C26-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C26-order": {
+      "actual_outcome": "ignore",
+      "case_id": "C26-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C26-script": {
+      "actual_outcome": "ignore",
+      "case_id": "C26-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C26-string": {
+      "actual_outcome": "ignore",
+      "case_id": "C26-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C26-style": {
+      "actual_outcome": "ignore",
+      "case_id": "C26-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "C26-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "C26-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E01": {
+      "actual_outcome": "ignore",
+      "case_id": "E01",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "E01-case": {
+      "actual_outcome": "ignore",
+      "case_id": "E01-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E01-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "E01-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E01-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "E01-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E01-order": {
+      "actual_outcome": "ignore",
+      "case_id": "E01-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E01-script": {
+      "actual_outcome": "ignore",
+      "case_id": "E01-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E01-string": {
+      "actual_outcome": "ignore",
+      "case_id": "E01-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E01-style": {
+      "actual_outcome": "ignore",
+      "case_id": "E01-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E01-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "E01-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E02": {
+      "actual_outcome": "ignore",
+      "case_id": "E02",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "E02-case": {
+      "actual_outcome": "ignore",
+      "case_id": "E02-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E02-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "E02-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E02-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "E02-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E02-order": {
+      "actual_outcome": "detect",
+      "case_id": "E02-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E02-script": {
+      "actual_outcome": "ignore",
+      "case_id": "E02-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E02-string": {
+      "actual_outcome": "ignore",
+      "case_id": "E02-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E02-style": {
+      "actual_outcome": "ignore",
+      "case_id": "E02-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E02-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "E02-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E03": {
+      "actual_outcome": "ignore",
+      "case_id": "E03",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "E03-case": {
+      "actual_outcome": "ignore",
+      "case_id": "E03-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E03-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "E03-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E03-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "E03-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E03-order": {
+      "actual_outcome": "ignore",
+      "case_id": "E03-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E03-script": {
+      "actual_outcome": "ignore",
+      "case_id": "E03-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E03-string": {
+      "actual_outcome": "ignore",
+      "case_id": "E03-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E03-style": {
+      "actual_outcome": "ignore",
+      "case_id": "E03-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E03-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "E03-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E04": {
+      "actual_outcome": "ignore",
+      "case_id": "E04",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "E04-case": {
+      "actual_outcome": "ignore",
+      "case_id": "E04-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E04-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "E04-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E04-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "E04-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E04-order": {
+      "actual_outcome": "ignore",
+      "case_id": "E04-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E04-script": {
+      "actual_outcome": "ignore",
+      "case_id": "E04-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E04-string": {
+      "actual_outcome": "ignore",
+      "case_id": "E04-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E04-style": {
+      "actual_outcome": "ignore",
+      "case_id": "E04-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E04-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "E04-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E05": {
+      "actual_outcome": "ignore",
+      "case_id": "E05",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "E05-case": {
+      "actual_outcome": "ignore",
+      "case_id": "E05-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E05-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "E05-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E05-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "E05-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E05-order": {
+      "actual_outcome": "ignore",
+      "case_id": "E05-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E05-script": {
+      "actual_outcome": "ignore",
+      "case_id": "E05-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E05-string": {
+      "actual_outcome": "ignore",
+      "case_id": "E05-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E05-style": {
+      "actual_outcome": "ignore",
+      "case_id": "E05-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E05-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "E05-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E06": {
+      "actual_outcome": "ignore",
+      "case_id": "E06",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "E06-case": {
+      "actual_outcome": "ignore",
+      "case_id": "E06-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E06-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "E06-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E06-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "E06-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E06-order": {
+      "actual_outcome": "ignore",
+      "case_id": "E06-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E06-script": {
+      "actual_outcome": "ignore",
+      "case_id": "E06-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E06-string": {
+      "actual_outcome": "ignore",
+      "case_id": "E06-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E06-style": {
+      "actual_outcome": "ignore",
+      "case_id": "E06-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E06-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "E06-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N01": {
+      "actual_outcome": "ignore",
+      "case_id": "N01",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "N01-case": {
+      "actual_outcome": "ignore",
+      "case_id": "N01-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N01-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "N01-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N01-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "N01-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N01-order": {
+      "actual_outcome": "ignore",
+      "case_id": "N01-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N01-script": {
+      "actual_outcome": "ignore",
+      "case_id": "N01-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N01-string": {
+      "actual_outcome": "ignore",
+      "case_id": "N01-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N01-style": {
+      "actual_outcome": "ignore",
+      "case_id": "N01-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N01-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "N01-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N02": {
+      "actual_outcome": "ignore",
+      "case_id": "N02",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "N02-case": {
+      "actual_outcome": "ignore",
+      "case_id": "N02-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N02-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "N02-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N02-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "N02-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N02-order": {
+      "actual_outcome": "ignore",
+      "case_id": "N02-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N02-script": {
+      "actual_outcome": "ignore",
+      "case_id": "N02-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N02-string": {
+      "actual_outcome": "ignore",
+      "case_id": "N02-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N02-style": {
+      "actual_outcome": "ignore",
+      "case_id": "N02-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N02-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "N02-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N03": {
+      "actual_outcome": "ignore",
+      "case_id": "N03",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "N03-case": {
+      "actual_outcome": "detect",
+      "case_id": "N03-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N03-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "N03-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N03-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "N03-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N03-order": {
+      "actual_outcome": "ignore",
+      "case_id": "N03-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N03-script": {
+      "actual_outcome": "ignore",
+      "case_id": "N03-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N03-string": {
+      "actual_outcome": "ignore",
+      "case_id": "N03-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N03-style": {
+      "actual_outcome": "ignore",
+      "case_id": "N03-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N03-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "N03-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N04": {
+      "actual_outcome": "ignore",
+      "case_id": "N04",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "N04-case": {
+      "actual_outcome": "ignore",
+      "case_id": "N04-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N04-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "N04-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N04-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "N04-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N04-order": {
+      "actual_outcome": "ignore",
+      "case_id": "N04-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N04-script": {
+      "actual_outcome": "ignore",
+      "case_id": "N04-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N04-string": {
+      "actual_outcome": "ignore",
+      "case_id": "N04-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N04-style": {
+      "actual_outcome": "ignore",
+      "case_id": "N04-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N04-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "N04-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N05": {
+      "actual_outcome": "ignore",
+      "case_id": "N05",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "N05-case": {
+      "actual_outcome": "ignore",
+      "case_id": "N05-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N05-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "N05-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N05-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "N05-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N05-order": {
+      "actual_outcome": "ignore",
+      "case_id": "N05-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N05-script": {
+      "actual_outcome": "ignore",
+      "case_id": "N05-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N05-string": {
+      "actual_outcome": "ignore",
+      "case_id": "N05-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N05-style": {
+      "actual_outcome": "ignore",
+      "case_id": "N05-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N05-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "N05-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N06": {
+      "actual_outcome": "ignore",
+      "case_id": "N06",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "N06-case": {
+      "actual_outcome": "ignore",
+      "case_id": "N06-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N06-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "N06-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N06-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "N06-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N06-order": {
+      "actual_outcome": "ignore",
+      "case_id": "N06-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N06-script": {
+      "actual_outcome": "ignore",
+      "case_id": "N06-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N06-string": {
+      "actual_outcome": "ignore",
+      "case_id": "N06-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N06-style": {
+      "actual_outcome": "ignore",
+      "case_id": "N06-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N06-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "N06-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N07": {
+      "actual_outcome": "ignore",
+      "case_id": "N07",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "N07-case": {
+      "actual_outcome": "ignore",
+      "case_id": "N07-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N07-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "N07-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N07-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "N07-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N07-order": {
+      "actual_outcome": "ignore",
+      "case_id": "N07-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N07-script": {
+      "actual_outcome": "ignore",
+      "case_id": "N07-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N07-string": {
+      "actual_outcome": "ignore",
+      "case_id": "N07-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N07-style": {
+      "actual_outcome": "ignore",
+      "case_id": "N07-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N07-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "N07-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N08": {
+      "actual_outcome": "ignore",
+      "case_id": "N08",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "N08-case": {
+      "actual_outcome": "ignore",
+      "case_id": "N08-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N08-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "N08-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N08-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "N08-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N08-order": {
+      "actual_outcome": "ignore",
+      "case_id": "N08-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N08-script": {
+      "actual_outcome": "ignore",
+      "case_id": "N08-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N08-string": {
+      "actual_outcome": "ignore",
+      "case_id": "N08-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N08-style": {
+      "actual_outcome": "ignore",
+      "case_id": "N08-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "N08-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "N08-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P01": {
+      "actual_outcome": "detect",
+      "case_id": "P01",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P01-case": {
+      "actual_outcome": "detect",
+      "case_id": "P01-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P01-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P01-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P01-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P01-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P01-order": {
+      "actual_outcome": "ignore",
+      "case_id": "P01-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P01-script": {
+      "actual_outcome": "ignore",
+      "case_id": "P01-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P01-string": {
+      "actual_outcome": "detect",
+      "case_id": "P01-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P01-style": {
+      "actual_outcome": "detect",
+      "case_id": "P01-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P01-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P01-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P02": {
+      "actual_outcome": "detect",
+      "case_id": "P02",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P02-case": {
+      "actual_outcome": "detect",
+      "case_id": "P02-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P02-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P02-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P02-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P02-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P02-order": {
+      "actual_outcome": "ignore",
+      "case_id": "P02-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P02-script": {
+      "actual_outcome": "ignore",
+      "case_id": "P02-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P02-string": {
+      "actual_outcome": "detect",
+      "case_id": "P02-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P02-style": {
+      "actual_outcome": "detect",
+      "case_id": "P02-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P02-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P02-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-01"
+      ],
+      "matched_rule_ids": [
+        "RC-01"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P03": {
+      "actual_outcome": "detect",
+      "case_id": "P03",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P03-case": {
+      "actual_outcome": "detect",
+      "case_id": "P03-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P03-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P03-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P03-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P03-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P03-order": {
+      "actual_outcome": "ignore",
+      "case_id": "P03-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P03-script": {
+      "actual_outcome": "ignore",
+      "case_id": "P03-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P03-string": {
+      "actual_outcome": "detect",
+      "case_id": "P03-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P03-style": {
+      "actual_outcome": "detect",
+      "case_id": "P03-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P03-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P03-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-02"
+      ],
+      "matched_rule_ids": [
+        "RC-02"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P04": {
+      "actual_outcome": "detect",
+      "case_id": "P04",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P04-case": {
+      "actual_outcome": "detect",
+      "case_id": "P04-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P04-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P04-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P04-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P04-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P04-order": {
+      "actual_outcome": "ignore",
+      "case_id": "P04-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P04-script": {
+      "actual_outcome": "ignore",
+      "case_id": "P04-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P04-string": {
+      "actual_outcome": "detect",
+      "case_id": "P04-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P04-style": {
+      "actual_outcome": "detect",
+      "case_id": "P04-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P04-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P04-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-03"
+      ],
+      "matched_rule_ids": [
+        "RC-03"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P05": {
+      "actual_outcome": "detect",
+      "case_id": "P05",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P05-case": {
+      "actual_outcome": "detect",
+      "case_id": "P05-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P05-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P05-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P05-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P05-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P05-order": {
+      "actual_outcome": "detect",
+      "case_id": "P05-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P05-script": {
+      "actual_outcome": "ignore",
+      "case_id": "P05-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P05-string": {
+      "actual_outcome": "detect",
+      "case_id": "P05-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P05-style": {
+      "actual_outcome": "detect",
+      "case_id": "P05-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P05-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P05-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-04"
+      ],
+      "matched_rule_ids": [
+        "RC-04"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P06": {
+      "actual_outcome": "detect",
+      "case_id": "P06",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P06-case": {
+      "actual_outcome": "detect",
+      "case_id": "P06-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P06-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P06-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P06-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P06-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P06-order": {
+      "actual_outcome": "detect",
+      "case_id": "P06-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P06-script": {
+      "actual_outcome": "ignore",
+      "case_id": "P06-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P06-string": {
+      "actual_outcome": "detect",
+      "case_id": "P06-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P06-style": {
+      "actual_outcome": "detect",
+      "case_id": "P06-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P06-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P06-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-05"
+      ],
+      "matched_rule_ids": [
+        "RC-05"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P07": {
+      "actual_outcome": "detect",
+      "case_id": "P07",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-06"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P07-case": {
+      "actual_outcome": "detect",
+      "case_id": "P07-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P07-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P07-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P07-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P07-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P07-order": {
+      "actual_outcome": "detect",
+      "case_id": "P07-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P07-script": {
+      "actual_outcome": "ignore",
+      "case_id": "P07-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P07-string": {
+      "actual_outcome": "detect",
+      "case_id": "P07-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P07-style": {
+      "actual_outcome": "detect",
+      "case_id": "P07-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P07-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P07-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-06"
+      ],
+      "matched_rule_ids": [
+        "RC-06"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P08": {
+      "actual_outcome": "detect",
+      "case_id": "P08",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-07"
+      ],
+      "matched_rule_ids": [
+        "RC-07"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P08-case": {
+      "actual_outcome": "detect",
+      "case_id": "P08-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-07"
+      ],
+      "matched_rule_ids": [
+        "RC-07"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P08-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P08-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-07"
+      ],
+      "matched_rule_ids": [
+        "RC-07"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P08-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P08-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-07"
+      ],
+      "matched_rule_ids": [
+        "RC-07"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P08-order": {
+      "actual_outcome": "detect",
+      "case_id": "P08-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-07"
+      ],
+      "matched_rule_ids": [
+        "RC-07"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P08-script": {
+      "actual_outcome": "ignore",
+      "case_id": "P08-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P08-string": {
+      "actual_outcome": "detect",
+      "case_id": "P08-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-07"
+      ],
+      "matched_rule_ids": [
+        "RC-07"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P08-style": {
+      "actual_outcome": "detect",
+      "case_id": "P08-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-07"
+      ],
+      "matched_rule_ids": [
+        "RC-07"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P08-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P08-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-07"
+      ],
+      "matched_rule_ids": [
+        "RC-07"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P09": {
+      "actual_outcome": "detect",
+      "case_id": "P09",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P09-case": {
+      "actual_outcome": "ignore",
+      "case_id": "P09-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P09-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P09-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P09-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P09-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P09-order": {
+      "actual_outcome": "ignore",
+      "case_id": "P09-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P09-script": {
+      "actual_outcome": "detect",
+      "case_id": "P09-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P09-string": {
+      "actual_outcome": "detect",
+      "case_id": "P09-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P09-style": {
+      "actual_outcome": "detect",
+      "case_id": "P09-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P09-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P09-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P10": {
+      "actual_outcome": "detect",
+      "case_id": "P10",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "result_status": "COMPUTED"
+    },
+    "P10-case": {
+      "actual_outcome": "ignore",
+      "case_id": "P10-case",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P10-comment": {
+      "actual_outcome": "detect",
+      "case_id": "P10-comment",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P10-nl": {
+      "actual_outcome": "detect",
+      "case_id": "P10-nl",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P10-order": {
+      "actual_outcome": "ignore",
+      "case_id": "P10-order",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P10-script": {
+      "actual_outcome": "detect",
+      "case_id": "P10-script",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P10-string": {
+      "actual_outcome": "detect",
+      "case_id": "P10-string",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P10-style": {
+      "actual_outcome": "detect",
+      "case_id": "P10-style",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "P10-ws": {
+      "actual_outcome": "detect",
+      "case_id": "P10-ws",
+      "error_class": null,
+      "exclusion_applied": false,
+      "expected_outcome": "detect",
+      "matched_categories": [
+        "RC-08"
+      ],
+      "matched_rule_ids": [
+        "RC-08"
+      ],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    }
+  },
+  "decision_structure_sha256": "b6258b0e18171e94b9e75b3b24fc22f3afc1389c7a2cea14722e03eb041fcf25",
+  "fields": [
+    "case_id",
+    "expected_outcome",
+    "actual_outcome",
+    "matched_categories",
+    "matched_rule_ids",
+    "exclusion_applied",
+    "error_class",
+    "result_status"
+  ],
+  "report_type": "DECISION_STRUCTURE",
+  "structure_version": "1.0.0"
+}

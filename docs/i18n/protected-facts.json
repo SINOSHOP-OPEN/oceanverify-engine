@@ -1,0 +1,30 @@
+{
+  "facts_schema": "OV-I18N-PROTECTED-FACTS-1",
+  "note": "Public facts that translation must never change. Every value here is an already-public, non-sensitive identifier or enum. This file is the authoritative structured source; render_readme.py must reproduce these tokens verbatim in both language outputs, and verify_protected_facts.py checks they were not altered.",
+  "project_name": "OceanVerify",
+  "e_levels": ["E1", "E2", "E3", "E4", "E5"],
+  "p_levels": ["P1", "P2", "P3", "P4", "P5"],
+  "execution_states": ["NOT_RUN", "QUEUED", "RUNNING", "COMPLETED"],
+  "outcomes": ["PASS", "FAIL", "BLOCKED", "REVIEW_REQUIRED", "NOT_APPLICABLE"],
+  "replay_statuses": ["MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED"],
+  "versions": {
+    "engine_release": "1.2.9",
+    "policy_release": "V2.8",
+    "contract_version": "3.0.0"
+  },
+  "status_distinctions": {
+    "measured": "MEASURED",
+    "declared_unverified": "MANIFEST_CLAIM / NOT_MEASURED",
+    "unreviewed": "NOT_REVIEWED",
+    "unavailable": "NOT_AVAILABLE"
+  },
+  "engineering_boundary": {
+    "pass_scope": "A PASS is scoped to code, configuration, declared inputs and evidence hashes; it is not an engineering acceptance certificate.",
+    "no_physical_model": "No physical model is attached.",
+    "no_proof": "A passing software test is not proof of physical validity, structural safety or regulatory compliance."
+  },
+  "repositories": {
+    "implementation_layer": "SINOSHOP-OPEN/oceanverify-engine",
+    "policy_layer": "SINOSHOP-OPEN/oceanverify"
+  }
+}

@@ -1,0 +1,85 @@
+<!-- locale: zh -->
+> 简体中文为 Gitee 优先版本。English reference: https://github.com/SINOSHOP-OPEN/oceanverify-engine#readme
+
+
+<!-- section:hero -->
+# OceanVerify - 工程验证框架
+
+面向可追溯工程验证、可部署且可执行的参考实现。它提供版本化标准、机器可读记录、Python 验证引擎、追溯检查、SHA-256 证据清单、测试与持续集成。本仓库是 SINOSHOP OceanVerify 体系的实现层；制度层位于 SINOSHOP-OPEN/oceanverify。两者共享同一套方法公理、各司其职：本仓库运行并发布可执行证据，制度层声明标准。
+
+<!-- section:boundary -->
+## 重要边界
+
+软件测试通过不等于物理有效性、结构安全性、法规符合性或适用性的证明。E 轴与 P 轴是两个独立维度，永不相加、取平均或合并为单一分数。本仓库不附带物理模型。实现层参数、材料配方、控制律与标定值不属于本公开仓库范围，绝不在此发布。此处产生的 PASS 仅覆盖代码、配置、声明输入与证据摘要，不是工程验收证书。
+
+<!-- section:documentation -->
+## 文档
+
+| 主题 | 资源 |
+|---|---|
+| 验证制度 | https://sinoshop.org/oceanverify/ |
+| 公开方法案例 | https://open.sinoshop.org/beidou7-opensource/ |
+| 验证标准 | standards/ |
+| 机器可读 Schema | schemas/ |
+| Python 引擎与命令行 | oceanverify/ |
+| 适配器契约 | standards/adapter-contract.md |
+| 独立复算契约 | standards/replay-contract.md |
+| 公开审计与证据保障 | standards/public-audit.md |
+| 跨仓风险规则契约 | standards/public-risk-rule-contract.json |
+| 共享一致性语料 | tests/contract-fixtures/ |
+| 双语唯一内容源 | docs/i18n/content.yaml |
+| 发布历史 | standards/CHANGELOG.md |
+
+<!-- section:version_compatibility -->
+## 版本与兼容性
+
+OceanVerify 为四种用途分别使用独立的版本标识：引擎发布版、规范性标准、机器可读 Schema 与源码提交。兼容性由公开规则判定，而非版本号是否相同。每一条验证记录都必须标明引擎版本、适用标准、Schema 版本与源码修订。
+
+<!-- section:core_concepts -->
+## 核心概念
+
+执行状态：NOT_RUN、QUEUED、RUNNING、COMPLETED。判定结果：PASS、FAIL、BLOCKED、REVIEW_REQUIRED、NOT_APPLICABLE。E 轴为工程验证成熟度 E1 至 E5，P 轴为证据成熟度 P1 至 P5。PASS 是在必需检查全部通过后由脚本生成的结果。BLOCKED 表示所声明的验证无法被有效评估。独立审查是独立记录，绝不从作者自测推断得出。
+
+<!-- section:registered_projects -->
+## 登记项目（仅公开可核验事实）
+
+| 编号 | 证据性质 | 物理验证 |
+|---|---|---|
+| BEIDOU7 | 方法层布尔重放，基于判定矩阵行，非物理场仿真 | 本案例未确立 |
+| SINOSFT | 程序验证，断言与脚本重放 | 这些断言未确立 |
+| SINOTIDE | 程序验证，水力和能量断言 | 这些断言未确立 |
+| SINOPORT | 仅清单声明，未实测且不计入实测总数 | 未确立 |
+
+名称与入口地址逐字引用自公开制度层登记表。清单声明若与实测计数不一致，标注为未核验并排除在实测总数之外。
+
+<!-- section:publication_integrity -->
+## 发布完整性与双语内容源
+
+两个平台的 README 均由唯一双语内容源 docs/i18n/content.yaml 生成。GitHub 根 README 为英文，Gitee 根 README 为简体中文，二者互相链接对方语言版本。五层发布门禁分别检查语言声明、自然语言、章节结构、受保护技术事实与实际发布的远端内容。受保护事实、状态枚举、版本与工程边界均由结构化源生成，绝不因翻译而改变。
+
+<!-- section:public_verification -->
+## 面向工程师的公开验证
+
+方法与证据边界：docs/public-verification.md。一键命令：python tools/verify_public.py；增加 --with-release 可执行仓外复算。一致性证据分为两层：差分载荷在两仓必须完全一致，执行证明记录各仓执行身份、不应逐字节相同。缺失或不可达的证据一律判为 INDETERMINATE 或 BLOCKED，绝不降级为通过。发布完整性状态为 MATCH、MISMATCH、INDETERMINATE 与 BLOCKED，它们只描述软件与证据层，绝不代表物理有效性、结构安全性或法规符合性。
+
+<!-- section:provenance -->
+## 来源
+
+框架基线：宽松开源许可下的 OceanVerify 参考实现。公开事实来源：SINOSHOP-OPEN/oceanverify 公开登记表。所有权与贡献者署名遵循 SINOSHOP 开放协作约定，原作者保留其权利。
+
+## Version
+
+Engine release V1.2.9 - policy release V2.8 - contract 3.0.0.
+
+## Protected facts
+
+<!-- BEGIN PROTECTED FACTS - generated, do not edit -->
+E levels: E1, E2, E3, E4, E5
+P levels: P1, P2, P3, P4, P5
+Execution states: NOT_RUN, QUEUED, RUNNING, COMPLETED
+Outcomes: PASS, FAIL, BLOCKED, REVIEW_REQUIRED, NOT_APPLICABLE
+Replay statuses: MATCH, MISMATCH, INDETERMINATE, BLOCKED
+Boundary: No physical model is attached.
+Boundary: A PASS is scoped to code, configuration, declared inputs and evidence hashes; it is not an engineering acceptance certificate.
+Boundary: A passing software test is not proof of physical validity, structural safety or regulatory compliance.
+<!-- END PROTECTED FACTS -->

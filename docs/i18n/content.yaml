@@ -1,0 +1,85 @@
+# Single bilingual content source for OceanVerify publication.
+# This file is the ONLY hand-maintained source for the two platform READMEs.
+# render_readme.py generates generated/github/README.md (English) and
+# generated/gitee/README.md (Simplified Chinese) from this file.
+meta:
+  content_schema: "OV-I18N-CONTENT-1"
+  content_version: "1.0.0"
+  project_name: "OceanVerify"
+  engine_version: "1.2.9"
+  policy_version: "V2.8"
+  contract_version: "3.0.0"
+  github_repo: "SINOSHOP-OPEN/oceanverify-engine"
+  policy_repo: "SINOSHOP-OPEN/oceanverify"
+  github_url: "https://github.com/SINOSHOP-OPEN/oceanverify-engine"
+  gitee_url: "https://gitee.com/SINOSHOP-OPEN/oceanverify"
+  github_en_readme: "https://github.com/SINOSHOP-OPEN/oceanverify-engine#readme"
+  gitee_zh_readme: "https://gitee.com/SINOSHOP-OPEN/oceanverify#readme"
+platforms:
+  - id: "github"
+    locale: "en"
+    label: "English"
+    peer_locale: "zh"
+    peer_label: "简体中文"
+    peer_url: "https://gitee.com/SINOSHOP-OPEN/oceanverify#readme"
+  - id: "gitee"
+    locale: "zh"
+    label: "简体中文"
+    peer_locale: "en"
+    peer_label: "English"
+    peer_url: "https://github.com/SINOSHOP-OPEN/oceanverify-engine#readme"
+sections:
+  - id: "hero"
+    level: 1
+    heading_en: "OceanVerify - Engineering Verification Framework"
+    heading_zh: "OceanVerify - 工程验证框架"
+    body_en: "A deployable, executable reference implementation for traceable engineering verification. It provides a versioned standard, machine-readable records, a Python verification engine, traceability checks, SHA-256 evidence manifests, tests and continuous integration. This repository is the implementation layer of the SINOSHOP OceanVerify system; the policy layer is SINOSHOP-OPEN/oceanverify. Both share the same method axioms and serve different roles: this repository runs and publishes executable evidence, the policy layer declares the standard."
+    body_zh: "面向可追溯工程验证、可部署且可执行的参考实现。它提供版本化标准、机器可读记录、Python 验证引擎、追溯检查、SHA-256 证据清单、测试与持续集成。本仓库是 SINOSHOP OceanVerify 体系的实现层；制度层位于 SINOSHOP-OPEN/oceanverify。两者共享同一套方法公理、各司其职：本仓库运行并发布可执行证据，制度层声明标准。"
+  - id: "boundary"
+    level: 2
+    heading_en: "Important boundary"
+    heading_zh: "重要边界"
+    body_en: "A passing software test is not proof of physical validity, structural safety, regulatory compliance or fitness for service. The E axis and the P axis are separate dimensions and are never added, averaged or collapsed into one score. No physical model is attached. Implementation-layer parameters, material formulations, control laws and calibration values are out of scope for this public repository and are never published here. A PASS produced here is scoped to code, configuration, declared inputs and evidence hashes. It is not an engineering acceptance certificate."
+    body_zh: "软件测试通过不等于物理有效性、结构安全性、法规符合性或适用性的证明。E 轴与 P 轴是两个独立维度，永不相加、取平均或合并为单一分数。本仓库不附带物理模型。实现层参数、材料配方、控制律与标定值不属于本公开仓库范围，绝不在此发布。此处产生的 PASS 仅覆盖代码、配置、声明输入与证据摘要，不是工程验收证书。"
+  - id: "documentation"
+    level: 2
+    heading_en: "Documentation"
+    heading_zh: "文档"
+    body_en: "| Topic | Resource |\n|---|---|\n| Verification policy | https://sinoshop.org/oceanverify/ |\n| Public method case | https://open.sinoshop.org/beidou7-opensource/ |\n| Verification standards | standards/ |\n| Machine-readable schemas | schemas/ |\n| Python engine and CLI | oceanverify/ |\n| Adapter contract | standards/adapter-contract.md |\n| Independent replay contract | standards/replay-contract.md |\n| Public audit and evidence assurance | standards/public-audit.md |\n| Cross-repository risk rule contract | standards/public-risk-rule-contract.json |\n| Shared conformance corpus | tests/contract-fixtures/ |\n| Bilingual single source | docs/i18n/content.yaml |\n| Release history | standards/CHANGELOG.md |"
+    body_zh: "| 主题 | 资源 |\n|---|---|\n| 验证制度 | https://sinoshop.org/oceanverify/ |\n| 公开方法案例 | https://open.sinoshop.org/beidou7-opensource/ |\n| 验证标准 | standards/ |\n| 机器可读 Schema | schemas/ |\n| Python 引擎与命令行 | oceanverify/ |\n| 适配器契约 | standards/adapter-contract.md |\n| 独立复算契约 | standards/replay-contract.md |\n| 公开审计与证据保障 | standards/public-audit.md |\n| 跨仓风险规则契约 | standards/public-risk-rule-contract.json |\n| 共享一致性语料 | tests/contract-fixtures/ |\n| 双语唯一内容源 | docs/i18n/content.yaml |\n| 发布历史 | standards/CHANGELOG.md |"
+  - id: "version_compatibility"
+    level: 2
+    heading_en: "Version and compatibility"
+    heading_zh: "版本与兼容性"
+    body_en: "OceanVerify uses separate version identifiers for four purposes: the engine release, the normative standard, the machine-readable schema and the source-code commit. Compatibility is determined by published rules, not by matching version numbers. Every verification record must identify the engine version, applicable standard, schema version and source revision."
+    body_zh: "OceanVerify 为四种用途分别使用独立的版本标识：引擎发布版、规范性标准、机器可读 Schema 与源码提交。兼容性由公开规则判定，而非版本号是否相同。每一条验证记录都必须标明引擎版本、适用标准、Schema 版本与源码修订。"
+  - id: "core_concepts"
+    level: 2
+    heading_en: "Core concepts"
+    heading_zh: "核心概念"
+    body_en: "Execution state: NOT_RUN, QUEUED, RUNNING, COMPLETED. Outcome: PASS, FAIL, BLOCKED, REVIEW_REQUIRED, NOT_APPLICABLE. The E axis is engineering verification maturity E1 to E5. The P axis is evidence maturity P1 to P5. PASS is an outcome generated only after required checks succeed. BLOCKED means the declared verification cannot validly be evaluated. An independent review is a separate record and is never inferred from author tests."
+    body_zh: "执行状态：NOT_RUN、QUEUED、RUNNING、COMPLETED。判定结果：PASS、FAIL、BLOCKED、REVIEW_REQUIRED、NOT_APPLICABLE。E 轴为工程验证成熟度 E1 至 E5，P 轴为证据成熟度 P1 至 P5。PASS 是在必需检查全部通过后由脚本生成的结果。BLOCKED 表示所声明的验证无法被有效评估。独立审查是独立记录，绝不从作者自测推断得出。"
+  - id: "registered_projects"
+    level: 2
+    heading_en: "Registered projects (public-verifiable facts only)"
+    heading_zh: "登记项目（仅公开可核验事实）"
+    body_en: "| ID | Evidence nature | Physical validation |\n|---|---|---|\n| BEIDOU7 | method-layer boolean replay over judgment-matrix rows, not a physical field simulation | not established by this case |\n| SINOSFT | program verification, assertion and script replay | not established by these assertions |\n| SINOTIDE | program verification, hydraulic and energy assertions | not established by these assertions |\n| SINOPORT | manifest claim only, not measured and excluded from measured totals | not established |\n\nNames and entry URLs are reproduced verbatim from the public policy-layer registry. A manifest claim that disagrees with a measured count is labelled unverified and excluded from the measured total."
+    body_zh: "| 编号 | 证据性质 | 物理验证 |\n|---|---|---|\n| BEIDOU7 | 方法层布尔重放，基于判定矩阵行，非物理场仿真 | 本案例未确立 |\n| SINOSFT | 程序验证，断言与脚本重放 | 这些断言未确立 |\n| SINOTIDE | 程序验证，水力和能量断言 | 这些断言未确立 |\n| SINOPORT | 仅清单声明，未实测且不计入实测总数 | 未确立 |\n\n名称与入口地址逐字引用自公开制度层登记表。清单声明若与实测计数不一致，标注为未核验并排除在实测总数之外。"
+  - id: "publication_integrity"
+    level: 2
+    heading_en: "Publication integrity and bilingual source"
+    heading_zh: "发布完整性与双语内容源"
+    body_en: "The two platform README files are generated from one bilingual source, docs/i18n/content.yaml. The GitHub root README is English; the Gitee root README is Simplified Chinese. Each links to the other language. Five publication gates check language declaration, natural language, section structure, protected technical facts and the actually published remote content. Protected facts, status enums, versions and engineering boundaries are emitted from structured sources and are never altered by translation."
+    body_zh: "两个平台的 README 均由唯一双语内容源 docs/i18n/content.yaml 生成。GitHub 根 README 为英文，Gitee 根 README 为简体中文，二者互相链接对方语言版本。五层发布门禁分别检查语言声明、自然语言、章节结构、受保护技术事实与实际发布的远端内容。受保护事实、状态枚举、版本与工程边界均由结构化源生成，绝不因翻译而改变。"
+  - id: "public_verification"
+    level: 2
+    heading_en: "Public verification for engineers"
+    heading_zh: "面向工程师的公开验证"
+    body_en: "Method and evidence boundary: docs/public-verification.md. One command: python tools/verify_public.py; add --with-release for clean-room replay. Conformance evidence is split in two: the conformance payload must be identical in both repositories, while the execution attestation records each repository's execution identity and must not be byte-identical. Missing or unreachable evidence is reported as INDETERMINATE or BLOCKED, never as success. Release integrity statuses are MATCH, MISMATCH, INDETERMINATE and BLOCKED; they describe software and evidence only, never physical validity, structural safety or regulatory compliance."
+    body_zh: "方法与证据边界：docs/public-verification.md。一键命令：python tools/verify_public.py；增加 --with-release 可执行仓外复算。一致性证据分为两层：差分载荷在两仓必须完全一致，执行证明记录各仓执行身份、不应逐字节相同。缺失或不可达的证据一律判为 INDETERMINATE 或 BLOCKED，绝不降级为通过。发布完整性状态为 MATCH、MISMATCH、INDETERMINATE 与 BLOCKED，它们只描述软件与证据层，绝不代表物理有效性、结构安全性或法规符合性。"
+  - id: "provenance"
+    level: 2
+    heading_en: "Provenance"
+    heading_zh: "来源"
+    body_en: "Framework baseline: OceanVerify reference implementation under a permissive open license. Public fact source: the SINOSHOP-OPEN/oceanverify public registry. Ownership and contributor attribution follow the SINOSHOP open collaboration agreement; original authors retain their rights."
+    body_zh: "框架基线：宽松开源许可下的 OceanVerify 参考实现。公开事实来源：SINOSHOP-OPEN/oceanverify 公开登记表。所有权与贡献者署名遵循 SINOSHOP 开放协作约定，原作者保留其权利。"

@@ -1,0 +1,85 @@
+<!-- locale: en -->
+> English is the reference version on GitHub. 简体中文版本: https://gitee.com/SINOSHOP-OPEN/oceanverify#readme
+
+
+<!-- section:hero -->
+# OceanVerify - Engineering Verification Framework
+
+A deployable, executable reference implementation for traceable engineering verification. It provides a versioned standard, machine-readable records, a Python verification engine, traceability checks, SHA-256 evidence manifests, tests and continuous integration. This repository is the implementation layer of the SINOSHOP OceanVerify system; the policy layer is SINOSHOP-OPEN/oceanverify. Both share the same method axioms and serve different roles: this repository runs and publishes executable evidence, the policy layer declares the standard.
+
+<!-- section:boundary -->
+## Important boundary
+
+A passing software test is not proof of physical validity, structural safety, regulatory compliance or fitness for service. The E axis and the P axis are separate dimensions and are never added, averaged or collapsed into one score. No physical model is attached. Implementation-layer parameters, material formulations, control laws and calibration values are out of scope for this public repository and are never published here. A PASS produced here is scoped to code, configuration, declared inputs and evidence hashes. It is not an engineering acceptance certificate.
+
+<!-- section:documentation -->
+## Documentation
+
+| Topic | Resource |
+|---|---|
+| Verification policy | https://sinoshop.org/oceanverify/ |
+| Public method case | https://open.sinoshop.org/beidou7-opensource/ |
+| Verification standards | standards/ |
+| Machine-readable schemas | schemas/ |
+| Python engine and CLI | oceanverify/ |
+| Adapter contract | standards/adapter-contract.md |
+| Independent replay contract | standards/replay-contract.md |
+| Public audit and evidence assurance | standards/public-audit.md |
+| Cross-repository risk rule contract | standards/public-risk-rule-contract.json |
+| Shared conformance corpus | tests/contract-fixtures/ |
+| Bilingual single source | docs/i18n/content.yaml |
+| Release history | standards/CHANGELOG.md |
+
+<!-- section:version_compatibility -->
+## Version and compatibility
+
+OceanVerify uses separate version identifiers for four purposes: the engine release, the normative standard, the machine-readable schema and the source-code commit. Compatibility is determined by published rules, not by matching version numbers. Every verification record must identify the engine version, applicable standard, schema version and source revision.
+
+<!-- section:core_concepts -->
+## Core concepts
+
+Execution state: NOT_RUN, QUEUED, RUNNING, COMPLETED. Outcome: PASS, FAIL, BLOCKED, REVIEW_REQUIRED, NOT_APPLICABLE. The E axis is engineering verification maturity E1 to E5. The P axis is evidence maturity P1 to P5. PASS is an outcome generated only after required checks succeed. BLOCKED means the declared verification cannot validly be evaluated. An independent review is a separate record and is never inferred from author tests.
+
+<!-- section:registered_projects -->
+## Registered projects (public-verifiable facts only)
+
+| ID | Evidence nature | Physical validation |
+|---|---|---|
+| BEIDOU7 | method-layer boolean replay over judgment-matrix rows, not a physical field simulation | not established by this case |
+| SINOSFT | program verification, assertion and script replay | not established by these assertions |
+| SINOTIDE | program verification, hydraulic and energy assertions | not established by these assertions |
+| SINOPORT | manifest claim only, not measured and excluded from measured totals | not established |
+
+Names and entry URLs are reproduced verbatim from the public policy-layer registry. A manifest claim that disagrees with a measured count is labelled unverified and excluded from the measured total.
+
+<!-- section:publication_integrity -->
+## Publication integrity and bilingual source
+
+The two platform README files are generated from one bilingual source, docs/i18n/content.yaml. The GitHub root README is English; the Gitee root README is Simplified Chinese. Each links to the other language. Five publication gates check language declaration, natural language, section structure, protected technical facts and the actually published remote content. Protected facts, status enums, versions and engineering boundaries are emitted from structured sources and are never altered by translation.
+
+<!-- section:public_verification -->
+## Public verification for engineers
+
+Method and evidence boundary: docs/public-verification.md. One command: python tools/verify_public.py; add --with-release for clean-room replay. Conformance evidence is split in two: the conformance payload must be identical in both repositories, while the execution attestation records each repository's execution identity and must not be byte-identical. Missing or unreachable evidence is reported as INDETERMINATE or BLOCKED, never as success. Release integrity statuses are MATCH, MISMATCH, INDETERMINATE and BLOCKED; they describe software and evidence only, never physical validity, structural safety or regulatory compliance.
+
+<!-- section:provenance -->
+## Provenance
+
+Framework baseline: OceanVerify reference implementation under a permissive open license. Public fact source: the SINOSHOP-OPEN/oceanverify public registry. Ownership and contributor attribution follow the SINOSHOP open collaboration agreement; original authors retain their rights.
+
+## Version
+
+Engine release V1.2.9 - policy release V2.8 - contract 3.0.0.
+
+## Protected facts
+
+<!-- BEGIN PROTECTED FACTS - generated, do not edit -->
+E levels: E1, E2, E3, E4, E5
+P levels: P1, P2, P3, P4, P5
+Execution states: NOT_RUN, QUEUED, RUNNING, COMPLETED
+Outcomes: PASS, FAIL, BLOCKED, REVIEW_REQUIRED, NOT_APPLICABLE
+Replay statuses: MATCH, MISMATCH, INDETERMINATE, BLOCKED
+Boundary: No physical model is attached.
+Boundary: A PASS is scoped to code, configuration, declared inputs and evidence hashes; it is not an engineering acceptance certificate.
+Boundary: A passing software test is not proof of physical validity, structural safety or regulatory compliance.
+<!-- END PROTECTED FACTS -->

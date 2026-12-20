@@ -1,0 +1,35 @@
+{
+  "terminology_schema": "OV-I18N-TERMINOLOGY-1",
+  "note": "Fixed technical terms. These mappings are definitional and are consumed by render_readme.py and checked by verify_translation.py. They are not a machine translation dictionary.",
+  "terms": {
+    "OceanVerify": "OceanVerify",
+    "engineering verification": "工程验证",
+    "evidence": "证据",
+    "maturity": "成熟度",
+    "outcome": "判定结果",
+    "execution state": "执行状态",
+    "public-verifiable fact": "公开可核验事实",
+    "manifest claim": "清单声明",
+    "measured": "实测",
+    "not measured": "未实测",
+    "independent review": "独立审查",
+    "physical validity": "物理有效性",
+    "structural safety": "结构安全性",
+    "regulatory compliance": "法规符合性",
+    "boundary": "边界",
+    "source commit": "源码提交",
+    "evidence hash": "证据摘要",
+    "conformance payload": "差分载荷",
+    "execution attestation": "执行证明"
+  },
+  "invariant_identifiers": [
+    "E1", "E2", "E3", "E4", "E5",
+    "P1", "P2", "P3", "P4", "P5",
+    "NOT_RUN", "QUEUED", "RUNNING", "COMPLETED",
+    "PASS", "FAIL", "BLOCKED", "REVIEW_REQUIRED", "NOT_APPLICABLE",
+    "MATCH", "MISMATCH", "INDETERMINATE",
+    "NOT_REVIEWED", "NOT_AVAILABLE", "NOT_EVALUATED",
+    "PUBLIC_VERIFIABLE_ONLY", "MANIFEST_CLAIM", "NOT_MEASURED",
+    "AUDIT_PASS", "AUDIT_FAIL"
+  ]
+}

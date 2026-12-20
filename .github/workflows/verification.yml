@@ -44,6 +44,15 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Required check coverage
         run: python tools/verify_ci_required.py
+      - name: Bilingual publication gates (L1-L4, decision structure)
+        run: |
+          python tools/render_readme.py --check --all
+          python tools/verify_locale.py
+          python tools/verify_translation.py
+          python tools/verify_protected_facts.py
+          python tools/verify_decision_structure.py
+      - name: Release integrity anchor
+        run: python tools/verify_release_anchor.py
       - name: Version consistency gate
         run: python verify_version.py
       - name: Public audit self-check (R6-01..R6-05)
