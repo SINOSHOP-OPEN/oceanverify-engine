@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import json
+import hashlib
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 # OVE-04: broaden scanned extensions (text-based formats only).
@@ -43,10 +44,64 @@ L3_PARAM = [
     r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s|kg/m|kg/m3|N|J|W|h)\b",
     r"\b\d{1,3}(?:\.\d+)?\s*%",
     r"\b\d{1,3}(?:\.\d+)?\s*[°度]\b",
-    r"\b[0-9]+(?:\.[0-9]+){3,}\b",          # long float sequences (calibration-like)
+    r"\b[0-9]+\.[0-9]{3,}\b",               # long decimal (calibration-like, 3+ fraction digits)
     r"配比\s*[:：=]", r"控制律\s*[:：=]", r"标定值\s*[:：=]",
     r"\b(?:GM|K)\s*=\s*[-\d]",              # named-parameter assignment form
 ]
+
+# 上下文排除：样式声明与脚本循环变量中的数值不是工程参数（契约 EX-01 / EX-02）
+_STYLE_CTX = re.compile(
+    r"(?:width|height|margin|padding|left|top|right|bottom|opacity|border-radius|"
+    r"linear-gradient|radial-gradient|rgba?\s*\(|font-size|line-height|max-width|"
+    r"min-width|flex|grid|transform|translate|calc)\s*[:(][^;{}]{0,80}$",
+    re.I,
+)
+_SCRIPT_CTX = re.compile(
+    r"(?:for\s*\(\s*(?:var|let|const)?\s*\w+\s*=|"
+    r"\b(?:var|let|const)\s+\w+\s*=\s*[\d\"'\[]|"
+    r"\w+\s*=\s*\w+\.\w+\s*[\+\-\*/]?)",
+    re.I,
+)
+# 具名参数赋值须大小写敏感，否则脚本中的 k=0 会被误判为工程参数（契约 RC-08）
+_CASE_SENSITIVE = {r"\b(?:GM|K)\s*=\s*[-\d]"}
+
+
+def _is_style_or_script(text, pos):
+    """判断命中位置是否落在样式或脚本上下文中。"""
+    start = max(0, pos - 120)
+    window = text[start:pos]
+    if _STYLE_CTX.search(window):
+        return True
+    if _SCRIPT_CTX.search(window):
+        return True
+    lower = text[:pos].lower()
+    if lower.rfind("<style") > lower.rfind("</style>") or lower.rfind("<script") > lower.rfind("</script>"):
+        return True
+    return False
+
+
+# 跨仓规则契约实现声明（对应 standards/public-risk-rule-contract.json）。
+# 只登记「实现了哪些类别」，不登记任何专有数值。
+_CONTRACT_RC = {
+    "RC-01": "quantity-with-unit",
+    "RC-02": "percentage",
+    "RC-03": "angle",
+    "RC-04": "long-decimal",
+    "RC-05": "declared-ratio",
+    "RC-06": "declared-control-law",
+    "RC-07": "declared-calibration",
+    "RC-08": "named-parameter-assignment",
+}
+_CONTRACT_EX = {
+    "EX-01": "style-context",
+    "EX-02": "script-context",
+}
+_LONG_DECIMAL_DIGITS = 3
+_HIDDEN_FORMS = {
+    "char-code-construction",
+    "string-split-construction",
+    "escaped-literal-rule",
+}
 IDENTIFIERS = [
     (r"SZ\d{6,}\.\d+", "数据登记号"),
     (r"\b20\d{10,}\b", "平台证书编号"),
@@ -102,14 +157,15 @@ def selftest():
         r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s|kg/m|kg/m3|N|J|W|h)\b": "12 MPa",
         r"\b\d{1,3}(?:\.\d+)?\s*%": "48 %",
         r"\b\d{1,3}(?:\.\d+)?\s*[°度]\b": "15 度",
-        r"\b[0-9]+(?:\.[0-9]+){3,}\b": "1" + chr(0x2E) + "2" + chr(0x2E) + "3" + chr(0x2E) + "4",
+        r"\b[0-9]+\.[0-9]{3,}\b": "0.1234",
         r"配比\s*[:：=]": "配比: ", r"控制律\s*[:：=]": "控制律: ",
         r"标定值\s*[:：=]": "标定值: ",
         r"\b(?:GM|K)\s*=\s*[-\d]": "GM = 1",
     }
     for pat in L3_PARAM:
         sample = samples.get(pat, "0")
-        probes.append(("G4 detector fires " + pat[:18], bool(re.search(pat, sample, re.I))))
+        flags = 0 if pat in _CASE_SENSITIVE else re.I
+        probes.append(("G4 detector fires " + pat[:18], bool(re.search(pat, sample, flags))))
     # G5 identifier regexes: synthetic positive per pattern.
     id_samples = [r"SZ123456.7", "2026123456789012", "国作登字-2026", "LXM-AB-1234567890"]
     for (pat, label), sample in zip(IDENTIFIERS, id_samples):
@@ -143,10 +199,12 @@ def main():
     h = []
     for rel, s in texts.items():
         for pat in L3_PARAM:
-            m = re.search(pat, s, re.I)
-            if m:
+            flags = 0 if pat in _CASE_SENSITIVE else re.I
+            for m in re.finditer(pat, s, flags):
+                if _is_style_or_script(s, m.start()):
+                    continue
                 h.append(rel + ":" + m.group())
-    ck("G4 L3参数零命中", not h, ";".join(h[:5]))
+    ck("G4 通用风险形式零命中", not h, ";".join(h[:5]))
 
     h = []
     for rel, s in texts.items():
@@ -228,6 +286,46 @@ def main():
     ck("G10 审计源码存在且检查编号齐全",
        all(x in texts.get("oceanverify/audit.py", "")
            for x in ["AUDIT_PASS", "AUDIT_FAIL", "CROSS_VERSION_LINK", "audit_evidence_chain"]))
+
+    # G11 跨仓规则契约：类别与边界一致，且契约副本未被篡改
+    # 契约只定义规则类别与排除边界，不含任何专有数值。
+    contract_rel = "standards/public-risk-rule-contract.json"
+    try:
+        contract = json.loads(texts[contract_rel])
+    except Exception as exc:
+        contract = None
+        ck("G11 规则契约可解析", False, str(exc))
+    if contract is not None:
+        body = {k: v for k, v in contract.items() if k != "canonical_sha256"}
+        canon = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        digest = hashlib.sha256(canon.encode("utf-8")).hexdigest()
+        ck("G11 契约自校验摘要一致", digest == contract.get("canonical_sha256"),
+           digest[:16] + " != " + str(contract.get("canonical_sha256"))[:16])
+
+        declared_rc = {c["id"] for c in contract.get("rule_categories", [])}
+        declared_ex = {e["id"] for e in contract.get("exclusions", [])}
+        missing_rc = declared_rc - set(_CONTRACT_RC)
+        missing_ex = declared_ex - set(_CONTRACT_EX)
+        ck("G11 规则类别全覆盖", not missing_rc, str(sorted(missing_rc)))
+        ck("G11 排除边界全覆盖", not missing_ex, str(sorted(missing_ex)))
+
+        want_digits = None
+        for c in contract.get("rule_categories", []):
+            if c["id"] == "RC-04":
+                want_digits = c.get("min_fraction_digits")
+        ck("G11 长小数位数口径一致", want_digits == _LONG_DECIMAL_DIGITS,
+           "contract=%s impl=%s" % (want_digits, _LONG_DECIMAL_DIGITS))
+
+        want_cs = None
+        for c in contract.get("rule_categories", []):
+            if c["id"] == "RC-08":
+                want_cs = c.get("case_sensitive")
+        ck("G11 具名参数大小写口径一致", want_cs == bool(_CASE_SENSITIVE),
+           "contract=%s impl=%s" % (want_cs, bool(_CASE_SENSITIVE)))
+
+        want_forms = set(contract.get("self_check", {}).get("hidden_construction_forms", []))
+        ck("G11 隐藏构造形式口径一致", want_forms == set(_HIDDEN_FORMS),
+           str(sorted(want_forms ^ set(_HIDDEN_FORMS))))
 
     passed = sum(1 for _, ok, _ in results if ok)
     print("PASS=%d/%d" % (passed, len(results)))

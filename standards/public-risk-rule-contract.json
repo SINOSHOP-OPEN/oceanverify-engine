@@ -1,0 +1,91 @@
+{
+  "contract_id": "public-risk-rule-contract",
+  "contract_version": "1.0.0",
+  "title": "Public-layer risk rule contract",
+  "statement": "This contract defines rule CATEGORIES and exclusion BOUNDARIES only. It contains no project-specific value, no numeric fingerprint, no physical implementation feature and no calibration constant. Project-specific rules, if ever needed, live in a private rule library that never enters a public repository.",
+  "applies_to": [
+    "oceanverify",
+    "oceanverify-engine"
+  ],
+  "rule_categories": [
+    {
+      "id": "RC-01",
+      "name": "quantity-with-unit",
+      "intent": "a numeric value immediately followed by an engineering unit",
+      "public_requirement": "must be detected"
+    },
+    {
+      "id": "RC-02",
+      "name": "percentage",
+      "intent": "a numeric value followed by a percent sign",
+      "public_requirement": "must be detected"
+    },
+    {
+      "id": "RC-03",
+      "name": "angle",
+      "intent": "a numeric value followed by a degree marker",
+      "public_requirement": "must be detected"
+    },
+    {
+      "id": "RC-04",
+      "name": "long-decimal",
+      "intent": "a decimal whose fractional part is long enough to read as a calibration-like value",
+      "min_fraction_digits": 3,
+      "public_requirement": "must be detected"
+    },
+    {
+      "id": "RC-05",
+      "name": "declared-ratio",
+      "intent": "a ratio declaration form",
+      "public_requirement": "must be detected"
+    },
+    {
+      "id": "RC-06",
+      "name": "declared-control-law",
+      "intent": "a control-law declaration form",
+      "public_requirement": "must be detected"
+    },
+    {
+      "id": "RC-07",
+      "name": "declared-calibration",
+      "intent": "a calibration-value declaration form",
+      "public_requirement": "must be detected"
+    },
+    {
+      "id": "RC-08",
+      "name": "named-parameter-assignment",
+      "intent": "an assignment to a short named physical parameter symbol",
+      "case_sensitive": true,
+      "public_requirement": "must be detected"
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "EX-01",
+      "name": "style-context",
+      "intent": "values appearing inside style declarations are layout, not engineering parameters",
+      "public_requirement": "must be exempted"
+    },
+    {
+      "id": "EX-02",
+      "name": "script-context",
+      "intent": "loop counters and variable initialisation inside scripts are control flow, not engineering parameters",
+      "public_requirement": "must be exempted"
+    }
+  ],
+  "self_check": {
+    "scanner_not_exempt": true,
+    "no_hidden_construction": true,
+    "hidden_construction_forms": [
+      "char-code-construction",
+      "string-split-construction",
+      "escaped-literal-rule"
+    ],
+    "private_fingerprints": "never-in-public-source"
+  },
+  "governance": {
+    "contract_change_requires": "version bump plus self-check digest update",
+    "drift_detection": "each repository verifies its own copy against the embedded canonical digest; an edited copy fails its own gate"
+  },
+  "canonical_sha256": "c1f48b09a82225a96e96c93dff5b452fc07206312fd93755fd0d29fa9123b040"
+}
