@@ -53,6 +53,8 @@ jobs:
           python tools/verify_decision_structure.py
       - name: Release integrity anchor
         run: python tools/verify_release_anchor.py
+      - name: Publication tool manifest integrity
+        run: python tools/verify_publication_manifest.py
       - name: Version consistency gate
         run: python verify_version.py
       - name: Public audit self-check (R6-01..R6-05)

@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "1da2c581472f231087debbd1c8ee8b0ceddeb3aa1c0504f4e3adcfff26c1452a",
+  "canonical_sha256": "69a7193a16746b553edc72cb2a2a1f6ad3dba7b3f9db06be0ec8ace4d0841455",
   "files": {
     "docs/i18n/content.yaml": "11c839fa54cab795ceeb26b508d6b8a4bb5b4670a75f4c980ff35086bdcfee3e",
     "docs/i18n/protected-facts.json": "ad68520b0c250ae9c36931605fdecd6f1876d27af0b2eefcc4598b2fbfe5b348",
@@ -9,11 +9,12 @@
     "reports/release/decision-structure.json": "c863d052e524106c21ddba7f3f3393f83deced3303d63b138cb71f0f8e1358a4",
     "tools/i18n_common.py": "1b9119c744c39005d2610b70f237664f21025d103b0e910648af0f0f9894f73a",
     "tools/render_readme.py": "626da20f821f1fc78070681e2e535101044f3c97fcd558beff0c51b7dc515895",
-    "tools/verify_anchor_mirror.py": "3a82e0bdc0345ec38209840c3c7d8f9d94b854a7eba6de9eeea59c419bd7a2d2",
+    "tools/verify_anchor_mirror.py": "b90f25982351af1a5eeee7ae0b1149143c058bc4911ed4b89ed1051054a5a960",
     "tools/verify_decision_structure.py": "b7ec7a83a6d94ca002bc6edcd46c51c3c01e840dd4c4172b69e658b36cbe6180",
     "tools/verify_locale.py": "e5d8be763f4e61cdd9da78077fac47698c33e8cd8adfd0f21e6acd37e3ee3815",
     "tools/verify_protected_facts.py": "2ae6cdc248ec24dd553498b40acfa01d4bada5cc703bfcc13fb7b59a07996a89",
     "tools/verify_publication.py": "6748f905e9f96a5b83037e03f07cfb0f4d4cd0da71c6fa10d9151f64165836b6",
+    "tools/verify_publication_manifest.py": "aaf0ca7cd83ac387e98a245e54a0ada045f01c91155f42da743753345cf9c2be",
     "tools/verify_release_anchor.py": "fd770043996b6a91633410465fc2c0fa50a00830688862b7f96166bafad4dfa3",
     "tools/verify_remote_readme.py": "b679b1474f5cc0dcc3c044de1bb0970ca3450d6222415b036efa6df1539ec680",
     "tools/verify_translation.py": "722cb608abdf4a1f5b7f3b366115ec9eb3f06cc2ce343f3417015d674bfc5aec"

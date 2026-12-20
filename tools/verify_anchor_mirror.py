@@ -57,7 +57,9 @@ def main():
         except Exception as exc:  # noqa: BLE001
             unreachable.append(repo + ": " + type(exc).__name__)
             continue
-        if remote != local:
+        # GitHub raw may normalize LF to CRLF; compare canonical content.
+        norm = lambda x: x.replace("\r\n", "\n").strip()
+        if norm(remote) != norm(local):
             problems.append(repo + ": anchor differs")
     for p in problems:
         print("  FAIL:", p)
