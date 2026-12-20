@@ -104,9 +104,10 @@ def run(root, command):
     try:
         result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=600)
         return {"command": " ".join(command), "exit": result.returncode,
-                "tail": result.stdout[-500:]}
+                "tail_sha256": hashlib.sha256(result.stdout[-500:].encode("utf-8")).hexdigest()}
     except Exception as exc:  # noqa: BLE001 - reported, never swallowed
-        return {"command": " ".join(command), "exit": None, "tail": str(exc)[:300]}
+        return {"command": " ".join(command), "exit": None,
+                "tail_sha256": hashlib.sha256(str(exc).encode("utf-8")).hexdigest()}
 
 
 def main():
@@ -224,7 +225,7 @@ def main():
         "repository": repo,
         "release_commit": commit,
         "status": status,
-        "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "checked_at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
         "checks": checks,
         "recomputed_digests": digests,
     }
