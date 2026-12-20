@@ -43,6 +43,16 @@
 - CI runs the conformance check and the mirror check; the remote tarball replay runs
   the conformance check inside the extracted tree.
 
+- Contract version governance: `standards/public-risk-rule-contract.lock.json` records
+  the canonical source repository, commit and path; `tools/verify_contract_version.py`
+  checks version monotonicity, lock digest, canonical-source byte identity and the
+  baseline comparison independently of the gate anchors.
+- Contract negative tests: `tools/contract_negative_tests.py` requires fifteen
+  mutations to be refused.
+- Cross-repository differential report: `reports/contract_conformance.json` records
+  contract version, contract digest, corpus digest, detected categories per case id
+  and the result digest, never the fixture text.
+
 ## 1.2.7 — 2026-12-20 (integration, CLI and release assurance)
 - OVE-13/OVE-17 integration: `oceanverify/integration.py` binds a replay record
   to a signature envelope; replay record digest and signature are verified

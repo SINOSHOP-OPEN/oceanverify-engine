@@ -1,0 +1,9 @@
+{
+  "contract_id": "public-risk-rule-contract",
+  "contract_version": "2.1.0",
+  "schema_version": "1",
+  "contract_sha256": "4d9e516c426cf796263d2e374061d369a952c19784ce60fa296cedcb1b3555d9",
+  "canonical_source": "SINOSHOP-OPEN/oceanverify-engine",
+  "canonical_commit": "c853b0b5e5b0795f0a4177adf73b30d4cfc30ef8",
+  "canonical_path": "standards/public-risk-rule-contract.json"
+}
