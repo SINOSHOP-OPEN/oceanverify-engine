@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-20T05:53:49.705922+00:00",
+  "checks": [
+    {
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe gate_public.py",
+      "exit": 0,
+      "tail": "SCANNED_FILES= 84\nSCANNED_SELF_TEXT= 91\nPASS=88/88\n"
+    },
+    {
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/contract_conformance.py --check-report",
+      "exit": 0,
+      "tail": "RESULT_DIGEST=d43cc45f388a3f50ca45ec6af0227e75c4a575ddcedcadc8836613db12b36b2e\nMUTATION_RESULT_DIGEST=43eeb3c693a1f8c6393a8933f2b97916b9f252d4be7800130dcb4b3b81e13a22\nPAYLOAD_DIGEST=e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29\nCASES=57 MUTATIONS=456\nCONFORMANCE=OK\n"
+    },
+    {
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_contract_version.py --offline",
+      "exit": 0,
+      "tail": "CHANGE_CLASS=RULE_SEMANTIC_CHANGE\nPASS=15/15\nVERSION_GOVERNANCE=OK\n"
+    },
+    {
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_fixture_baseline.py",
+      "exit": 0,
+      "tail": "FIXTURE_VERSION=1.1.0\nFIXTURE_BASELINE=OK\n"
+    },
+    {
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_tool_integrity.py",
+      "exit": 0,
+      "tail": "MANIFEST_DIGEST=35936a4a0c2be3d6a8abfa91d6a9a63b593d0ff56c429156559b49e16c416c94\nBASELINE_LOCK_DIGEST=a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19\nTOOL_INTEGRITY=OK\n"
+    },
+    {
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_conformance.py",
+      "exit": 0,
+      "tail": "CONFORMANCE_COMPARE=MATCH\n"
+    },
+    {
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe -m pytest -q",
+      "exit": 0,
+      "tail": "........................................................................ [ 72%]\n............................                                             [100%]\n100 passed in 8.09s\n"
+    }
+  ],
+  "recomputed_digests": {
+    "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
+    "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
+    "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743"
+  },
+  "release_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+  "report_type": "REPLAY_RESULT",
+  "repository": "SINOSHOP-OPEN/oceanverify-engine",
+  "status": "MATCH"
+}
