@@ -43,6 +43,12 @@ def load(path):
     return json.loads(text, object_pairs_hook=_pairs)
 
 
+def canonical_digest(obj, excluded=()):
+    body = {k: v for k, v in obj.items() if k not in excluded}
+    return hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 def sha(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
@@ -75,7 +81,10 @@ def fetch_tarball(repo, commit, dest):
 
 def extract(tarball, workdir):
     with tarfile.open(tarball, "r:*") as tf:
-        tf.extractall(workdir)
+        try:
+            tf.extractall(workdir, filter="data")
+        except TypeError:
+            tf.extractall(workdir)
     roots = [n for n in os.listdir(workdir)
              if os.path.isdir(os.path.join(workdir, n))]
     if len(roots) != 1:
@@ -179,7 +188,16 @@ def main():
                             digests[expect_key] = "MISSING"
                             status = "MISMATCH"
                         else:
-                            actual = sha(path)
+                            if expect_key == "contract_sha256":
+                                actual = canonical_digest(load(path), ("canonical_sha256",))
+                            elif expect_key == "fixture_baseline_sha256":
+                                actual = canonical_digest(load(path),
+                                                          ("canonical_sha256", "release_commit"))
+                            elif expect_key == "conformance_payload_sha256":
+                                actual = canonical_digest(load(path),
+                                                          ("conformance_payload_sha256",))
+                            else:
+                                actual = sha(path)
                             digests[expect_key] = actual
                             want = manifest.get("expected_digests", {}).get(expect_key)
                             if want and actual != want:

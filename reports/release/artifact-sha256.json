@@ -7,7 +7,7 @@
     "standards/contract-baseline.lock.json": "011daa0cf2430d024af5d02dacb7bef40d0e88105db3fffb91b987cfe7b20c20",
     "standards/public-risk-rule-contract.json": "99d07da7fa80850e81d2920da55192799a92de06837bff2992f63c27d6929e13",
     "standards/public-risk-rule-contract.lock.json": "4c2f4c74cfcdc036c4a43626a474c4c20b803db7f6520c424bf9544111fbcc0f",
-    "standards/verification-tool-manifest.json": "076e428123ec3a678e8d2aea6f8ed2df0ff81686b57e71be34db0a32231ea5b0",
+    "standards/verification-tool-manifest.json": "a326c9a32b3fc274d5a0425fef2822cd25de2d1756396fd2a875100ec3215cf1",
     "tests/contract-fixtures/boundary.json": "80f6af5990180653eb82d0a4b9b0be6ce9387b4b607b5ff9e1ba0facd06e19cd",
     "tests/contract-fixtures/coverage.json": "4f5ee9ab6b65f0e09c659f845c7e964744ac626bb43d2c0d051aebfa49c69432",
     "tests/contract-fixtures/exclusions.json": "f957ec79449731b3eb7b449dedc9e693f1023c6a74d0e6c88b929469d2d0902b",
@@ -30,7 +30,7 @@
     "tools/verify_contract_version.py": "7f2a9039f440dffda23d0e5300405585495ad1e0c8eaaf4aa53378cba7536f8c",
     "tools/verify_fixture_baseline.py": "05b0221c6498c8c008f94548f7a7a7dc7b57973324d033661f3b3722ecd592f5",
     "tools/verify_public.py": "cf24e02539a9f1b9dcd2c3b90290893ea4b28c7e8564a06e8a856b21bd6f9bac",
-    "tools/verify_release.py": "0622212afd80f89c64be29347cebb350132799aaa4b2096b5e1635b43eaf4f0a",
+    "tools/verify_release.py": "1753001ce12c431c21fa41f669bb0ac326a76f2c55945a08a52ef069791512d2",
     "tools/verify_tool_integrity.py": "45737475f77936c97d1c8e9e3240a9719ff41889712d168e8c99ea3b92c6b63e"
   },
   "manifest_version": "1.0.0"
