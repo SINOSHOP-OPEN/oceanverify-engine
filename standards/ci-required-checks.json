@@ -29,7 +29,9 @@
       "python tools/verify_reproduction_registry.py",
       "python tools/verify_tool_integrity.py",
       "python tools/verify_translation.py",
-      "python tools/verify_transparency_monitoring.py"
+      "python tools/verify_transparency_monitoring.py",
+      "python tools/verify_trust_root_bootstrap.py",
+      "python tools/verify_zenodo_mirror.py"
     ],
     "SINOSHOP-OPEN/oceanverify-engine": [
       "pytest -q",
@@ -59,7 +61,9 @@
       "python tools/verify_source_tree_manifest.py --verify",
       "python tools/verify_tool_integrity.py",
       "python tools/verify_translation.py",
-      "python tools/verify_transparency_monitoring.py"
+      "python tools/verify_transparency_monitoring.py",
+      "python tools/verify_trust_root_bootstrap.py",
+      "python tools/verify_zenodo_mirror.py"
     ]
   }
 }

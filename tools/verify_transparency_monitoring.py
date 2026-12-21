@@ -367,12 +367,6 @@ def main() -> int:
     # log that every observer shares are two different claims. The record can
     # carry the first one and never the second one, because it holds no
     # checkpoint of an observer outside the operating domain of the log.
-    print("OBSERVED_CHECKPOINT_CONSISTENCY=%s" % status)
-    print("GLOBAL_LOG_CONSISTENCY=INDETERMINATE")
-    print("  NO_INDEPENDENT_WITNESS:The record holds no checkpoint of an "
-          "observer outside the operating domain of the log, so the question "
-          "whether the log was shown a different view to a different observer "
-          "cannot be decided from it.")
     # The layers stand beside the total verdict and are not merged into it.
     for name, value in (("implementation_scope", "SOFTWARE_AND_EVIDENCE_LAYER_ONLY"),
                         ("preservation_status", "NOT_DECIDED_HERE"),
@@ -380,6 +374,20 @@ def main() -> int:
                         ("witness_status", "NO_INDEPENDENT_WITNESS_AVAILABLE"),
                         ("adoption_status", "NOT_DECIDED_HERE")):
         print("LAYER %-28s %s" % (name, value))
+    # The six assurance answers are printed separately. An INDETERMINATE on
+    # the global view is not a failure of the software that made the observed
+    # checks.
+    for name, value in (("PUBLICATION_IMPLEMENTATION_STATUS", status),
+                        ("OBSERVED_CHECKPOINT_CONSISTENCY", status),
+                        ("GLOBAL_LOG_CONSISTENCY", "INDETERMINATE"),
+                        ("PRESERVATION_COMPLETENESS", "INDETERMINATE"),
+                        ("INDEPENDENT_ADOPTION", "INDETERMINATE"),
+                        ("OVERALL_ASSURANCE_STATUS", "INDETERMINATE")):
+        print("ASSURANCE %-38s %s" % (name, value))
+    print("  NO_INDEPENDENT_WITNESS:The record holds no checkpoint of an "
+          "observer outside the operating domain of the log, so the question "
+          "whether the log was shown a different view to a different observer "
+          "cannot be decided from it.")
     for finding in findings:
         print("  " + finding)
     for observation in record.get("observations") or []:

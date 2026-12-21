@@ -46,6 +46,10 @@
 
 - 各状态彼此分开。总判定只说明随包材料是否自洽；并列的分层状态说明总判定未回答的问题。实施范围为软件与证据层；日志核验只覆盖两个具名检查点，不覆盖日志其余部分；在日志运营域之外的观测者留下自己的观测之前，见证状态保持 NO_INDEPENDENT_WITNESS_AVAILABLE；长期保存状态为 ONE_MIRROR_ONLY，因为尚未建立第二个持有相同字节的运营域；外部采纳状态为 AWAITING_EXTERNAL_INPUT，本项目提供工具与指南，不代填第三方登记。
 指南：verify/ANCHOR_PUBLICATION.md。入口：python verify/anchor_bundle.py --bundle reports/release/anchor-publication --anchor /path/to/external-anchor.json
+- 第二十五轮：读者在包到达之前，按 verify/TRUST_ROOT_BOOTSTRAP.md 列出的地址固定信任根。四个问题分开：摘要一致、来源可达、运营域、独立性；同一运营方的多个地址不是多个信任根；发布者不代读者填写观测。
+- RFC 6962 的参考向量现在还与本仓之外维护的实现所产生的向量比对（verify/external-reference/）。该比对发现并纠正了一处真实缺陷：此前发布的根哈希来自被重复哈希的叶子。代码独立不等于审计，没有任何第三方审查过这些向量。
+- 第二个保存运营域在 Zenodo（由 CERN 运营）准备中；它不是日志见证者。在带有 DOI 的记录真正建立之前，PRESERVATION_COMPLETENESS 保持 INDETERMINATE。每个镜像保留最近一次成功取回与核验的时间；MIRROR_A=MATCH 不构成未来仍可取回的保证。
+- 六项保证状态与四态总判定并列展示：发布实现、已观测检查点一致性、全局日志一致性、长期保存完整性、外部采纳、整体保证。整体 INDETERMINATE 不表示已完成的软件实现失败。
 
 <!-- section:version_compatibility -->
 ## 版本与兼容性

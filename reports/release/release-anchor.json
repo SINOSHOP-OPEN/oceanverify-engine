@@ -1,7 +1,7 @@
 {
   "anchor_schema": "OV-RELEASE-ANCHOR-1",
-  "anchor_sha256": "c08b05fcc68ca95b0960dbb4fa3b59fb17c9d7aa4e9c17d94ca4d61f98eb85e7",
-  "artifact_list_sha256": "25a79f8570c3fb2f305830a8ecc13c504a11bd098780112cab89a28cd9179d99",
+  "anchor_sha256": "22eeba555ef2cffd54a700337239d15fccdc7e068c56f00022fe701f36c8b0e0",
+  "artifact_list_sha256": "0c0731f43fb96213b493f483f32b2b733632047579947aed44794227ea538d8e",
   "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
   "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
   "declared_runtime": {
@@ -9,7 +9,7 @@
     "system": "Windows"
   },
   "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743",
-  "publication_manifest_sha256": "44bacd7e1bc58521a7802fbcecba555625245574d88e7d9e76e69396bc650f80",
+  "publication_manifest_sha256": "3906291f8a7476f7d5cdf474c1d1201e12856f18213b6752cd6b6ae07c202be2",
   "release_manifest_sha256": "8c8a0fba68ee67f9169229d613b7eb108df287657bfccc783c95b97f139be462",
   "source_archive_sha256": "ef77d090cc23421537e7e41391bef2d9091dca0290a687402aa91a220fc373b4",
   "source_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",

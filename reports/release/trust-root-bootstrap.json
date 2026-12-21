@@ -1,0 +1,68 @@
+{
+  "boundary": "Software and evidence layer only. This record names the digests that a reader fixes before a bundle arrives and the addresses from which the objects can be obtained outside the publisher. It does not judge engineering validity, physical safety, regulatory compliance, or whether the publisher is trustworthy.",
+  "definition_of_the_four_fields": {
+    "TRUST_ROOT_DIGEST_STATUS": "Whether the object named here agrees with the digest fixed in the record of trust roots.",
+    "TRUST_ROOT_SOURCE_AVAILABILITY": "Whether the named source answered when it was asked. This check uses the network and is a separate tool; the offline check of this record does not decide it.",
+    "TRUST_ROOT_OPERATOR_DOMAIN": "The operator of the source. Several addresses of one operator are one domain and not several.",
+    "TRUST_ROOT_INDEPENDENCE_STATUS": "Whether an observer outside the operator of the root has supplied its own observation. A source that is reachable, or a digest that matches, does not raise this field."
+  },
+  "independence_rule": "A digest written in a file of this project is not by itself an independent trust root. A reader obtains the object from an address that the publisher does not operate, fixes the digest before the bundle arrives, and writes the observation into the reader's own record. This project does not write that observation for the reader, does not collect it and does not treat its own file as a third party observation.",
+  "note": "The trust roots are proposed by the publisher. The value of this record is the discipline of acquisition that it describes, not the fact that it exists. A reader who cannot obtain an object outside the publisher keeps that dimension undecided instead of accepting the publisher's copy as the root.",
+  "roots": [
+    {
+      "digest_scope": "sha256 of the DER of the subject public key info",
+      "fixed_digest_sha256": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "independence_note": "Both addresses are operated by Sigstore, which also operates the log. They give two paths to one root and not two independent roots.",
+      "key_hint": "3235003754",
+      "kind": "log-public-key",
+      "name": "sigstore-rekor",
+      "operator_domain": "sigstore",
+      "operator_independent_of_publisher": true,
+      "out_of_band_acquisition": [
+        {
+          "kind": "sigstore-tuf-repository",
+          "method": "Read the signed targets metadata of the repository, take the sha256 of signed.targets[\"rekor.pub\"].hashes, and fetch the target at the derived address. The address comes from the signed metadata and not from a file of this project.",
+          "operator": "sigstore",
+          "url": "https://tuf-repo-cdn.sigstore.dev"
+        },
+        {
+          "kind": "log-public-key-endpoint",
+          "method": "Fetch the public key, decode the PEM, take the DER of the subject public key info and compute its SHA-256.",
+          "operator": "sigstore",
+          "url": "https://rekor.sigstore.dev/api/v1/log/publicKey"
+        }
+      ],
+      "related_record_path": "reports/release/trust-roots.json",
+      "related_record_field": "log_public_key.sha256"
+    },
+    {
+      "digest_scope": "sha256 of the DER of the root certificate",
+      "fixed_digest_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+      "independence_note": "The authority is not the publisher of the anchor, so the root is not written by the publisher. The reader still fixes the digest before the bundle arrives.",
+      "kind": "timestamp-root-certificate",
+      "leaf_certificate_sha256": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc",
+      "name": "freetsa",
+      "operator_domain": "freetsa",
+      "operator_independent_of_publisher": true,
+      "out_of_band_acquisition": [
+        {
+          "kind": "authority-root-certificate",
+          "method": "Fetch the PEM certificate, decode it to DER and compute the SHA-256 of the DER.",
+          "operator": "freetsa",
+          "url": "https://freetsa.org/files/cacert.pem"
+        },
+        {
+          "kind": "authority-leaf-certificate",
+          "method": "Fetch the PEM certificate, decode it to DER and compute the SHA-256 of the DER. The leaf digest is fixed separately from the root digest.",
+          "operator": "freetsa",
+          "url": "https://freetsa.org/files/tsa.crt"
+        }
+      ],
+      "related_record_path": "reports/release/trust-roots.json",
+      "related_record_field": "timestamp_roots[0].sha256"
+    }
+  ],
+  "third_party_observations": [],
+  "third_party_observation_note": "No reader has supplied an observation. The publisher does not fill this section on behalf of a reader, and an empty list is not a MATCH of the independence field.",
+  "trust_root_bootstrap_schema": "OV-TRUST-ROOT-BOOTSTRAP-1"
+}

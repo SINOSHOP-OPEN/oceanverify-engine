@@ -48,8 +48,13 @@ PUBLISHED_FILES = (
     "reports/release/source-tree-manifest.json",
     "reports/release/transparency-monitoring.json",
     "reports/release/trust-roots.json",
+    "reports/release/trust-root-bootstrap.json",
     "reports/release/preservation-mirrors.json",
     "verify/rfc6962-reference-vectors.json",
+    "verify/external-reference/provenance.json",
+    "verify/external-reference/reference-vectors.json",
+    "verify/TRUST_ROOT_BOOTSTRAP.md",
+    "verify/ZENODO_PUBLICATION.md",
     "tools/build_anchor_bundle.py",
     "tools/generate_rfc6962_reference_vectors.py",
     "tools/i18n_common.py",
@@ -78,6 +83,9 @@ PUBLISHED_FILES = (
     "tools/verify_reproduce_mirror.py",
     "tools/verify_source_tree_manifest.py",
     "tools/verify_transparency_monitoring.py",
+    "tools/verify_trust_root_bootstrap.py",
+    "tools/verify_zenodo_mirror.py",
+    "tools/build_zenodo_submission.py",
     "tools/verify_translation.py",
     "verify/ANCHOR_PUBLICATION.md",
     "verify/PUBLISHER_KEY_POLICY.md",
@@ -115,13 +123,15 @@ def main() -> int:
     rendered = json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     path = BASE / MANIFEST_REL
     if check:
-        if path.read_text(encoding="utf-8") != rendered:
+        if path.read_bytes().decode("utf-8") != rendered:
             print("PUBLICATION_MANIFEST=STALE")
             return 2
         print("PUBLICATION_MANIFEST=OK")
         print("PUBLISHED_FILES=%d" % len(manifest["files"]))
         return 0
-    path.write_text(rendered, encoding="utf-8")
+    # Write bytes, not text, so that the same tree gives the same file on
+    # every platform and therefore the same canonical digest.
+    path.write_bytes(rendered.encode("utf-8"))
     print("PUBLICATION_MANIFEST_WRITTEN=" + MANIFEST_REL)
     print("CANONICAL_SHA256=" + manifest["canonical_sha256"])
     print("PUBLISHED_FILES=%d" % len(manifest["files"]))

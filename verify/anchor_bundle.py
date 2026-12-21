@@ -641,6 +641,54 @@ def _layer_notes(layers: dict) -> dict:
     }
 
 
+def _assurance(report: Report) -> dict:
+    """The six questions that stand beside the four-state total verdict.
+
+    An overall INDETERMINATE must not be read as a failure of the software that
+    was written. It says that the software and the evidence layer, however
+    complete, do not by themselves confirm every trust property that a reader
+    might want. Keeping the six answers named is what makes that distinction
+    visible instead of hiding it in one word.
+    """
+    return {
+        "PUBLICATION_IMPLEMENTATION_STATUS": report.status,
+        "OBSERVED_CHECKPOINT_CONSISTENCY": _verdict(report.checks.get("consistency_proof")),
+        "GLOBAL_LOG_CONSISTENCY": "INDETERMINATE",
+        "PRESERVATION_COMPLETENESS": "INDETERMINATE",
+        "INDEPENDENT_ADOPTION": "INDETERMINATE",
+        "OVERALL_ASSURANCE_STATUS": "INDETERMINATE",
+    }
+
+
+def _assurance_note() -> str:
+    """The wording a reader may quote without overstating what was checked."""
+    return (
+        "This project has completed the public software and evidence tools "
+        "within their declared scope. The named publication checkpoints, their "
+        "signatures, the inclusion proofs and the historical consistency proofs "
+        "can be recomputed independently. The global view of the transparency "
+        "log, independent long term preservation and third party adoption still "
+        "have unfinished matters. The overall assurance status therefore stays "
+        "INDETERMINATE: this does not mean that the completed software failed, "
+        "and it is not a statement of engineering validity, safety or "
+        "regulatory compliance.")
+
+
+def _log_substatus(report: Report) -> dict:
+    """The named checks inside the log verification layer.
+
+    A signature that holds does not stand in for the consistency proof, and
+    the consistency proof does not stand in for the view of the log that every
+    observer shares.
+    """
+    return {
+        "checkpoint_signature_status": _verdict(report.checks.get("checkpoint_signature")),
+        "inclusion_proof_status": _verdict(report.checks.get("inclusion_proof")),
+        "historical_consistency_status": _verdict(report.checks.get("consistency_proof")),
+        "global_log_view_status": "INDETERMINATE",
+    }
+
+
 def _finish(report: Report) -> dict:
     failed = [key for key, value in report.checks.items() if value is False]
     if report.blocked_state:
@@ -662,6 +710,9 @@ def _finish(report: Report) -> dict:
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "status": report.status,
         "dimensions": report.dimensions,
+        "assurance": _assurance(report),
+        "assurance_note": _assurance_note(),
+        "log_verification_substatus": _log_substatus(report),
         "implementation_scope": layers["implementation_scope"],
         "preservation_status": layers["preservation_status"],
         "log_verification_status": layers["log_verification_status"],
@@ -744,6 +795,10 @@ def main() -> int:
         print("LAYER %-28s %s" % (name, report[name]))
     for name in sorted(report["dimensions"]):
         print("DIMENSION %-36s %s" % (name, report["dimensions"][name]))
+    for name in sorted(report["assurance"]):
+        print("ASSURANCE %-37s %s" % (name, report["assurance"][name]))
+    for name in sorted(report["log_verification_substatus"]):
+        print("SUBSTATUS %-37s %s" % (name, report["log_verification_substatus"][name]))
     for name in sorted(report["checks"]):
         value = report["checks"][name]
         print("CHECK %-38s %s" % (name, {True: "YES", False: "NO", None: "OPEN"}[value]))

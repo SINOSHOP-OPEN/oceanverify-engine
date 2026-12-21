@@ -12,6 +12,13 @@ the standard and not a statement about this repository: if the checker and
 this file disagree, one of the two is wrong, and the file is the one that was
 written without looking at the checker.
 
+Two implementations that were written apart can still be wrong in the same
+way, so the vectors of this file are compared with the vectors of an
+implementation that is maintained outside this project. The file of those
+vectors, and the record of where they come from, are published beside this
+one. The comparison is what caught the defect that the correction in the file
+of the vectors records.
+
 Only the standard library is used. Nothing is installed, no credential is
 read and no credential is sent.
 
@@ -61,25 +68,29 @@ def node_hash(left: bytes, right: bytes) -> bytes:
     return hashlib.sha256(b"\x01" + left + right).digest()
 
 
-def tree_hash(leaves) -> bytes:
+def tree_hash(leaf_hashes) -> bytes:
     """The Merkle tree hash of RFC 6962 section 2.1.
 
+    The argument is the list of the leaf hashes of the tree, not the list of
+    the data of the leaves: the leaf hash of RFC 6962 section 2.1 is applied
+    once, to the data of the leaf, and not again here.
+
     The hash of the empty tree is the hash of the empty string, the hash of a
-    tree of one leaf is the leaf hash, and the hash of a larger tree is the
-    node hash of the two halves, the left half holding the largest power of
+    tree of one leaf is the hash of that leaf, and the hash of a larger tree is
+    the node hash of the two halves, the left half holding the largest power of
     two that is smaller than the number of leaves.
     """
-    if not leaves:
+    if not leaf_hashes:
         return hashlib.sha256(b"").digest()
-    if len(leaves) == 1:
-        return leaf_hash(leaves[0])
+    if len(leaf_hashes) == 1:
+        return leaf_hashes[0]
     split = 1
-    while split * 2 < len(leaves):
+    while split * 2 < len(leaf_hashes):
         split *= 2
-    return node_hash(tree_hash(leaves[:split]), tree_hash(leaves[split:]))
+    return node_hash(tree_hash(leaf_hashes[:split]), tree_hash(leaf_hashes[split:]))
 
 
-def sub_proof(first: int, leaves, boundary: bool) -> list:
+def sub_proof(first: int, leaf_hashes, boundary: bool) -> list:
     """The SUBPROOF function of RFC 6962 section 2.1.2.
 
     The proof of the consistency of two tree sizes is built from the proof of
@@ -87,20 +98,22 @@ def sub_proof(first: int, leaves, boundary: bool) -> list:
     proof of the right half and the hash of the left half, depending on where
     the boundary between the two tree sizes falls.
     """
-    size = len(leaves)
+    size = len(leaf_hashes)
     if first == size:
-        return [] if boundary else [tree_hash(leaves)]
+        return [] if boundary else [tree_hash(leaf_hashes)]
     split = 1
     while split * 2 < size:
         split *= 2
     if first <= split:
-        return sub_proof(first, leaves[:split], boundary) + [tree_hash(leaves[split:])]
-    return sub_proof(first - split, leaves[split:], False) + [tree_hash(leaves[:split])]
+        return (sub_proof(first, leaf_hashes[:split], boundary)
+                + [tree_hash(leaf_hashes[split:])])
+    return (sub_proof(first - split, leaf_hashes[split:], False)
+            + [tree_hash(leaf_hashes[:split])])
 
 
-def consistency_proof(first: int, leaves) -> list:
+def consistency_proof(first: int, leaf_hashes) -> list:
     """The consistency proof of RFC 6962 section 2.1.2."""
-    return sub_proof(first, leaves, True)
+    return sub_proof(first, leaf_hashes, True)
 
 
 def build() -> dict:
@@ -151,7 +164,40 @@ def build() -> dict:
         "source": "An implementation written from the text of RFC 6962 "
                   "sections 2.1 and 2.1.2, which does not import the module of "
                   "this repository that checks the proofs and shares no Merkle "
-                  "code with it.",
+                  "code with it. It is an independent implementation, not an "
+                  "audited one: no third party has reviewed it, and the "
+                  "repository does not claim that one has.",
+        "corrections": [
+            {
+                "corrected_at": "2026-12-21T22:27:55+00:00",
+                "previous_claim": "The published vectors held the tree hashes "
+                                  "of trees whose leaves were the leaf hashes "
+                                  "of the preimages, so the leaf hash of RFC "
+                                  "6962 section 2.1 was applied twice.",
+                "subject": "the tree hash of the reference vectors",
+                "true_cause": "The tree hash of the reference implementation "
+                              "took the data of the leaves and applied the leaf "
+                              "hash to it, and the file of the vectors gave it "
+                              "the leaf hashes instead of the data. Every root "
+                              "of the published vectors was therefore the root "
+                              "of a tree of leaves that are the leaf hashes of "
+                              "the preimages, and not the root of the tree of "
+                              "the preimages themselves.",
+                "evidence": "The vectors that an implementation maintained "
+                            "outside this project produces for the same "
+                            "preimages give the root of the tree of eight "
+                            "leaves as ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d. "
+                            "The published file gave c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748, "
+                            "which is the root of the tree of the double hashed "
+                            "leaves.",
+                "rule_now": "The leaf hash of RFC 6962 section 2.1 is applied "
+                            "once, to the data of the leaf. The vectors of this "
+                            "repository are compared with the vectors of an "
+                            "implementation that is maintained elsewhere, so "
+                            "that a file that no longer describes the standard "
+                            "is caught from the outside.",
+            }
+        ],
         "boundary": "Software and evidence layer only. These vectors say what "
                     "the standard requires of a consistency proof. They say "
                     "nothing about any log, any publisher and any entry.",

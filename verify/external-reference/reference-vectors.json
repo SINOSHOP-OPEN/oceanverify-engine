@@ -1,0 +1,348 @@
+{
+  "boundary": "Software and evidence layer only. These vectors say what one independently maintained implementation computes for the named preimages. They are not an audit, not a statement about any log, any publisher and any entry.",
+  "description": "Consistency proofs of RFC 6962 produced by an implementation that is maintained outside this project. The vectors are frozen here so that a check runs without a network and without installing anything.",
+  "external_vectors_schema": "OV-EXTERNAL-REFERENCE-VECTORS-1",
+  "hash_algorithm": "sha256",
+  "leaf_preimage_template": "oceanverify-rfc6962-vector/leaf/<index>",
+  "source": "github.com/transparency-dev/merkle v0.0.2, commit 036047b5d2f7faf3b1ee643d391e60fe5b1defcf, packages rfc6962 / testonly / proof. See provenance.json.",
+  "tree_sizes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "vectors": [
+    {
+      "first_size": 1,
+      "last_size": 8,
+      "name": "tree-8-proof-from-1",
+      "new_root": "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d",
+      "old_root": "e488aec14c416b7d8ae4a4972d31fe7148df044299462421f8b9da9a6b7d09bf",
+      "proof": [
+        "747da583cfb07c9977ca1ebadae2e94263ada9c58586b84a19dcede06a97192d",
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456"
+      ]
+    },
+    {
+      "first_size": 4,
+      "last_size": 8,
+      "name": "tree-8-proof-from-4",
+      "new_root": "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d",
+      "old_root": "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573",
+      "proof": [
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456"
+      ]
+    },
+    {
+      "first_size": 7,
+      "last_size": 8,
+      "name": "tree-8-proof-from-7",
+      "new_root": "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d",
+      "old_root": "13ca8e6b6d3929279cfed8492c736b900bb2db93d5eaa81358af6497afaaa682",
+      "proof": [
+        "28fc83a96792b771ad0a898d1cca0a031d0bde2e1a2288057f5304477c3278a0",
+        "eddc5b2fa1a466199f094efe4facbbdea23585d7893c4c2b22097e22bd89ceba",
+        "d0df85e981c5ed20c9d19ae31e71ce294e4115c45b8f4b171c9d7a75b2580460",
+        "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573"
+      ]
+    },
+    {
+      "first_size": 1,
+      "last_size": 16,
+      "name": "tree-16-proof-from-1",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "e488aec14c416b7d8ae4a4972d31fe7148df044299462421f8b9da9a6b7d09bf",
+      "proof": [
+        "747da583cfb07c9977ca1ebadae2e94263ada9c58586b84a19dcede06a97192d",
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
+      ]
+    },
+    {
+      "first_size": 2,
+      "last_size": 16,
+      "name": "tree-16-proof-from-2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "731a397e758b6f67a24c0427ce7dd0c382753ceb955caf356f9d9d023404004c",
+      "proof": [
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
+      ]
+    },
+    {
+      "first_size": 3,
+      "last_size": 16,
+      "name": "tree-16-proof-from-3",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "e75ff64bf1982dccce68ad4a24419f05f91993ae75d2841c7dc345987cd4f7d9",
+      "proof": [
+        "b3bea2f3da9a40a87e1c56739b6498210b9f31157255c5713cebe74d3fcd53ac",
+        "0b6322cfe823aa1f8cc0a09170be51795787e0a2fc1acc643aed5b5fadffd1d1",
+        "731a397e758b6f67a24c0427ce7dd0c382753ceb955caf356f9d9d023404004c",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
+      ]
+    },
+    {
+      "first_size": 4,
+      "last_size": 16,
+      "name": "tree-16-proof-from-4",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573",
+      "proof": [
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
+      ]
+    },
+    {
+      "first_size": 5,
+      "last_size": 16,
+      "name": "tree-16-proof-from-5",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "77e41e34b4632cf6d469f414d5fda4782685aed2ea5ffad6e3cf396af502a3bf",
+      "proof": [
+        "74652044e00170a693f7fdddd862da50ff0573810a9d086b42250e8bce155e04",
+        "d384fb08efc67f52377b7963a79aed2099fae42ced1392d5ed5d71ba33dde686",
+        "1b77de41d03ba9a1d27ca6f349fd1000d5c2bd855f31993b07328c1c7f224a45",
+        "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
+      ]
+    },
+    {
+      "first_size": 7,
+      "last_size": 16,
+      "name": "tree-16-proof-from-7",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "13ca8e6b6d3929279cfed8492c736b900bb2db93d5eaa81358af6497afaaa682",
+      "proof": [
+        "28fc83a96792b771ad0a898d1cca0a031d0bde2e1a2288057f5304477c3278a0",
+        "eddc5b2fa1a466199f094efe4facbbdea23585d7893c4c2b22097e22bd89ceba",
+        "d0df85e981c5ed20c9d19ae31e71ce294e4115c45b8f4b171c9d7a75b2580460",
+        "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
+      ]
+    },
+    {
+      "first_size": 8,
+      "last_size": 16,
+      "name": "tree-16-proof-from-8",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d",
+      "proof": [
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
+      ]
+    },
+    {
+      "first_size": 9,
+      "last_size": 16,
+      "name": "tree-16-proof-from-9",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "b07a625398b59fe137b9207aa6c2b4718e1de7dbb9d7a6befa3924962efcc9c9",
+      "proof": [
+        "7530ccc5f09fe3ba3d69e167fc0d96fe8c8ff6d70cad6ec0aef37c4fc8f4275d",
+        "a7e2559e1fa96c7e76206dc5747b2d0be834b0825208ab7cfe8c730fd75abb26",
+        "2f2ad929e41c71ea18f368e8edf8b01e52472959c02be773b2c84f7d7ce97bb6",
+        "20efc19ee196d0150c68bcbd73453cb8ebe5277b59c2f1d5dff72e54a2e784c6",
+        "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d"
+      ]
+    },
+    {
+      "first_size": 12,
+      "last_size": 16,
+      "name": "tree-16-proof-from-12",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "f1c8e66ff20dedc3e108e860ebb78b6325bf5c56b71b3ddaf1e4513f8e48fa56",
+      "proof": [
+        "1453e3122fd8fd8c06939e9535b6d38319e498d6fdc04eb21a2aa65cde6b7670",
+        "20efc19ee196d0150c68bcbd73453cb8ebe5277b59c2f1d5dff72e54a2e784c6",
+        "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d"
+      ]
+    },
+    {
+      "first_size": 15,
+      "last_size": 16,
+      "name": "tree-16-proof-from-15",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "b482d340fea36f18f95b8b1be6e4e8fba9b5f10fdb77e6666b8c6822ac87cf64",
+      "proof": [
+        "4150670a6d4887a93956ebbec94d2c65af52ab7ab6358c1607025ca21c2d0260",
+        "95d7c7a7cc8310d4596afa4520527956638d33e858206c2158fd765d31766ace",
+        "685e39ea668216eff7acf71ab51ed1593280c4cea4e84e5b735d940e4d21985c",
+        "1453e3122fd8fd8c06939e9535b6d38319e498d6fdc04eb21a2aa65cde6b7670",
+        "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d"
+      ]
+    },
+    {
+      "first_size": 1,
+      "last_size": 32,
+      "name": "tree-32-proof-from-1",
+      "new_root": "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3",
+      "old_root": "e488aec14c416b7d8ae4a4972d31fe7148df044299462421f8b9da9a6b7d09bf",
+      "proof": [
+        "747da583cfb07c9977ca1ebadae2e94263ada9c58586b84a19dcede06a97192d",
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e",
+        "e18b91c8f7d45568f55b7bcc04213fb46daffa40be02347beb4281e74c92db82"
+      ]
+    },
+    {
+      "first_size": 16,
+      "last_size": 32,
+      "name": "tree-32-proof-from-16",
+      "new_root": "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3",
+      "old_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "proof": [
+        "e18b91c8f7d45568f55b7bcc04213fb46daffa40be02347beb4281e74c92db82"
+      ]
+    },
+    {
+      "first_size": 17,
+      "last_size": 32,
+      "name": "tree-32-proof-from-17",
+      "new_root": "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3",
+      "old_root": "c08c51d3f5c11b6465f2bb950a0d168f304edc9614e03e995f45a21699f274c9",
+      "proof": [
+        "e85d76f78de17610fa078e7ede0756728e9b71402187a06f47f82615201c068c",
+        "e9650ea68820fed087fb5527ec72011f8381425f22b349161f319c079538fa5f",
+        "677134bf92f8b9c470aa2b1d6e74d3bc5486e20b59f0c112e9bbca543bb1e1c0",
+        "bd3228d331d218889dd4cb598c508c7c2af9de96c9a9f2edcb6fe6015559803b",
+        "566e9fc2d1fd0bd3205aa7df68cea6759eb5f167888bcaa28585c2032648f7a8",
+        "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91"
+      ]
+    },
+    {
+      "first_size": 31,
+      "last_size": 32,
+      "name": "tree-32-proof-from-31",
+      "new_root": "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3",
+      "old_root": "52683eca5d3e6efe68f11c433c95c067ead3a1665ef4fd1e90f44eb98aa78b90",
+      "proof": [
+        "936fcba30d25d23382ff8f99aa98eed3c8515eed49d22a652ea889592a4b036a",
+        "b61a86ef7859fbe24ad4bb81c4a4162e219a34d7ba8a72f9459332831c56fa04",
+        "6e0a5d02d4750198432664b93b8699ad29b5de5e3d5b82842be941097afb2cab",
+        "08fffda54a7245ce20b8a86511df92584d6989863b2fdb3f63a3f1e758299db7",
+        "b5b4d3fd732472bf1c7f426f8a96f778ab80447c9e6e83aeaf2f9956f165c824",
+        "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91"
+      ]
+    },
+    {
+      "first_size": 1,
+      "last_size": 64,
+      "name": "tree-64-proof-from-1",
+      "new_root": "04ae89adf7ca06a2b442e125fa37ed641c88fdff31891d88625d112e5905928a",
+      "old_root": "e488aec14c416b7d8ae4a4972d31fe7148df044299462421f8b9da9a6b7d09bf",
+      "proof": [
+        "747da583cfb07c9977ca1ebadae2e94263ada9c58586b84a19dcede06a97192d",
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e",
+        "e18b91c8f7d45568f55b7bcc04213fb46daffa40be02347beb4281e74c92db82",
+        "799d7d62bb01bb3aafba8ab929ab7d4713c748a70d6836cc515e5eae3a6f500d"
+      ]
+    },
+    {
+      "first_size": 33,
+      "last_size": 64,
+      "name": "tree-64-proof-from-33",
+      "new_root": "04ae89adf7ca06a2b442e125fa37ed641c88fdff31891d88625d112e5905928a",
+      "old_root": "d2e04340c2f2891479d8a3fa506163df2df559b131bef399cc0615c7459cde43",
+      "proof": [
+        "6d31c23bbc793b79669eb97008a830969131a98fa7fc7dcc1623aca049fbe7e1",
+        "b792f563a74b46ed4f73f1f4c8ac2878cad3f86f4ecf037261d221cc5782cac5",
+        "7f964b1fdf9f4105073d42d26a8465596da2de6a9897dea2fe517ee397d52a32",
+        "acda6a86837a0a9d657cb738abd1f955dd627202e27b53434e9a1b5ec578cc39",
+        "5b2a9df7619d3d4de6c93498a80852377b0774847d32166c9b42be65e217c891",
+        "94bb627ec7148220da45c10501d0e0ed9aed29a71149fddf6c5a4af5f7cabee7",
+        "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3"
+      ]
+    },
+    {
+      "first_size": 63,
+      "last_size": 64,
+      "name": "tree-64-proof-from-63",
+      "new_root": "04ae89adf7ca06a2b442e125fa37ed641c88fdff31891d88625d112e5905928a",
+      "old_root": "c5c2435c473a119356e1a48a812f511899d635f221497e436c3eb482b68cdcac",
+      "proof": [
+        "f19e45a5c507b1df0fd7c832125794178026fd8f8419ab3ac1b4f8addb0ed61c",
+        "b61378a258851f35b1a920cb1bff31f190a539e0395ee87ba6fb14bb75ab395e",
+        "cc319f7737c53b7f13e408c0b7fcf692dda71a9b15d1c06c1ef904d0dfff715a",
+        "6785b57eed0419d2f6dd409f0edd071757023423eb0e9d1b3fff3f82ff4a476b",
+        "b47a4ee327ba56b9ff72f30149b8ce45722f6f3ddb4d3b09cd3a4c3202698854",
+        "3e9bac65087f48c775e73bd1acbe69e7619d406deec0ffceb72c44313625f920",
+        "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3"
+      ]
+    },
+    {
+      "first_size": 16,
+      "last_size": 16,
+      "name": "tree-16-proof-from-16",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "old_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
+      "proof": []
+    }
+  ]
+}

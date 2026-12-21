@@ -56,8 +56,13 @@ BUNDLE_FILES = (
     "reports/release/publisher-key-registry.json",
     "reports/release/transparency-monitoring.json",
     "reports/release/trust-roots.json",
+    "reports/release/trust-root-bootstrap.json",
     "reports/release/preservation-mirrors.json",
     "verify/rfc6962-reference-vectors.json",
+    "verify/external-reference/provenance.json",
+    "verify/external-reference/reference-vectors.json",
+    "verify/TRUST_ROOT_BOOTSTRAP.md",
+    "verify/ZENODO_PUBLICATION.md",
 )
 
 
@@ -78,13 +83,16 @@ def main() -> int:
     rendered = json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     path = BASE / MANIFEST_REL
     if check:
-        if path.read_text(encoding="utf-8") != rendered:
+        if path.read_bytes().decode("utf-8") != rendered:
             print("ANCHOR_PUBLICATION_MANIFEST=STALE")
             return 2
         print("ANCHOR_PUBLICATION_MANIFEST=OK")
         print("BUNDLE_FILES=%d" % len(manifest["entry_points"]))
         return 0
-    path.write_text(rendered, encoding="utf-8")
+    # Write bytes so that the digest of this public file does not depend on
+    # which platform built it. A text mode write would give it the line
+    # endings of the machine that wrote it.
+    path.write_bytes(rendered.encode("utf-8"))
     print("ANCHOR_PUBLICATION_MANIFEST_WRITTEN=" + MANIFEST_REL)
     for rel, digest in sorted(manifest["entry_points"].items()):
         print("  %s %s" % (digest[:16], rel))

@@ -57,25 +57,35 @@
       "note": "An empty proof for two trees of different sizes, and a proof whose nodes are not hashes, do not hold."
     }
   ],
+  "corrections": [
+    {
+      "corrected_at": "2026-12-21T22:27:55+00:00",
+      "evidence": "The vectors that an implementation maintained outside this project produces for the same preimages give the root of the tree of eight leaves as ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d. The published file gave c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748, which is the root of the tree of the double hashed leaves.",
+      "previous_claim": "The published vectors held the tree hashes of trees whose leaves were the leaf hashes of the preimages, so the leaf hash of RFC 6962 section 2.1 was applied twice.",
+      "rule_now": "The leaf hash of RFC 6962 section 2.1 is applied once, to the data of the leaf. The vectors of this repository are compared with the vectors of an implementation that is maintained elsewhere, so that a file that no longer describes the standard is caught from the outside.",
+      "subject": "the tree hash of the reference vectors",
+      "true_cause": "The tree hash of the reference implementation took the data of the leaves and applied the leaf hash to it, and the file of the vectors gave it the leaf hashes instead of the data. Every root of the published vectors was therefore the root of a tree of leaves that are the leaf hashes of the preimages, and not the root of the tree of the preimages themselves."
+    }
+  ],
   "description": "Reference vectors of the Merkle tree hash and of the consistency proof of RFC 6962. A checker of the proofs of a transparency log can be compared with them without a network and without a log.",
   "hash_algorithm": "sha256",
   "leaf_domain_separator": "0x00",
   "leaf_preimage_template": "oceanverify-rfc6962-vector/leaf/<index>",
   "node_domain_separator": "0x01",
-  "source": "An implementation written from the text of RFC 6962 sections 2.1 and 2.1.2, which does not import the module of this repository that checks the proofs and shares no Merkle code with it.",
+  "source": "An implementation written from the text of RFC 6962 sections 2.1 and 2.1.2, which does not import the module of this repository that checks the proofs and shares no Merkle code with it. It is an independent implementation, not an audited one: no third party has reviewed it, and the repository does not claim that one has.",
   "vectors": [
     {
       "expected_verdict": "MATCH",
       "first_size": 1,
       "last_size": 8,
       "name": "tree-8-proof-from-1",
-      "new_root": "c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748",
+      "new_root": "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d",
       "note": "The old tree of 1 leaves is a prefix of the new tree of 8 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "aa16ce910c1a47e856605546edce99b367dfa59e4eb70f60c2f242cd6534bb84",
+      "old_root": "e488aec14c416b7d8ae4a4972d31fe7148df044299462421f8b9da9a6b7d09bf",
       "proof": [
-        "e4c5cc885d7be405476b63835ddff6182f637a944e8373935cf62e1033c2f707",
-        "b07bcc41f28d820d2eb840b34ce7850edf36bce15aa359957c1a59966c89a7aa",
-        "0359be0360edc8b5d456a3da22d567114832edbbb29c0a30e2311e26ea5abbd2"
+        "747da583cfb07c9977ca1ebadae2e94263ada9c58586b84a19dcede06a97192d",
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456"
       ]
     },
     {
@@ -83,11 +93,11 @@
       "first_size": 4,
       "last_size": 8,
       "name": "tree-8-proof-from-4",
-      "new_root": "c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748",
+      "new_root": "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d",
       "note": "The old tree of 4 leaves is a prefix of the new tree of 8 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "487b68ff91ef55344b4f3212db36ac8cb0c877127b6532beb3bbdd0c17b70cf6",
+      "old_root": "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573",
       "proof": [
-        "0359be0360edc8b5d456a3da22d567114832edbbb29c0a30e2311e26ea5abbd2"
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456"
       ]
     },
     {
@@ -95,14 +105,14 @@
       "first_size": 7,
       "last_size": 8,
       "name": "tree-8-proof-from-7",
-      "new_root": "c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748",
+      "new_root": "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d",
       "note": "The old tree of 7 leaves is a prefix of the new tree of 8 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "b3f9633d736266e2497900451e17a43ced5559b4a68d80e7da9a9436c4e524a4",
+      "old_root": "13ca8e6b6d3929279cfed8492c736b900bb2db93d5eaa81358af6497afaaa682",
       "proof": [
-        "429d4bf0de5814f9b592700a00eed91e778a006ef722790cd6def4b485419b95",
-        "bd2551fc482514578a8077db0e8d73dabdd042b72c6795e253e1b953eea044bf",
-        "64dbfe1ea28bd5aae235841bfe4747860bafeba206405a5cc3510d3fcb2bced3",
-        "487b68ff91ef55344b4f3212db36ac8cb0c877127b6532beb3bbdd0c17b70cf6"
+        "28fc83a96792b771ad0a898d1cca0a031d0bde2e1a2288057f5304477c3278a0",
+        "eddc5b2fa1a466199f094efe4facbbdea23585d7893c4c2b22097e22bd89ceba",
+        "d0df85e981c5ed20c9d19ae31e71ce294e4115c45b8f4b171c9d7a75b2580460",
+        "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573"
       ]
     },
     {
@@ -110,14 +120,14 @@
       "first_size": 1,
       "last_size": 16,
       "name": "tree-16-proof-from-1",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 1 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "aa16ce910c1a47e856605546edce99b367dfa59e4eb70f60c2f242cd6534bb84",
+      "old_root": "e488aec14c416b7d8ae4a4972d31fe7148df044299462421f8b9da9a6b7d09bf",
       "proof": [
-        "e4c5cc885d7be405476b63835ddff6182f637a944e8373935cf62e1033c2f707",
-        "b07bcc41f28d820d2eb840b34ce7850edf36bce15aa359957c1a59966c89a7aa",
-        "0359be0360edc8b5d456a3da22d567114832edbbb29c0a30e2311e26ea5abbd2",
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f"
+        "747da583cfb07c9977ca1ebadae2e94263ada9c58586b84a19dcede06a97192d",
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
       ]
     },
     {
@@ -125,13 +135,13 @@
       "first_size": 2,
       "last_size": 16,
       "name": "tree-16-proof-from-2",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 2 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "a1ab711cf461475e1544e452d2f424bf23a61d39de6f98a5316c4456cff677a1",
+      "old_root": "731a397e758b6f67a24c0427ce7dd0c382753ceb955caf356f9d9d023404004c",
       "proof": [
-        "b07bcc41f28d820d2eb840b34ce7850edf36bce15aa359957c1a59966c89a7aa",
-        "0359be0360edc8b5d456a3da22d567114832edbbb29c0a30e2311e26ea5abbd2",
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f"
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
       ]
     },
     {
@@ -139,15 +149,15 @@
       "first_size": 3,
       "last_size": 16,
       "name": "tree-16-proof-from-3",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 3 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "ff43030363aa95bc44aab2e47d227f8fd4d5bedbec7cf20e266319bf4141c6d3",
+      "old_root": "e75ff64bf1982dccce68ad4a24419f05f91993ae75d2841c7dc345987cd4f7d9",
       "proof": [
-        "0ec5ce0a2ca588015d9a9ba9c6745eede1fdaee24fefa7e94c2fa18165711122",
-        "1611ca7d7f277966f72c7d1841eb9bd3be5d6d70449fc0576c6037a10d4a4b2b",
-        "a1ab711cf461475e1544e452d2f424bf23a61d39de6f98a5316c4456cff677a1",
-        "0359be0360edc8b5d456a3da22d567114832edbbb29c0a30e2311e26ea5abbd2",
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f"
+        "b3bea2f3da9a40a87e1c56739b6498210b9f31157255c5713cebe74d3fcd53ac",
+        "0b6322cfe823aa1f8cc0a09170be51795787e0a2fc1acc643aed5b5fadffd1d1",
+        "731a397e758b6f67a24c0427ce7dd0c382753ceb955caf356f9d9d023404004c",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
       ]
     },
     {
@@ -155,12 +165,12 @@
       "first_size": 4,
       "last_size": 16,
       "name": "tree-16-proof-from-4",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 4 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "487b68ff91ef55344b4f3212db36ac8cb0c877127b6532beb3bbdd0c17b70cf6",
+      "old_root": "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573",
       "proof": [
-        "0359be0360edc8b5d456a3da22d567114832edbbb29c0a30e2311e26ea5abbd2",
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f"
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
       ]
     },
     {
@@ -168,15 +178,15 @@
       "first_size": 5,
       "last_size": 16,
       "name": "tree-16-proof-from-5",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 5 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "7b191a52ef9647cb2aa3958a2ee5eed0321c0307cd3733f7244c4d8a212d74c1",
+      "old_root": "77e41e34b4632cf6d469f414d5fda4782685aed2ea5ffad6e3cf396af502a3bf",
       "proof": [
-        "12f5a07bc12761d9191dc7376b049fbdc2eabb7097bece71cba22e2ce4b84462",
-        "ce7aa193be0c566d358bb765ed7e91b9562317b681a8c48497f62ecc14781f74",
-        "b6c194f4ac78aa3075e6dfe1181d1f6f49654998d5272132615328463e8a5fea",
-        "487b68ff91ef55344b4f3212db36ac8cb0c877127b6532beb3bbdd0c17b70cf6",
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f"
+        "74652044e00170a693f7fdddd862da50ff0573810a9d086b42250e8bce155e04",
+        "d384fb08efc67f52377b7963a79aed2099fae42ced1392d5ed5d71ba33dde686",
+        "1b77de41d03ba9a1d27ca6f349fd1000d5c2bd855f31993b07328c1c7f224a45",
+        "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
       ]
     },
     {
@@ -184,15 +194,15 @@
       "first_size": 7,
       "last_size": 16,
       "name": "tree-16-proof-from-7",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 7 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "b3f9633d736266e2497900451e17a43ced5559b4a68d80e7da9a9436c4e524a4",
+      "old_root": "13ca8e6b6d3929279cfed8492c736b900bb2db93d5eaa81358af6497afaaa682",
       "proof": [
-        "429d4bf0de5814f9b592700a00eed91e778a006ef722790cd6def4b485419b95",
-        "bd2551fc482514578a8077db0e8d73dabdd042b72c6795e253e1b953eea044bf",
-        "64dbfe1ea28bd5aae235841bfe4747860bafeba206405a5cc3510d3fcb2bced3",
-        "487b68ff91ef55344b4f3212db36ac8cb0c877127b6532beb3bbdd0c17b70cf6",
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f"
+        "28fc83a96792b771ad0a898d1cca0a031d0bde2e1a2288057f5304477c3278a0",
+        "eddc5b2fa1a466199f094efe4facbbdea23585d7893c4c2b22097e22bd89ceba",
+        "d0df85e981c5ed20c9d19ae31e71ce294e4115c45b8f4b171c9d7a75b2580460",
+        "f41c8ad5bf1be398f19d9d1145cc12ff05bb8436562868c69451360180c0a573",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
       ]
     },
     {
@@ -200,11 +210,11 @@
       "first_size": 8,
       "last_size": 16,
       "name": "tree-16-proof-from-8",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 8 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748",
+      "old_root": "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d",
       "proof": [
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f"
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e"
       ]
     },
     {
@@ -212,15 +222,15 @@
       "first_size": 9,
       "last_size": 16,
       "name": "tree-16-proof-from-9",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 9 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "1ae46aa044a9b856b090878c1af72e97a82712fb982fec91622a93b46b27020a",
+      "old_root": "b07a625398b59fe137b9207aa6c2b4718e1de7dbb9d7a6befa3924962efcc9c9",
       "proof": [
-        "2389a9800e46bff202d1a75c30db27b7d9daeb6d4fb126d47d5b1f67e87e5f0d",
-        "a115a3bf25bb829f29f9c68c0c4974a803b2c8981c3390d275b5dec307d66f41",
-        "16e2d7854a125f08c2bc39f5c801e11809cb46aeef34d4a3aa4ec8d2f61bae19",
-        "16aefb2156c4b583544e45d3bb740429aef2dc10423c81d08af3e95efb587293",
-        "c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748"
+        "7530ccc5f09fe3ba3d69e167fc0d96fe8c8ff6d70cad6ec0aef37c4fc8f4275d",
+        "a7e2559e1fa96c7e76206dc5747b2d0be834b0825208ab7cfe8c730fd75abb26",
+        "2f2ad929e41c71ea18f368e8edf8b01e52472959c02be773b2c84f7d7ce97bb6",
+        "20efc19ee196d0150c68bcbd73453cb8ebe5277b59c2f1d5dff72e54a2e784c6",
+        "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d"
       ]
     },
     {
@@ -228,13 +238,13 @@
       "first_size": 12,
       "last_size": 16,
       "name": "tree-16-proof-from-12",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 12 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "615b08c2e36f11492eda4fc76345d8ab8cb777a726055b289af501a2ddda92f6",
+      "old_root": "f1c8e66ff20dedc3e108e860ebb78b6325bf5c56b71b3ddaf1e4513f8e48fa56",
       "proof": [
-        "0b08567e6e47e46bcc4c8423f365842e8b9d08ec51e67b487b3bdff98d1e2911",
-        "16aefb2156c4b583544e45d3bb740429aef2dc10423c81d08af3e95efb587293",
-        "c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748"
+        "1453e3122fd8fd8c06939e9535b6d38319e498d6fdc04eb21a2aa65cde6b7670",
+        "20efc19ee196d0150c68bcbd73453cb8ebe5277b59c2f1d5dff72e54a2e784c6",
+        "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d"
       ]
     },
     {
@@ -242,15 +252,15 @@
       "first_size": 15,
       "last_size": 16,
       "name": "tree-16-proof-from-15",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "The old tree of 15 leaves is a prefix of the new tree of 16 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "7dd93e6601fc394a016967bf4a930dd5584ce12d7903b287b548b6002f7feb26",
+      "old_root": "b482d340fea36f18f95b8b1be6e4e8fba9b5f10fdb77e6666b8c6822ac87cf64",
       "proof": [
-        "ca1e9c22fbfc77e512ec1bd1c1fa0fb91b6b48ac8de3a6089f2ff989749a2c42",
-        "9ffb4357169b1af98006f98dbbbd89ac2933dba30042c00f810c41165cae2b82",
-        "ccdfe3043d88bfecafe538fc07c745413da8a53a6a0dd535b20c963ca508b738",
-        "0b08567e6e47e46bcc4c8423f365842e8b9d08ec51e67b487b3bdff98d1e2911",
-        "c4b9f7787f572a73e33e85384790d38fe08670c63e4ab07c81da3e43a5eda748"
+        "4150670a6d4887a93956ebbec94d2c65af52ab7ab6358c1607025ca21c2d0260",
+        "95d7c7a7cc8310d4596afa4520527956638d33e858206c2158fd765d31766ace",
+        "685e39ea668216eff7acf71ab51ed1593280c4cea4e84e5b735d940e4d21985c",
+        "1453e3122fd8fd8c06939e9535b6d38319e498d6fdc04eb21a2aa65cde6b7670",
+        "ab195b459e31864cf590650aa3f6198b69127cff35223c3f6969d2596a48d89d"
       ]
     },
     {
@@ -258,15 +268,15 @@
       "first_size": 1,
       "last_size": 32,
       "name": "tree-32-proof-from-1",
-      "new_root": "e3ea1a16cfe65377e096b835f5aba193656e166b4be0bc781a8a7a892dc7657f",
+      "new_root": "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3",
       "note": "The old tree of 1 leaves is a prefix of the new tree of 32 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "aa16ce910c1a47e856605546edce99b367dfa59e4eb70f60c2f242cd6534bb84",
+      "old_root": "e488aec14c416b7d8ae4a4972d31fe7148df044299462421f8b9da9a6b7d09bf",
       "proof": [
-        "e4c5cc885d7be405476b63835ddff6182f637a944e8373935cf62e1033c2f707",
-        "b07bcc41f28d820d2eb840b34ce7850edf36bce15aa359957c1a59966c89a7aa",
-        "0359be0360edc8b5d456a3da22d567114832edbbb29c0a30e2311e26ea5abbd2",
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f",
-        "7ebb6fecf88dba2cd41989d2c024df7624b36adee2d2cc84e1f6a72eb9916f07"
+        "747da583cfb07c9977ca1ebadae2e94263ada9c58586b84a19dcede06a97192d",
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e",
+        "e18b91c8f7d45568f55b7bcc04213fb46daffa40be02347beb4281e74c92db82"
       ]
     },
     {
@@ -274,11 +284,11 @@
       "first_size": 16,
       "last_size": 32,
       "name": "tree-32-proof-from-16",
-      "new_root": "e3ea1a16cfe65377e096b835f5aba193656e166b4be0bc781a8a7a892dc7657f",
+      "new_root": "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3",
       "note": "The old tree of 16 leaves is a prefix of the new tree of 32 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "old_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "proof": [
-        "7ebb6fecf88dba2cd41989d2c024df7624b36adee2d2cc84e1f6a72eb9916f07"
+        "e18b91c8f7d45568f55b7bcc04213fb46daffa40be02347beb4281e74c92db82"
       ]
     },
     {
@@ -286,16 +296,16 @@
       "first_size": 17,
       "last_size": 32,
       "name": "tree-32-proof-from-17",
-      "new_root": "e3ea1a16cfe65377e096b835f5aba193656e166b4be0bc781a8a7a892dc7657f",
+      "new_root": "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3",
       "note": "The old tree of 17 leaves is a prefix of the new tree of 32 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "4aad35ea0f02dda72c62568896c4a0d842fd3f36326d11101049667d6e285df7",
+      "old_root": "c08c51d3f5c11b6465f2bb950a0d168f304edc9614e03e995f45a21699f274c9",
       "proof": [
-        "ef2f825e21ad49084e916bc8c6764a0ccf3b81bb1f702f8515546d9652693c5d",
-        "0507423d0b0752628f4938f05408356e7cc9df9a3c726dc386d9b4c8e43e6d43",
-        "6f3aa98f84c8540443592c304bebcc64b2490feb6b55241a786584f6416e91d3",
-        "ddabb181bcc974abaa5c1dde7b18398cd7552a3e551f62c7bfe804fd0af03e38",
-        "8da67fb8cf95b0014508c70d76ef9f1592c6246100d07edb91ec0444b7476f29",
-        "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2"
+        "e85d76f78de17610fa078e7ede0756728e9b71402187a06f47f82615201c068c",
+        "e9650ea68820fed087fb5527ec72011f8381425f22b349161f319c079538fa5f",
+        "677134bf92f8b9c470aa2b1d6e74d3bc5486e20b59f0c112e9bbca543bb1e1c0",
+        "bd3228d331d218889dd4cb598c508c7c2af9de96c9a9f2edcb6fe6015559803b",
+        "566e9fc2d1fd0bd3205aa7df68cea6759eb5f167888bcaa28585c2032648f7a8",
+        "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91"
       ]
     },
     {
@@ -303,16 +313,16 @@
       "first_size": 31,
       "last_size": 32,
       "name": "tree-32-proof-from-31",
-      "new_root": "e3ea1a16cfe65377e096b835f5aba193656e166b4be0bc781a8a7a892dc7657f",
+      "new_root": "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3",
       "note": "The old tree of 31 leaves is a prefix of the new tree of 32 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "0be3a9d97f6a2f3a42ddaab06c5e260f9abe65c34d1173265a409794f9b85354",
+      "old_root": "52683eca5d3e6efe68f11c433c95c067ead3a1665ef4fd1e90f44eb98aa78b90",
       "proof": [
-        "54ad3779ff80c20ae23d75be941afb01a5e9567789902c2fab66e58c6cbf1360",
-        "5a69670abb9d929917a61aa2392a5b5cdcc9106228ae4eb4cdc85b6836018602",
-        "dff367560990f24c469d00d4dd2a88b3ac71dc433dc9c220045f443ed332933a",
-        "dbb1694d1f6cf68fbcaff1d1eb2de7292697939b29cf350c1ff7d66289a1a609",
-        "9a423e11130f2968475adca3fe50971cd2543a6ec4b2b30441d8480eb14f4e81",
-        "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2"
+        "936fcba30d25d23382ff8f99aa98eed3c8515eed49d22a652ea889592a4b036a",
+        "b61a86ef7859fbe24ad4bb81c4a4162e219a34d7ba8a72f9459332831c56fa04",
+        "6e0a5d02d4750198432664b93b8699ad29b5de5e3d5b82842be941097afb2cab",
+        "08fffda54a7245ce20b8a86511df92584d6989863b2fdb3f63a3f1e758299db7",
+        "b5b4d3fd732472bf1c7f426f8a96f778ab80447c9e6e83aeaf2f9956f165c824",
+        "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91"
       ]
     },
     {
@@ -320,16 +330,16 @@
       "first_size": 1,
       "last_size": 64,
       "name": "tree-64-proof-from-1",
-      "new_root": "4e2f21c475d68d6090589a08c30b89b9fa1eb5e9d44f6a23b446ebe6c2694f73",
+      "new_root": "04ae89adf7ca06a2b442e125fa37ed641c88fdff31891d88625d112e5905928a",
       "note": "The old tree of 1 leaves is a prefix of the new tree of 64 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "aa16ce910c1a47e856605546edce99b367dfa59e4eb70f60c2f242cd6534bb84",
+      "old_root": "e488aec14c416b7d8ae4a4972d31fe7148df044299462421f8b9da9a6b7d09bf",
       "proof": [
-        "e4c5cc885d7be405476b63835ddff6182f637a944e8373935cf62e1033c2f707",
-        "b07bcc41f28d820d2eb840b34ce7850edf36bce15aa359957c1a59966c89a7aa",
-        "0359be0360edc8b5d456a3da22d567114832edbbb29c0a30e2311e26ea5abbd2",
-        "d0c26dd5ac410ae6beed954e4d6a565ddb2a0cef183e65dd8a957fbd8135974f",
-        "7ebb6fecf88dba2cd41989d2c024df7624b36adee2d2cc84e1f6a72eb9916f07",
-        "e730509fd86bf7cff8625f2ec48767edcfff43d6f50d4e2d91071349ae89fb0e"
+        "747da583cfb07c9977ca1ebadae2e94263ada9c58586b84a19dcede06a97192d",
+        "296da9e31bd8a49a4a1aa7f8b9a3f374e6a52c61220d39f12884afbea0869a3d",
+        "80eea993aee81bfc2b40a3794993c899b08dcdda9cbcc683352bee486701c456",
+        "012410e922c27f00ac2af79b0e319f0dc20b2da2437d94596f691153e93ff50e",
+        "e18b91c8f7d45568f55b7bcc04213fb46daffa40be02347beb4281e74c92db82",
+        "799d7d62bb01bb3aafba8ab929ab7d4713c748a70d6836cc515e5eae3a6f500d"
       ]
     },
     {
@@ -337,17 +347,17 @@
       "first_size": 33,
       "last_size": 64,
       "name": "tree-64-proof-from-33",
-      "new_root": "4e2f21c475d68d6090589a08c30b89b9fa1eb5e9d44f6a23b446ebe6c2694f73",
+      "new_root": "04ae89adf7ca06a2b442e125fa37ed641c88fdff31891d88625d112e5905928a",
       "note": "The old tree of 33 leaves is a prefix of the new tree of 64 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "5eabfc577c4218749f863e685dcfa5afded9e02b0e4c84b630ffd5a8391f7bbb",
+      "old_root": "d2e04340c2f2891479d8a3fa506163df2df559b131bef399cc0615c7459cde43",
       "proof": [
-        "5871b1e69a0740d1a55770c2bb924808e70c2ac02869d6467353484b4842cdbe",
-        "d0e45c6b452a191c1dd5b8368346e0c5be667e39aa000c0a6b3fdab78013fb0f",
-        "2b26f16e54a07306482546468f8891dc609b36d70c5e999a2f6dd77ed09035d9",
-        "6caaa394b48cc8585d69cc1e29b53e8427bf0438b9e20d4896c3b0d39f28bf81",
-        "bca90104d5a46b608f2b4b7144620bdf0ee74946a97317896bb8c8c523edf311",
-        "624ea1feb7d4111a6eedb7cfa5ba24c66a88c12d1e815873945e84a3cc57b571",
-        "e3ea1a16cfe65377e096b835f5aba193656e166b4be0bc781a8a7a892dc7657f"
+        "6d31c23bbc793b79669eb97008a830969131a98fa7fc7dcc1623aca049fbe7e1",
+        "b792f563a74b46ed4f73f1f4c8ac2878cad3f86f4ecf037261d221cc5782cac5",
+        "7f964b1fdf9f4105073d42d26a8465596da2de6a9897dea2fe517ee397d52a32",
+        "acda6a86837a0a9d657cb738abd1f955dd627202e27b53434e9a1b5ec578cc39",
+        "5b2a9df7619d3d4de6c93498a80852377b0774847d32166c9b42be65e217c891",
+        "94bb627ec7148220da45c10501d0e0ed9aed29a71149fddf6c5a4af5f7cabee7",
+        "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3"
       ]
     },
     {
@@ -355,17 +365,17 @@
       "first_size": 63,
       "last_size": 64,
       "name": "tree-64-proof-from-63",
-      "new_root": "4e2f21c475d68d6090589a08c30b89b9fa1eb5e9d44f6a23b446ebe6c2694f73",
+      "new_root": "04ae89adf7ca06a2b442e125fa37ed641c88fdff31891d88625d112e5905928a",
       "note": "The old tree of 63 leaves is a prefix of the new tree of 64 leaves. The proof is the one that RFC 6962 section 2.1.2 defines for this pair of sizes.",
-      "old_root": "db6a5b852029615164a2c516da8f898f69f3b1e6418240fcf901649a07a01261",
+      "old_root": "c5c2435c473a119356e1a48a812f511899d635f221497e436c3eb482b68cdcac",
       "proof": [
-        "f14cf8b92196c6fc4731802952bd524564398cf065bc2947a1927c9e502834b1",
-        "243b4612cbf5eded49d12ba8cb40400e5866a45ab711b1d4d1674843749e22df",
-        "e9807fc6a6932a87bb7280f1f32f3f1db46da01aa212093f819fde405d33f9b8",
-        "96e1823cec1a8bb3a1955488db1bb37088d0bd7e6bc42beb6afae02ee425a1d9",
-        "89433980c3190b5a30cdc61cd2634c62787b649c32d58e35c0be2ab40a1af03f",
-        "d8cb951d031b1116277828350971807667909ff5df13b825df7ecb3dba8f8667",
-        "e3ea1a16cfe65377e096b835f5aba193656e166b4be0bc781a8a7a892dc7657f"
+        "f19e45a5c507b1df0fd7c832125794178026fd8f8419ab3ac1b4f8addb0ed61c",
+        "b61378a258851f35b1a920cb1bff31f190a539e0395ee87ba6fb14bb75ab395e",
+        "cc319f7737c53b7f13e408c0b7fcf692dda71a9b15d1c06c1ef904d0dfff715a",
+        "6785b57eed0419d2f6dd409f0edd071757023423eb0e9d1b3fff3f82ff4a476b",
+        "b47a4ee327ba56b9ff72f30149b8ce45722f6f3ddb4d3b09cd3a4c3202698854",
+        "3e9bac65087f48c775e73bd1acbe69e7619d406deec0ffceb72c44313625f920",
+        "f4818df377fa296e189a0afe3b2b1147f07f6e41ab371e7da850af2051f733b3"
       ]
     },
     {
@@ -373,9 +383,9 @@
       "first_size": 16,
       "last_size": 16,
       "name": "tree-16-proof-from-16",
-      "new_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "new_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "note": "Two trees of the same size need no proof at all: the empty proof is the proof of their consistency.",
-      "old_root": "5df734f9a6eef24dc012a9193b3a6826bed0e926696c6d7e02d5f0f1796576a2",
+      "old_root": "0344d125d46df1e795a19c1e89de62103e6d753e47864ab14a49eed9a1492a91",
       "proof": []
     }
   ],

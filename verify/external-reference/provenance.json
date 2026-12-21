@@ -1,0 +1,45 @@
+{
+  "acquisition": {
+    "acquired_at": "2026-12-21T22:27:55+00:00",
+    "method": "The module archive was fetched from the Go module proxy and unpacked. A one-off generator, kept outside the published repository, imported the rfc6962, testonly and proof packages of that module and wrote the vectors. The generator asked the implementation to verify its own proof for every pair of sizes before accepting it.",
+    "network_used_for_acquisition": true,
+    "note": "The acquisition needed a network. The published vectors do not: a reader of this repository checks them offline and installs nothing."
+  },
+  "boundary": "Software and evidence layer only. This record describes where a file of vectors came from. It does not describe any log, any publisher, any engineering property and any identity trust. The publisher identity is not judged here.",
+  "external_reference_schema": "OV-EXTERNAL-REFERENCE-1",
+  "implementation": {
+    "copyright": "Copyright 2016 and 2022 Google LLC. All Rights Reserved.",
+    "generator_location": "A one-off program kept outside the published repository. Only its output is published here.",
+    "go_toolchain": "go1.27.5 windows/amd64",
+    "license": "Apache-2.0",
+    "module_archive_sha256": "bff8072eb052d166df4f8f3d144451ca83b98f1c0382995167008c44abc383fd",
+    "module_archive_url": "https://proxy.golang.org/github.com/transparency-dev/merkle/@v/v0.0.2.zip",
+    "module_path": "github.com/transparency-dev/merkle",
+    "packages_used": [
+      "rfc6962",
+      "testonly",
+      "proof"
+    ],
+    "project": "transparency-dev/merkle",
+    "published_at": "2023-05-05T09:59:12Z",
+    "repository": "https://github.com/transparency-dev/merkle",
+    "source_commit": "036047b5d2f7faf3b1ee643d391e60fe5b1defcf",
+    "source_ref": "refs/tags/v0.0.2",
+    "version": "v0.0.2"
+  },
+  "independence": {
+    "code_independent": true,
+    "independently_audited": false,
+    "maintained_outside_this_project": true,
+    "note": "This implementation is maintained outside this project and shares no Merkle code with the checker of this repository. That is code independence, not an audit. No third party has audited the implementation, the vectors or this repository, and this project does not claim that one has. Do not describe these vectors as an independently audited implementation or as a third party cryptographic review."
+  },
+  "note": "The vectors of this repository were once compared only with an implementation written here. Both could have been wrong in the same way. A comparison with an implementation maintained elsewhere found that the published roots were the roots of double hashed leaves. The correction is recorded in the file of the reference vectors of this repository.",
+  "vectors_file": "verify/external-reference/reference-vectors.json",
+  "vectors_file_sha256": "8a3a0ae72a3945acf4735606237fe4f2d3eaf8708d561aa989a483ae3db35e70",
+  "verification": {
+    "cases": 21,
+    "description": "Every vector is checked three ways: the external implementation verified its own proof before it was written, the checker of this repository accepts the proof, and the roots and proofs written by the two implementations are compared one by one.",
+    "external_self_check": "MATCH",
+    "offline_check": "See tests/test_merkle_external_reference.py."
+  }
+}

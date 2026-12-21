@@ -135,6 +135,25 @@ def check(record_path: Path, publication_path: Path) -> tuple:
         if value not in VERDICTS:
             findings.append("PRESERVATION_ACCEPTANCE_STATE_UNKNOWN:%s:%s" % (name, value))
 
+    # One mirror that holds the bytes does not make the preservation complete.
+    completeness = record.get("preservation_completeness")
+    if completeness not in VERDICTS:
+        findings.append("PRESERVATION_COMPLETENESS_STATE_UNKNOWN:%s" % completeness)
+    elif completeness == "MATCH" and any(value != "MATCH" for value in states.values()):
+        findings.append("PRESERVATION_COMPLETENESS_CLAIMED_WITHOUT_ALL_ACCEPTANCES")
+    elif completeness != "MATCH" and all(value == "MATCH" for value in states.values()):
+        findings.append("PRESERVATION_COMPLETENESS_UNDERCLAIMED")
+
+    for mirror in record.get("mirrors") or []:
+        name = str(mirror.get("name"))
+        for field in ("last_successful_retrieval", "last_verified_at"):
+            if field not in mirror:
+                findings.append("PRESERVATION_MIRROR_TIMESTAMP_FIELD_MISSING:%s:%s"
+                                % (name, field))
+        if mirror.get("retrieval_status") == "MATCH" \
+                and not mirror.get("last_successful_retrieval"):
+            findings.append("PRESERVATION_MIRROR_RETRIEVED_WITHOUT_A_TIME:%s" % name)
+
     subject = record.get("subject") or {}
     publication, error = _load(publication_path)
     if publication is None:
@@ -226,6 +245,16 @@ def main() -> int:
     print("PRESERVATION_MIRRORS=%s" % status)
     for name in ACCEPTANCE_STATES:
         print("  ACCEPTANCE %-30s %s" % (name, states.get(name, "INDETERMINATE")))
+    record, _error = _load(record_path)
+    print("PRESERVATION_COMPLETENESS=%s" % (
+        (record or {}).get("preservation_completeness", "INDETERMINATE")))
+    for mirror in (record or {}).get("mirrors") or []:
+        print("  LAST_SUCCESSFUL_RETRIEVAL %-24s %s"
+              % (mirror.get("name"), mirror.get("last_successful_retrieval")))
+        print("  LAST_VERIFIED_AT %-33s %s"
+              % (mirror.get("name"), mirror.get("last_verified_at")))
+    print("  MIRROR_MATCH_IS_NOT_A_PRESERVATION_GUARANTEE:A retention policy "
+          "that answers today does not make a future retrieval certain.")
     for finding in findings:
         print("  " + finding)
 
