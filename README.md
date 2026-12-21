@@ -475,3 +475,28 @@ to either appears as a gate-source diff.
   states that the recomputed digests agree with the anchor you supplied; it is
   not an audit opinion, not an engineering validity statement and not a safety
   claim.
+
+## Public publication of the external anchor
+
+- Guide: [verify/ANCHOR_PUBLICATION.md](verify/ANCHOR_PUBLICATION.md). Record
+  schema: [verify/anchor-publication.schema.json](verify/anchor-publication.schema.json).
+- One command: `python verify/anchor_publication.py --record reports/release/anchor-publication.json`.
+- Standard library only: no installation, and no credential is read or sent.
+- The anchor bytes are placed at a public carrier that is independent of the
+  repository, and the publication is witnessed by a public append only
+  transparency log that commits to their digest, carries the publisher
+  signature and carries a verifiable time.
+- An anchor kept inside the archive it describes is self-declared and is
+  refused. The carrier host is refused when it belongs to the repository that
+  holds the archive.
+- The tree head of an append only log moves as entries are added, so it is
+  reported as a note and never as a mismatch. The bindings are the index of
+  the entry, the integration time, the identifier of the log and the digest of
+  the anchor.
+- The private key of the publisher is not published and is not part of the
+  verification bundle.
+- Statuses are `MATCH` / `MISMATCH` / `INDETERMINATE` / `BLOCKED`. A `MATCH`
+  states that the anchor bytes, the log entry, the publisher signature and the
+  signatures of the log agree with each other; it is not an audit opinion, not
+  an engineering validity statement, not a safety claim and not an attestation
+  that the publisher is trustworthy.

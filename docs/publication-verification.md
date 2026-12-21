@@ -86,6 +86,54 @@ MAC and never substitutes for independent identity authentication. The
 verification tool stays outside the archive's tool-digest manifest on purpose:
 an anchor verifier must not be anchored by the very archive it checks.
 
+## Public publication of the external anchor (OVC-10)
+
+An external anchor that is stored inside the archive it describes is
+self-declared: one editor can rewrite the anchor and the published records
+together, and the files still agree with each other. The anchor of a release
+is therefore published outside that archive, in two halves that carry
+different weight.
+
+The carrier is a public HTTPS object store that holds the bytes of the
+anchor. It is a retrieval path; the trust of the publication does not rest on
+it. The transparency log is a public append only log operated independently of
+the publisher. It holds one entry that commits to the SHA-256 digest of the
+anchor, that carries the publisher signature over those bytes and that
+carries the time the log gave the entry. It also publishes a signed
+checkpoint, so the time of the publication is verifiable and the entry cannot
+be rewritten unnoticed.
+
+`reports/release/anchor-publication.json` is the publication record, its
+schema is `OV-ANCHOR-PUBLICATION-1`, and the published public key of the
+publisher sits next to it. The tree head of an append only log moves as
+entries are added, so the size of the tree, its root hash and the checkpoint
+are recorded as an observation of the moment of the publication and are never
+a binding; a verifier reports a difference as a note and never as a mismatch.
+The bindings are the index of the entry, the integration time, the identifier
+of the log and the digest of the anchor.
+
+`verify/anchor_publication.py` is the third-party entry point. It uses the
+standard library only, it reads no credential and it sends no credential. It
+checks the digest of the bytes against the entry, the publisher signature
+against that digest, the inclusion proof against the reported tree root, the
+signed checkpoint against the key of the log and the signed entry timestamp
+against the key of the log.
+
+The bundle a verifier takes is published with its digests in
+`verify/anchor-publication-manifest.json`.
+`verify_anchor_publication_integrity.py` recomputes them and
+`verify_anchor_publication_mirror.py` compares them with the counterpart
+repository. The private key of the publisher is not part of the bundle and
+never is.
+
+The publication record is a pointer and never a trust root on its own: the
+trust rests on the transparency log, which is operated independently of the
+publisher, and on the publisher signature that the log carries. A MATCH states
+that the anchor bytes, the log entry, the publisher signature and the
+signatures of the log agree with each other. It states nothing about
+engineering validity, physical safety or regulatory compliance, and it never
+states that the publisher is trustworthy.
+
 ## Status vocabulary
 
 `MATCH`, `MISMATCH`, `INDETERMINATE` and `BLOCKED` describe software and evidence
@@ -100,5 +148,9 @@ python tools/verify_publication.py
 python tools/verify_release_anchor.py
 python tools/verify_anchor_mirror.py --self SINOSHOP-OPEN/oceanverify-engine
 python tools/verify_external_anchor.py --anchor /path/to/external-anchor.json
+python tools/verify_anchor_publication.py
+python tools/verify_anchor_publication_integrity.py
+python tools/verify_anchor_publication_mirror.py --self SINOSHOP-OPEN/oceanverify-engine
+python verify/anchor_publication.py --record reports/release/anchor-publication.json
 python tools/verify_remote_readme.py        # online only
 ```
