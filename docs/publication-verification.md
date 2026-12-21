@@ -134,6 +134,47 @@ signatures of the log agree with each other. It states nothing about
 engineering validity, physical safety or regulatory compliance, and it never
 states that the publisher is trustworthy.
 
+## Independent reproduction and long term preservation (OVC-11)
+
+The publication record is a pointer. The offline proof bundle that OVC-11
+adds holds the whole evidence of one publication, so that a reader can check
+it without the network and without trusting the publisher: the entry of the
+transparency log, the Merkle path of that entry, the signed checkpoint, the
+public key of the log, the certificate and the signature of the publisher, the
+state of the log at the moment of the publication, a consistency proof between
+the two states, and time stamps of a third party over the anchor and over the
+key of the publisher.
+
+| Artefact | Role |
+|---|---|
+| `reports/release/anchor-publication/` | the offline proof bundle of one publication |
+| `verify/anchor_bundle.py` | the third-party entry point that reads it offline |
+| `verify/anchor-bundle.schema.json` | the schema of the manifest of the bundle |
+| `reports/release/transparency-monitoring.json` | what was observed of the log, and when |
+| `reports/release/publisher-key-registry.json` | the keys of the publisher, their channels and their rotation |
+| `verify/PUBLISHER_KEY_POLICY.md` | the policy of the keys of the publisher |
+
+The bytes of the anchor stay outside the bundle: they live in the archive
+that the anchor describes and the reader supplies them. The consistency proof
+is recomputed by the reader and is never read from a field of the bundle. A
+bundle that names a format the reader does not know is `BLOCKED`, and a
+consistency proof that cannot be checked is `INDETERMINATE`.
+
+The monitoring record keeps four states apart: a normal append, a log that
+cannot be reached at that moment, a log whose consistency cannot be verified,
+and a detected divergence. A log that cannot be reached is not a log that was
+attacked, and a signature that verifies is not a proof that the log was not
+rewritten. The witness status names the operator of every channel: two
+channels of one operator are not two witnesses.
+
+The registry of the keys of the publisher records the channels on which the
+fingerprints were published, the handover statements of a rotation and the
+revocations. The trust of the publisher stays `NOT_JUDGED`, and the name
+inside a certificate stays a name that the holder of the key wrote.
+
+The third-party reproduction registry still holds no external record. The
+project publishes the tools and the guide and does not write into it.
+
 ## Status vocabulary
 
 `MATCH`, `MISMATCH`, `INDETERMINATE` and `BLOCKED` describe software and evidence

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oceanverify.org/schemas/anchor-bundle.schema.json",
+  "title": "OVC-11A manifest of an offline anchor publication bundle",
+  "description": "The manifest binds every file of the bundle to a digest and names the formats the bundle uses. A verifier that does not know a format it is given must refuse the bundle with BLOCKED or INDETERMINATE; it must not read it with a guess.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "bundle_schema",
+    "bundle_version",
+    "verification_profile_version",
+    "log_api_generation",
+    "entry_format_version",
+    "checkpoint_format_version",
+    "timestamp_mechanism",
+    "anchor",
+    "publisher",
+    "transparency_log",
+    "timestamp_authority",
+    "files"
+  ],
+  "properties": {
+    "bundle_schema": {
+      "const": "OV-ANCHOR-PUBLICATION-BUNDLE-1"
+    },
+    "bundle_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "verification_profile_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "log_api_generation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The generation of the transparency log API the bundle was read with."
+    },
+    "entry_format_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The format of the entry of the transparency log."
+    },
+    "checkpoint_format_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The format of the signed checkpoint of the transparency log."
+    },
+    "timestamp_mechanism": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The mechanism that witnesses the time of the publication."
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["sha256", "size_bytes"],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["public_key_fingerprint", "public_key_sha256", "signature_algorithm", "signature_scope"],
+      "properties": {
+        "identity": {
+          "type": "string",
+          "description": "A name the publisher wrote into its own certificate. It is not an authenticated organisation identity."
+        },
+        "public_key_kind": {
+          "type": "string"
+        },
+        "public_key_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "public_key_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signature_algorithm": {
+          "type": "string"
+        },
+        "signature_scope": {
+          "type": "string"
+        }
+      }
+    },
+    "transparency_log": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name", "base_url", "entry_uuid", "log_id"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "base_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "entry_uuid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16,256}$",
+          "description": "The identifier of the entry in the log. It is a locator, not a trust: the trust comes from recomputing the record digest, the signature, the inclusion proof and the checkpoint."
+        },
+        "entry_url": {
+          "type": "string"
+        },
+        "log_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "integrated_time": {
+          "type": "integer"
+        },
+        "integrated_time_utc": {
+          "type": "string"
+        },
+        "log_public_key_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "timestamp_authority": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name", "timestamp_endpoint"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "timestamp_endpoint": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "certificate_url": {
+          "type": "string"
+        },
+        "root_certificate_url": {
+          "type": "string"
+        },
+        "certificate_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "root_certificate_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "certificate_chain_verified": {
+          "type": "boolean"
+        },
+        "independent_authorities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        },
+        "limitation": {
+          "type": "string"
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha256", "size_bytes"],
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

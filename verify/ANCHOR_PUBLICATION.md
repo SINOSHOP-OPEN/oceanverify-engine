@@ -147,14 +147,119 @@ the signature of the key of the log.
 Exit codes: 0 = MATCH, 2 = MISMATCH, 3 = INDETERMINATE or BLOCKED, 1 = usage
 error.
 
+## The offline proof bundle (OVC-11A)
+
+The publication record is a pointer. A pointer is enough for a reader who has
+the network; it is not enough for a reader who has to keep the evidence. The
+proof bundle holds the whole evidence of one publication, so that a reader
+can check it without the network and without trusting the publisher.
+
+    reports/release/anchor-publication/
+      anchor-digest.json                    the digest and the size of the anchor
+      published-tree-head.json              the state of the log at the publication
+      rekor-entry.json                      the entry of the log, complete
+      inclusion-proof.json                  the Merkle path of the entry
+      checkpoint.txt                        the signed checkpoint of the log
+      checkpoint-public-key                 the public key of the log
+      publisher-certificate.pem             the certificate of the publisher
+      publisher-signature                   the signature over the anchor bytes
+      consistency-proof.json                the proof between the two states
+      timestamp-proof.json                  a time stamp of the anchor
+      publisher-key-timestamp.json          a time stamp of the publisher key
+      timestamp-authority-certificate.pem   the certificate of the authority
+      timestamp-authority-root.pem          the certificate of its issuer
+      bundle-manifest.json                  the digest of every file above
+
+The bytes of the anchor stay outside the bundle. They live in the archive that
+the anchor describes, and the reader supplies them.
+
+    python verify/anchor_bundle.py --bundle reports/release/anchor-publication \
+                                   --anchor /path/to/external-anchor.json
+
+What the bundle is checked for:
+
+- every file agrees with the digest that the manifest gives it;
+- the manifest agrees with `verify/anchor-bundle.schema.json`;
+- the publisher signature covers the bytes of the anchor;
+- the entry of the log commits to the digest of the anchor and carries the
+  publisher signature;
+- the Merkle path of the entry reaches the root of the signed checkpoint;
+- the checkpoint verifies under the key of the log;
+- the signed entry timestamp verifies under the key of the log;
+- the consistency proof is recomputed, and is not read from a field of the
+  bundle;
+- the time stamp verifies under the certificate of the authority, and that
+  certificate is checked against the certificate of its issuer.
+
+A bundle that names a format this verifier does not know is `BLOCKED`. A
+consistency proof that cannot be checked is `INDETERMINATE`, because a signed
+checkpoint on its own does not tell an append only log apart from a log that
+was rewritten.
+
+## The time stamp of a third party (OVC-11A)
+
+A time stamp from an authority outside the publisher and outside the log is a
+witness of time that neither of them can move.
+
+The token of an authority does not carry the certificate that signed it, so
+the certificate and the certificate of its issuer travel with the bundle, and
+the token is checked against them offline. A name and a serial number can be
+written into a certificate by anybody, so the certificate of the authority is
+checked against the signature of its issuer, and the fingerprint of the
+certificate is recorded in the registry of the keys of the publisher.
+
+The bundle of this repository carries the time stamp of one authority. A
+second authority in another management domain is not part of it yet, and the
+manifest says so in `timestamp_authority.limitation`.
+
+## The monitoring of the log (OVC-11B)
+
+The record `reports/release/transparency-monitoring.json` states what was
+observed of the log and when. The states are kept apart:
+
+| State | Meaning |
+|---|---|
+| `NORMAL_APPEND` | the log grew and the earlier state is a prefix of the newer state |
+| `TEMPORARILY_UNAVAILABLE` | the log could not be reached at that moment |
+| `CONSISTENCY_UNVERIFIABLE` | the log was reached but the proof between the states could not be checked |
+| `DIVERGENCE_DETECTED` | the earlier state is not a prefix of the newer state |
+| `BASELINE_RECORDED` | there was no earlier observation to compare with |
+
+A log that cannot be reached is not a log that was attacked. A signature that
+verifies is not a proof that the log was not rewritten.
+
+The witness status names the operator of every channel that was reached. Two
+channels of one operator are not two witnesses, and the status stays
+`NO_INDEPENDENT_WITNESS_AVAILABLE` until an observer outside that operator
+records an observation of its own.
+
+## The continuity of the keys of the publisher (OVC-11A)
+
+The registry `reports/release/publisher-key-registry.json` records the keys
+that signed the publications, the channels on which their fingerprints were
+published, the handover statements of a rotation and the revocations.
+
+The identity of the publisher stays `NOT_JUDGED`. The name inside a
+certificate is a name that the holder of the key wrote, and the registry says
+so in `subject_name_is_authenticated`. The policy is
+`verify/PUBLISHER_KEY_POLICY.md`.
+
 ## Files
 
 | File | Role |
 |---|---|
-| `verify/anchor_publication.py` | the entry point of this check |
-| `verify/transparency_log.py` | the primitives: ECDSA, DER and PEM, the Merkle audit path, the canonical JSON and the signed note |
+| `verify/anchor_publication.py` | the entry point of the online check |
+| `verify/anchor_bundle.py` | the entry point of the offline check of the proof bundle |
+| `verify/bundle_schema.py` | the reader of the schema of the manifest |
+| `verify/transparency_log.py` | the primitives: ECDSA, RSA, DER and PEM, the Merkle audit path, the consistency proof, the RFC 3161 time stamp, the canonical JSON and the signed note |
 | `verify/anchor-publication.schema.json` | the schema of the publication record |
+| `verify/anchor-bundle.schema.json` | the schema of the manifest of the proof bundle |
+| `verify/ANCHOR_PUBLICATION.md` | this guide |
+| `verify/PUBLISHER_KEY_POLICY.md` | the policy of the keys of the publisher |
 | `reports/release/anchor-publication.json` | the publication record of this repository |
 | `reports/release/anchor-publisher-public.pem` | the public key of the publisher, as published |
+| `reports/release/anchor-publication/` | the offline proof bundle of one publication |
+| `reports/release/publisher-key-registry.json` | the registry of the keys of the publisher |
+| `reports/release/transparency-monitoring.json` | the monitoring record of the transparency log |
 
 The tools read no credential and send no credential. They install nothing.

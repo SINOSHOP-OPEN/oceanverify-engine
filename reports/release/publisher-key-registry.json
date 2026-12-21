@@ -1,0 +1,69 @@
+{
+  "keys": [
+    {
+      "algorithm": "ecdsa-p256-sha256",
+      "certificate_file": "reports/release/anchor-publisher-public.pem",
+      "certificate_file_sha256": "3013ea16d3dfa21c213248e25740f4b88dd8052877f8fc8d0d925a31e3a493b1",
+      "certificate_sha256": "80493a2da97015fb957dadfee8c481178df2b748350af73e5ce8240513cf5b26",
+      "channels": [
+        {
+          "kind": "version-control",
+          "locator": "SINOSHOP-OPEN/oceanverify-engine:reports/release/anchor-publisher-public.pem",
+          "management_domain": "publisher",
+          "name": "git-repository",
+          "observed_at": "2026-12-21T08:04:12+00:00",
+          "observed_digest": "3013ea16d3dfa21c213248e25740f4b88dd8052877f8fc8d0d925a31e3a493b1",
+          "operator": "SINOSHOP-OPEN"
+        },
+        {
+          "kind": "transparency-log",
+          "locator": "https://rekor.sigstore.dev/api/v1/log/entries/3f28651b144fe93c65a26edf14baa34edd0c3edd47f64e9a784d7d76445d51f25308e4d85e043c52",
+          "management_domain": "third-party",
+          "name": "sigstore-rekor",
+          "observed_at": "2026-12-21T08:04:12+00:00",
+          "observed_digest": "3013ea16d3dfa21c213248e25740f4b88dd8052877f8fc8d0d925a31e3a493b1",
+          "operator": "sigstore"
+        },
+        {
+          "kind": "third-party-observation",
+          "locator": null,
+          "management_domain": "third-party",
+          "name": "independent-reproducer",
+          "observed_at": null,
+          "observed_digest": null,
+          "operator": null,
+          "status": "PENDING"
+        }
+      ],
+      "first_published_at": "2026-12-21T08:04:12+00:00",
+      "handover_statements": [],
+      "key_id": "ov-publisher-2026-01",
+      "last_observed_at": "2026-12-21T11:32:52+00:00",
+      "public_key_kind": "certificate",
+      "public_key_sha256": "49e55d7292b41a47c517166036b90df3ffd280ef294706f75fe403b1bf590379",
+      "revocation_reason": null,
+      "revoked_at": null,
+      "rotated_from": null,
+      "rotated_to": null,
+      "status": "ACTIVE",
+      "subject_name_in_certificate": "OceanVerify Open Source Publisher",
+      "subject_name_is_authenticated": false
+    }
+  ],
+  "note": "The registry records the keys that signed the publications of this project and the channels on which their fingerprints were published. It does not say that the publisher is trustworthy: a name inside a certificate is a name that somebody wrote, and the status of the identity stays NOT_JUDGED. What the registry does say is which key signed which publication, whether the same key was seen on more than one channel, and whether a channel belongs to the same management domain as the publisher.",
+  "policy": {
+    "fingerprint_channels_required": 2,
+    "handover_rule": "A new key does not become the publisher because it says so. The old key signs a statement that names the new key by its fingerprint, and that statement is published on the same channels as the fingerprints themselves. Without that statement the new key is recorded as a separate key and the publications that were signed with the old key keep their old key.",
+    "independent_trust_domains_required": 2,
+    "rotation_rule": "A key that is rotated keeps its history. The record of the old key stays, gains a handover statement that names the fingerprint of the new key, and the record of the new key names the fingerprint of the old key. A key that is retired is never deleted from the registry.",
+    "revocation_rule": "A key that is believed to be compromised is marked as revoked with the time and the reason. A revocation is not a retraction: the publications that the key signed before the revocation stay valid, because the signature was made at a time when the key was still in use. What a revocation does is say that the key may not sign anything new."
+  },
+  "publisher": {
+    "identity_claim": "SINOSHOP-OPEN / OceanVerify Open Source Publisher",
+    "identity_status": "NOT_JUDGED",
+    "note": "The identity is a claim that the publisher makes about itself. Nothing in this registry confirms that the claim is true, and the verification of a publication never depends on the claim: it depends on the key, the signature and the log."
+  },
+  "publisher_trust": "NOT_JUDGED",
+  "registry_schema": "OV-PUBLISHER-KEY-REGISTRY-1",
+  "trust_verification_status": "NOT_JUDGED"
+}

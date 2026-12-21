@@ -1,0 +1,98 @@
+{
+  "anchor": {
+    "sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
+    "size_bytes": 1210
+  },
+  "bundle_schema": "OV-ANCHOR-PUBLICATION-BUNDLE-1",
+  "bundle_version": "1.0.0",
+  "checkpoint_format_version": "signed-note/v1",
+  "entry_format_version": "hashedrekord/v0.0.1",
+  "files": {
+    "anchor-digest.json": {
+      "sha256": "5bb6433d75c80f77d08e1a97f322e166235fc3b5e10a1ebb14414825f087a14a",
+      "size_bytes": 462
+    },
+    "checkpoint-public-key": {
+      "sha256": "15a308409204edf46ca079cd45c3d8af3e6a87053df05646288bf50163458fae",
+      "size_bytes": 182
+    },
+    "checkpoint.txt": {
+      "sha256": "03f58ed1e8530701cb61763585ca0e82b5fcf59ac71da3795c08189cb7106d5a",
+      "size_bytes": 226
+    },
+    "consistency-proof.json": {
+      "sha256": "83de965a7c884fd019292e9bca67d257be3a4f02e090027c74579cc75b8f72f8",
+      "size_bytes": 2439
+    },
+    "inclusion-proof.json": {
+      "sha256": "11917109f7b7563ffe81ecfa3943c1e43896491f1e1db1abe7a8827d1a8a1d71",
+      "size_bytes": 2410
+    },
+    "published-tree-head.json": {
+      "sha256": "dc4c82185aa9449a99cc50538ec43fec26c7b1a70da998a35f249f54be1952fc",
+      "size_bytes": 726
+    },
+    "publisher-certificate.pem": {
+      "sha256": "111f42ebf9fbede09876704719c131c5dd9c0bcd082598b5ff2763480273cee1",
+      "size_bytes": 722
+    },
+    "publisher-key-timestamp.json": {
+      "sha256": "fc7dc613a3e2b4474c18e38b08777f962b5b531a3da0637abb9072241724a176",
+      "size_bytes": 1781
+    },
+    "publisher-signature": {
+      "sha256": "332282458b15a9265ac485be866c9832dc331f1420714b6f9dc2bfcdfdb871a1",
+      "size_bytes": 98
+    },
+    "rekor-entry.json": {
+      "sha256": "8cf60a3c2b62eb755ee08eda683ac4a5355739ffcca5c3d83542e15882cd6a02",
+      "size_bytes": 4386
+    },
+    "timestamp-authority-certificate.pem": {
+      "sha256": "d19338eba771574cf443c93d2693c3fb51deca77ba7e103acab2f1341e5760bb",
+      "size_bytes": 2310
+    },
+    "timestamp-authority-root.pem": {
+      "sha256": "1863f05c96e2f53a01a80dcdee40dacafe0cd6b6a73b26082cca31fc23a5c835",
+      "size_bytes": 2878
+    },
+    "timestamp-proof.json": {
+      "sha256": "85251eee5844da4fc8c959bc3504e50f9b3739f6b7f67b716665f9bb4798a187",
+      "size_bytes": 1781
+    }
+  },
+  "log_api_generation": "v1",
+  "note": "This bundle is the evidence of one publication. It is read without the network: the digest of every file is checked, the signature of the publisher is checked over the bytes of the anchor, the Merkle path of the entry is checked against the signed checkpoint of the log, and the checkpoint is checked against the key of the log. The bundle states nothing about engineering validity, physical safety, regulatory compliance and states nothing about the trustworthiness of the publisher.",
+  "publisher": {
+    "identity": "OceanVerify Open Source Publisher",
+    "public_key_fingerprint": "80493a2da97015fb957dadfee8c481178df2b748350af73e5ce8240513cf5b26",
+    "public_key_kind": "certificate",
+    "public_key_sha256": "49e55d7292b41a47c517166036b90df3ffd280ef294706f75fe403b1bf590379",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_scope": "anchor-bytes"
+  },
+  "timestamp_authority": {
+    "certificate_chain_verified": true,
+    "certificate_sha256": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc",
+    "certificate_url": "https://freetsa.org/files/tsa.crt",
+    "independent_authorities": 1,
+    "limitation": "The time proof of this bundle is the witness of one time stamp authority. A second authority in another management trust domain is not part of the bundle, so the time proof has one witness and not two.",
+    "name": "freetsa",
+    "note": "The token of the authority is checked against the certificate of the authority and against the certificate of the issuer that signed it.",
+    "root_certificate_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+    "root_certificate_url": "https://freetsa.org/files/cacert.pem",
+    "timestamp_endpoint": "https://freetsa.org/tsr"
+  },
+  "timestamp_mechanism": "rfc3161",
+  "transparency_log": {
+    "base_url": "https://rekor.sigstore.dev",
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries/3f28651b144fe93c65a26edf14baa34edd0c3edd47f64e9a784d7d76445d51f25308e4d85e043c52",
+    "entry_uuid": "3f28651b144fe93c65a26edf14baa34edd0c3edd47f64e9a784d7d76445d51f25308e4d85e043c52",
+    "integrated_time": 1797840252,
+    "integrated_time_utc": "2026-12-21T08:04:12+00:00",
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "log_public_key_sha256": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "name": "sigstore-rekor"
+  },
+  "verification_profile_version": "OV-ANCHOR-VERIFICATION-PROFILE-1"
+}

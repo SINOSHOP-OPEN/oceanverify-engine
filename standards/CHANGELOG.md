@@ -1,5 +1,67 @@
 # Changelog
 
+## OVC-11 - 2026-12-21 (independent reproduction and long term preservation of the transparency log)
+
+- Feature freeze retained: no new analysis algorithm, no new OVE module, no
+  change of the engine release version. This entry adds evidence
+  infrastructure and the tools that read it.
+- The publication record of OVC-10 is a pointer. It is enough for a reader
+  who has the network and it is not enough for a reader who has to keep the
+  evidence. The offline proof bundle `reports/release/anchor-publication/`
+  now holds the whole evidence of one publication: the entry of the log, the
+  Merkle path of that entry, the signed checkpoint of the log, the public key
+  of the log, the certificate and the signature of the publisher, the state of
+  the log at the moment of the publication, a consistency proof between the
+  two states, and time stamps of a third party over the anchor and over the
+  key of the publisher.
+- The bytes of the anchor stay outside the bundle. They live in the archive
+  that the anchor describes, and the reader supplies them. An anchor that is
+  kept inside its own evidence proves nothing.
+- New third-party entry point `verify/anchor_bundle.py`: it reads the bundle
+  and the bytes of the anchor, reaches no network at all, installs nothing
+  and reads no credential. The consistency proof is recomputed and is not
+  read from a field of the bundle. A bundle that names a format this verifier
+  does not know is `BLOCKED`; a consistency proof that cannot be checked is
+  `INDETERMINATE`, because a signed checkpoint on its own does not tell an
+  append only log apart from a log that was rewritten.
+- The token of a time stamp authority does not carry the certificate that
+  signed it. The certificate of the authority and the certificate of its
+  issuer therefore travel with the bundle, and the token is checked against
+  them offline. The primitives gained the RSA path of PKCS#1 v1.5, the
+  elliptic curve path of P-384, the reading of a CMS SignedData and the
+  checking of the signature of an issuer over a certificate.
+- The log is sharded and it publishes its state with CRLF line endings while
+  it signs the note with LF line endings. The parser accepts both and the
+  signature is checked against the form that was signed.
+- New record OV-TRANSPARENCY-MONITORING-1: `reports/release/transparency-monitoring.json`
+  states what was observed of the log and when, and keeps the states apart.
+  A log that cannot be reached is `TEMPORARILY_UNAVAILABLE` and not an
+  attack; a log that is reached but whose consistency proof cannot be checked
+  is `CONSISTENCY_UNVERIFIABLE` and not a healthy log; a log whose earlier
+  state is not a prefix of the newer state is `DIVERGENCE_DETECTED`. The
+  witness status names the operator of every channel that was reached: two
+  channels of one operator are not two witnesses, and the status stays
+  `NO_INDEPENDENT_WITNESS_AVAILABLE` until an observer outside that operator
+  records an observation of its own.
+- New record OV-PUBLISHER-KEY-REGISTRY-1: `reports/release/publisher-key-registry.json`
+  records the keys that signed the publications, the channels on which their
+  fingerprints were published, the handover statements of a rotation and the
+  revocations. The policy is `verify/PUBLISHER_KEY_POLICY.md`. The identity of
+  the publisher stays `NOT_JUDGED`: the name inside a certificate is a name
+  that the holder of the key wrote.
+- New schema `verify/anchor-bundle.schema.json` and the reader
+  `verify/bundle_schema.py` that checks a manifest against it. The reader
+  knows only the part of the schema language the manifest uses, and a schema
+  that uses a keyword it does not know is reported as unsupported instead of
+  being half applied.
+- The manifest of the bundle now names the formats it uses: the generation of
+  the log API, the format of the entry, the format of the checkpoint, the
+  mechanism of the time stamp and the version of the verification profile. A
+  bundle that names a format a verifier does not know is refused.
+- The third-party reproduction registry still holds no external record. The
+  project publishes the tools and the guide and does not write into that
+  registry.
+
 ## OVC-10 — 2026-12-21 (public publication of the external anchor)
 
 - Feature freeze retained: no new analysis algorithm and no new OVE module.

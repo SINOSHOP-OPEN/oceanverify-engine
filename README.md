@@ -500,3 +500,26 @@ to either appears as a gate-source diff.
   signatures of the log agree with each other; it is not an audit opinion, not
   an engineering validity statement, not a safety claim and not an attestation
   that the publisher is trustworthy.
+
+## Independent reproduction and long term preservation
+
+- Guide: [verify/ANCHOR_PUBLICATION.md](verify/ANCHOR_PUBLICATION.md). The
+  proof bundle of one publication is in
+  `reports/release/anchor-publication/`.
+- One command: `python verify/anchor_bundle.py --bundle reports/release/anchor-publication --anchor /path/to/external-anchor.json`.
+- Standard library only: no installation, and no credential is read or sent.
+  The bundle is read without the network.
+- The bytes of the anchor stay outside the bundle. They live in the archive
+  that the anchor describes, and the reader supplies them.
+- The consistency proof is recomputed by the reader and is never read from a
+  field of the bundle. A bundle that names a format the reader does not know
+  is `BLOCKED`; a consistency proof that cannot be checked is `INDETERMINATE`.
+- The monitoring record `reports/release/transparency-monitoring.json` keeps a
+  normal append, a log that cannot be reached, a log whose consistency cannot
+  be verified and a detected divergence apart. The witness status names the
+  operator of every channel, so two channels of one operator are not called
+  two witnesses.
+- The registry `reports/release/publisher-key-registry.json` records the
+  channels of the fingerprints of the keys of the publisher, the handover
+  statements of a rotation and the revocations. The trust of the publisher
+  stays `NOT_JUDGED`.

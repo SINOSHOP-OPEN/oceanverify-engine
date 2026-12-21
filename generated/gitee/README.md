@@ -30,6 +30,18 @@
 | 双语唯一内容源 | docs/i18n/content.yaml |
 | 发布历史 | standards/CHANGELOG.md |
 
+<!-- section:ovc11_evidence -->
+## 第三方独立复现与透明日志长期保存
+
+发布记录只是一个指针。离线证明包保存了一次发布的全部证据，使读者无需网络、也无需信任发布者即可核验：透明日志条目、该条目的 Merkle 路径、签名检查点、日志公钥、发布者证书与签名、发布时刻的日志状态、两个状态之间的一致性证明，以及第三方对锚点与发布者密钥的时间证明。
+- 锚点字节留在包外：它们位于锚点所描述的归档中，由读者提供。
+- 一致性证明由读者重算，而不是读取包内的字段。读者不认识其格式时返回 BLOCKED；一致性无法验证时返回 INDETERMINATE。
+- 监测记录区分四种状态：正常追加、暂时不可获取、一致性无法验证、检测到分叉。取不到日志不等于日志遭到攻击。
+- 见证状态标注每个通道的运营方：同一运营方的两个通道不是两个见证；在该运营方之外的观测者留下自己的观测之前，状态保持 NO_INDEPENDENT_WITNESS_AVAILABLE。
+- 发布者密钥登记表记录指纹的发布渠道、轮换的交接声明与撤销情况。发布者可信度保持 NOT_JUDGED。
+- 第三方复现登记目前仍无外部记录。本项目提供工具与指南，不代填该登记。
+- 指南：verify/ANCHOR_PUBLICATION.md。入口：python verify/anchor_bundle.py --bundle reports/release/anchor-publication --anchor /path/to/external-anchor.json
+
 <!-- section:version_compatibility -->
 ## 版本与兼容性
 

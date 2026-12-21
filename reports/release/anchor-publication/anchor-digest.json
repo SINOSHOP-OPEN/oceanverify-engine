@@ -1,0 +1,11 @@
+{
+  "anchor_schema": "OV-EXTERNAL-ANCHOR-2",
+  "carrier": {
+    "kind": "public-https-object",
+    "name": "paste.rs",
+    "url": "https://paste.rs/53OVT"
+  },
+  "note": "The bytes of the anchor are not part of this bundle. They live in the archive that the anchor describes, and a reader supplies them and checks their digest against this file.",
+  "sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
+  "size_bytes": 1210
+}

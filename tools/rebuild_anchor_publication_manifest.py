@@ -22,13 +22,39 @@ MANIFEST_REL = "verify/anchor-publication-manifest.json"
 
 # The bundle a third party takes. The publisher private key is not in it and
 # never is: the bundle verifies a publication, it does not make one.
+#
+# Since OVC-11 the bundle carries the whole evidence of a publication and not
+# only a pointer to it: the offline proof bundle of the anchor, the registry
+# of the keys of the publisher and the monitoring record of the transparency
+# log. The bytes of the anchor stay outside it, because the anchor describes
+# the archive that holds it.
 BUNDLE_FILES = (
     "verify/anchor_publication.py",
+    "verify/anchor_bundle.py",
+    "verify/bundle_schema.py",
     "verify/transparency_log.py",
     "verify/anchor-publication.schema.json",
+    "verify/anchor-bundle.schema.json",
     "verify/ANCHOR_PUBLICATION.md",
+    "verify/PUBLISHER_KEY_POLICY.md",
     "reports/release/anchor-publication.json",
     "reports/release/anchor-publisher-public.pem",
+    "reports/release/anchor-publication/anchor-digest.json",
+    "reports/release/anchor-publication/bundle-manifest.json",
+    "reports/release/anchor-publication/checkpoint-public-key",
+    "reports/release/anchor-publication/checkpoint.txt",
+    "reports/release/anchor-publication/consistency-proof.json",
+    "reports/release/anchor-publication/inclusion-proof.json",
+    "reports/release/anchor-publication/publisher-certificate.pem",
+    "reports/release/anchor-publication/publisher-key-timestamp.json",
+    "reports/release/anchor-publication/publisher-signature",
+    "reports/release/anchor-publication/published-tree-head.json",
+    "reports/release/anchor-publication/rekor-entry.json",
+    "reports/release/anchor-publication/timestamp-authority-certificate.pem",
+    "reports/release/anchor-publication/timestamp-authority-root.pem",
+    "reports/release/anchor-publication/timestamp-proof.json",
+    "reports/release/publisher-key-registry.json",
+    "reports/release/transparency-monitoring.json",
 )
 
 

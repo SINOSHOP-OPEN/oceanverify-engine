@@ -1,0 +1,41 @@
+{
+  "hashes": [
+    "95c52c900a114c486304eb2d938ac7f7eba8914d921eb0475d8119356ab8a115",
+    "4494c44dfdbb9855f7c794d3ff5d28c93522145076f0fd8dea8affd24fd30f58",
+    "241ed8d5c6201cd4fe49150f39db6807d3b082bc5615676d2a98a23b4089e3bb",
+    "801a82dccae21aebced4ed761e216c60dcd209e58cf32917c6cf61f8dcae05da",
+    "3cc4db14ca76466000fecb35d828f22bf95667f8a28a1c0387c135c98509fcd5",
+    "586f0837744e8ab0b7d37ec864990a038d45e9c6c45722f47ea80b866bf3b18b",
+    "2fc112bdf0ae95fc76c1e18b60de921725986e2a6718379bf9f6144415d992c1",
+    "b48539f3c7a12e69f0e078e5ad59247f316e2d801414fdd294d7adab92ac777e",
+    "2e387bedd624f20ff1f8e8f0b7229156a826d15426811c099b355550e29f0003",
+    "c273c6efef26f497da3c8f3a74adb644b1413805cc8d29cb8483381806a2b006",
+    "8f42e267a1fde6b181c6ccf423f83a5c113c509050572c1e954b382728e7f125",
+    "0114b5df2f8cdc3b5d1556710d79ebcc83fc2ca8d06828d682cd695fdfcecf37",
+    "2257a5a17d8cbbca70f83466ec01e90321f99c25fae547445fb7e8946639787e",
+    "a46d1b1dd211a06d3ff9c15b2a1427ea7cc00c34ff2b70532701cb862be8b0f6",
+    "7973f87a26f507797896fb2e3961be8e2fd45ceefe96cdcf418a2bd9ae0cd945",
+    "45f603a80c4a56946292d1ec859ccf3c25f40e277b65d5c4abfbb9556e4d7102",
+    "9e577e27981897358cf5e802c32ce7ad3a571b7de893f31e77f4acfeb9572b28",
+    "1dc961e65a0360e64f703dfbd6c919a8b0cc85ba08188a9d2436e3a95a41879b",
+    "b3b9e59d10ebfc8a8b03ee5e7d7af7546b41e998ac577b5bc390e677e94bbd40",
+    "4424b20f5a73b47000154a6394b79c9aaf6cac06d2600a6943ec4e022dcf4289",
+    "e4a1a5b156f8ac4c803211d8542b2a3a988dda468161bc4cc6e45213cff3de83",
+    "b2a36c32e2eaa8e7e888a4310dd0ffc58b110414642c72fc8402751a75e730cd",
+    "956082010e877035c8c5c419b1f12a8feec31e70caacb3bc30c6b6e331b43fc8",
+    "a2c0d467b628bf28984f67eb293203e0abc06c41faac08427617c72aa554add6",
+    "db04625dcd0c02d0e1c5aa7d209d74d814e336ff4a43c402d216ae7842ecbe9a",
+    "64a1e984c709ea954b6a4eb724715d62f98ee8bd8fead1d55c212ad905c85da5"
+  ],
+  "note": "The proof of consistency between two tree states is the piece of evidence that tells an append only log apart from a log that was rewritten. It is asked for and it is checked, and when it cannot be checked the state is left open rather than assumed.",
+  "requested": {
+    "first_size": 177776553,
+    "last_size": 179862377
+  },
+  "source": "https://rekor.sigstore.dev/api/v1/log/proof",
+  "status": "VALID",
+  "verification": {
+    "holds": true,
+    "reason": "CONSISTENCY_PROOF_VALID"
+  }
+}

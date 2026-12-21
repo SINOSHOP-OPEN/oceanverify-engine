@@ -71,6 +71,12 @@ jobs:
         run: python tools/verify_anchor_publication_mirror.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Offline anchor publication proof bundle (OVC-11A)
+        run: python tools/verify_anchor_bundle.py
+      - name: Publisher key continuity registry (OVC-11A)
+        run: python tools/verify_publisher_key_registry.py
+      - name: Transparency log monitoring record (OVC-11B)
+        run: python tools/verify_transparency_monitoring.py
       - name: Publication tool manifest integrity
         run: python tools/verify_publication_manifest.py
       - name: Version consistency gate

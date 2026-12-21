@@ -1,0 +1,100 @@
+{
+  "log": {
+    "base_url": "https://rekor.sigstore.dev",
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "name": "sigstore-rekor",
+    "shard_count": 4,
+    "shard_tree_id": "4550998590437189948",
+    "sharded": true
+  },
+  "monitoring_schema": "OV-TRANSPARENCY-MONITORING-1",
+  "note": "The monitoring record of the transparency log that witnesses the publication of the external anchor. It states what was observed and when, and it keeps the states of the log apart: a log that cannot be reached is not a log that was attacked, and a signature that verifies is not a proof that the log was not rewritten.",
+  "observations": [
+    {
+      "checkpoint_root": "ae9fcebcab97431d6a23eeac218fb5f98459aeb0e1749ddb17dc8c0ee80c9e0e",
+      "checkpoint_signature": "VALID",
+      "checkpoint_size": 180060871,
+      "consistency_status": "UNAVAILABLE",
+      "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "note": "There is no earlier observation to compare with yet, so this observation records the baseline.",
+      "observation_status": "BASELINE_RECORDED",
+      "observed_at": "2026-12-21T11:32:12+00:00",
+      "shard_count": 4,
+      "shard_tree_id": "4550998590437189948",
+      "witness_status": "NO_INDEPENDENT_WITNESS_AVAILABLE"
+    },
+    {
+      "checkpoint_root": "57ed15e3ffc03273bebe839ded9eca16b3656f9a9c2e18f5904cda29a367c0a9",
+      "checkpoint_signature": "VALID",
+      "checkpoint_size": 180065788,
+      "consistency_reason": "CONSISTENCY_PROOF_VALID",
+      "consistency_status": "VALID",
+      "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "note": "The log grew and the state that was observed earlier is a prefix of the state that is observed now.",
+      "observation_status": "NORMAL_APPEND",
+      "observed_at": "2026-12-21T11:32:52+00:00",
+      "shard_count": 4,
+      "shard_tree_id": "4550998590437189948",
+      "witness_status": "NO_INDEPENDENT_WITNESS_AVAILABLE"
+    }
+  ],
+  "policy": {
+    "independent_witness_present": false,
+    "independent_witness_required": true,
+    "note": "Every channel that could be reached when this record was written belongs to the operator of the log. Two channels of one operator are not two witnesses, so the record does not call them witnesses and the witness status stays NO_INDEPENDENT_WITNESS_AVAILABLE. A signed checkpoint that verifies says that the log signed a state; it does not say that the log was not rewritten, which is what a witness outside the operator is for.",
+    "observation_owner": "publisher",
+    "states": "A log that cannot be reached is TEMPORARILY_UNAVAILABLE and not an attack. A log that is reached but whose consistency proof cannot be checked is CONSISTENCY_UNVERIFIABLE and not a healthy log. A log whose earlier state is not a prefix of the newer state is DIVERGENCE_DETECTED.",
+    "third_party_observations": "An observer outside the management domain of the operator of the log may add an observation to this record. The publisher does not write into that field and does not remove an observation that is there."
+  },
+  "vocabulary": {
+    "checkpoint_signature": [
+      "VALID",
+      "INVALID",
+      "NOT_CHECKED"
+    ],
+    "consistency_status": [
+      "VALID",
+      "NOT_VERIFIABLE",
+      "UNAVAILABLE",
+      "EMPTY"
+    ],
+    "observation_status": [
+      "NORMAL_APPEND",
+      "TEMPORARILY_UNAVAILABLE",
+      "CONSISTENCY_UNVERIFIABLE",
+      "DIVERGENCE_DETECTED",
+      "BASELINE_RECORDED"
+    ],
+    "witness_status": [
+      "NO_INDEPENDENT_WITNESS_AVAILABLE",
+      "INDEPENDENT_WITNESS_OBSERVED",
+      "SAME_OPERATIONAL_DOMAIN"
+    ]
+  },
+  "witness_channels": [
+    {
+      "independent_of_the_log": false,
+      "kind": "http-api",
+      "name": "rekor-api",
+      "note": "The service that holds the log. It is the source of the observation and not a witness of it.",
+      "operator": "sigstore",
+      "url": "https://rekor.sigstore.dev/api/v1/log"
+    },
+    {
+      "independent_of_the_log": false,
+      "kind": "http-api",
+      "name": "rekor-shard-archive",
+      "note": "The closed shards of the log with their signed tree heads. The same operator serves them, so they do not witness the log they belong to.",
+      "operator": "sigstore",
+      "url": "https://rekor.sigstore.dev/api/v1/log"
+    },
+    {
+      "independent_of_the_log": false,
+      "kind": "tuf-repository",
+      "name": "sigstore-tuf-cdn",
+      "note": "The distribution repository of the operator of the log. The same operator, and therefore not an independent witness.",
+      "operator": "sigstore",
+      "url": "https://tuf-repo-cdn.sigstore.dev/"
+    }
+  ]
+}

@@ -30,6 +30,18 @@ A passing software test is not proof of physical validity, structural safety, re
 | Bilingual single source | docs/i18n/content.yaml |
 | Release history | standards/CHANGELOG.md |
 
+<!-- section:ovc11_evidence -->
+## Independent reproduction and long term preservation of the transparency log
+
+The publication record is a pointer. The offline proof bundle holds the whole evidence of one publication, so that a reader can check it without the network and without trusting the publisher: the entry of the transparency log, the Merkle path of that entry, the signed checkpoint, the public key of the log, the certificate and the signature of the publisher, the state of the log at the moment of the publication, a consistency proof between the two states, and time stamps of a third party over the anchor and over the key of the publisher.
+- The bytes of the anchor stay outside the bundle: they live in the archive that the anchor describes and the reader supplies them.
+- The consistency proof is recomputed by the reader and is never read from a field of the bundle. A bundle that names a format the reader does not know is BLOCKED; a consistency proof that cannot be checked is INDETERMINATE.
+- The monitoring record keeps four states apart: a normal append, a log that cannot be reached, a log whose consistency cannot be verified, and a detected divergence. A log that cannot be reached is not a log that was attacked.
+- The witness status names the operator of every channel: two channels of one operator are not two witnesses, and the status stays NO_INDEPENDENT_WITNESS_AVAILABLE until an observer outside that operator records an observation of its own.
+- The registry of the keys of the publisher records the channels of the fingerprints, the handover statements of a rotation and the revocations. The trust of the publisher stays NOT_JUDGED.
+- The third-party reproduction registry still holds no external record. The project publishes the tools and the guide and does not write into it.
+- Guide: verify/ANCHOR_PUBLICATION.md. Entry point: python verify/anchor_bundle.py --bundle reports/release/anchor-publication --anchor /path/to/external-anchor.json
+
 <!-- section:version_compatibility -->
 ## Version and compatibility
 
