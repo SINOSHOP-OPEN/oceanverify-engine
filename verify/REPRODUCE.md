@@ -10,16 +10,19 @@ account, no token, no access to anything that was not published.
 A successful reproduction states one thing: the digests recomputed from the
 published archive agree with the anchor **you** supplied. It does not state
 that the project is safe, that the engineering is valid, that a third party has
-vouched for it, or that any physical conclusion holds. Those are different
-claims with different evidence, and this tool refuses to make them.
+vouched for it, that the publisher is trustworthy, or that any physical
+conclusion holds. Those are different claims with different evidence, and this
+tool refuses to make them.
 
 | Claim | Covered here |
 |---|---|
 | The published archive is the one the anchor describes | yes, by SHA-256 |
 | The archive's internal digests still recompute to the anchored values | yes |
 | The public checks still pass inside the extracted copy | yes |
+| Which file differs, when something differs | yes, file by file |
 | Engineering validity | no, reported as `NOT_JUDGED` |
 | Third-party identity or audit opinion | no, reported as `NOT_REVIEWED` |
+| Publisher trustworthiness | no, reported as `NOT_JUDGED` |
 
 ## Why an external anchor
 
@@ -34,23 +37,61 @@ to treat it as an anchor at all.
 ## Step 1 — obtain the anchor
 
 The anchor is a single JSON file. Its schema is `verify/anchor.schema.json`.
-It carries ten bindings:
+It carries fourteen bindings, in four groups.
+
+**Source A — the content that is reproduced**
 
 | Field | Meaning |
 |---|---|
 | `source_repository` | `owner/name` the archive was published from |
 | `source_commit` | full 40-hex commit |
 | `source_archive_sha256` | SHA-256 of the archive as you downloaded it |
-| `source_content_tree_sha256` | digest over the sorted (path, file sha256) pairs of the archive content |
-| `release_manifest_sha256` | SHA-256 of the release manifest inside the archive |
+| `source_content_tree_sha256` | content tree digest of the archive |
+
+**Source B — the independent evidence baseline**
+
+| Field | Meaning |
+|---|---|
+| `baseline_repository` | `owner/name` that holds the published records |
+| `baseline_commit` | full 40-hex commit, pinned, never a moving branch |
+| `baseline_content_tree_sha256` | content tree digest of that baseline |
+| `source_tree_manifest_sha256` | SHA-256 of the published per-file tree manifest |
+
+**Published records, read from the baseline tree**
+
+| Field | Meaning |
+|---|---|
+| `release_manifest_sha256` | SHA-256 of the release manifest |
 | `conformance_payload_sha256` | canonical digest of the conformance payload |
 | `replay_report_sha256` | canonical digest of the replay result |
 | `tool_integrity_sha256` | canonical digest of the verification tool manifest |
+
+**Provenance of the statement itself**
+
+| Field | Meaning |
+|---|---|
 | `publisher` | who published this anchor |
 | `published_at` | ISO-8601 publication time |
 
 Every field is required. A missing binding yields `INDETERMINATE`, never a
 partial pass.
+
+### Why two commits and two repositories
+
+The published archive of one commit does not always contain the published
+records: a release may point at a commit whose archive predates those very
+records. Binding both sides in one anchor keeps that case reproducible:
+
+- **Source A** is the content you reproduce — the archive, its commit and its
+  content tree digest.
+- **Source B** is the evidence baseline — a second, pinned commit that carries
+  the records and the per-file tree manifest.
+
+Both commits are full 40-hex identifiers. A short commit, a branch name or a
+moving `main` is refused, because a baseline that can move cannot be
+independently confirmed. When the baseline cannot be obtained or cannot be
+tied to its commit, the result is `INDETERMINATE` — never a silent fallback to
+the directory the tool happens to run in.
 
 ### Why there are two archive digests
 
@@ -63,6 +104,47 @@ The reproduction therefore treats the content tree digest as the binding that
 decides the outcome, and reports the compressed-byte digest for reference. A
 verifier who gets `ARCHIVE_BYTES_DIFFER` but a matching content tree digest
 holds the same published content and still concludes `MATCH`.
+
+## The content tree rule (OV-CONTENT-TREE-1)
+
+The content tree is a list, not a byte string. The rule is fixed so that two
+verifiers compute the same value from the same commit:
+
+1. only regular files count; directories carry no content and are skipped;
+2. symbolic links, hard links and special files are rejected outright — they
+   have no published content semantics;
+3. path components are separated by `/`, `.` components are dropped, `..`
+   components and empty components are rejected (path traversal);
+4. the single top-level directory that every member shares is the archive root
+   and is stripped, so the endpoint-specific root name never enters the digest;
+5. the remaining path is normalized to Unicode NFC;
+6. two members that normalize to the same path are rejected — an exact
+   duplicate is a duplicate path, a differing spelling is a normalization
+   conflict;
+7. the file list is sorted by the UTF-8 bytes of the normalized path;
+8. the digest is SHA-256 over the canonical JSON of that list.
+
+Archive metadata (timestamps, owner, group, permissions, pax headers) is
+ignored entirely: it is not published content.
+
+This is what makes the digest independent of the download endpoint. Two
+endpoints name the archive root differently for the same commit; the root is
+stripped, so both yield the same content tree.
+
+## The per-file tree manifest (OV-TREE-MANIFEST-1)
+
+The published tree manifest lists every regular file of the released tree with
+the SHA-256 of its content. It is bound by the anchor and lives outside the
+archive it describes.
+
+Its purpose is difference localisation. When the content tree does not match,
+the report does not only say that something differs — it names the files:
+
+```json
+"tree_diff": {"added": ["injected.md"], "removed": [], "changed": ["README.md"]}
+```
+
+Its schema is `verify/tree-manifest.schema.json`.
 
 ## Step 2 — run the reproduction
 
@@ -78,26 +160,27 @@ The tool then, in order:
 
 1. fetches the published archive for the anchored commit from the public
    tarball endpoint (no credential is used or needed);
-2. checks the archive content tree digest against your anchor, and reports the
-   compressed-byte digest for reference;
-3. extracts it into a clean directory outside any working tree;
-4. re-runs the public checks inside that extracted copy;
-5. re-computes the published digests from the evidence baseline;
-6. compares each one with your anchor.
+2. computes its content tree digest under OV-CONTENT-TREE-1;
+3. obtains the evidence baseline at the anchored baseline commit;
+4. loads the published per-file tree manifest from the baseline and compares
+   it with the recomputed files, file by file;
+5. extracts the archive into a clean directory outside any working tree;
+6. re-runs the public checks inside that extracted copy;
+7. re-computes the published digests from the baseline tree;
+8. compares each one with your anchor.
 
 ### The evidence baseline
 
-The archive supplies the reproduced code and corpus. The published evidence
-records — the release manifest, the conformance payload, the replay result and
-the verification tool manifest — are read from the **baseline tree**, which
-defaults to the tree this tool runs in.
+The baseline is obtained in one of three ways:
 
-This split matters because a published release may point at a commit whose
-archive predates those very records. Reading the evidence from the baseline
-keeps the reproduction possible for such a release, while the code and corpus
-that are actually re-run still come from the archive.
+| Mode | How | What is enforced |
+|---|---|---|
+| download (default) | fetched from `baseline_repository` at `baseline_commit` | the baseline content tree digest must match the anchor |
+| `--baseline-archive` | a local archive of the baseline commit | the baseline content tree digest must match the anchor |
+| `--baseline` | a directory that is a checkout of the baseline commit | the commit it is checked out at must match the anchor; its content tree is reported, not enforced, because a working tree may carry untracked files |
 
-Use `--baseline <dir>` to point at a different evidence tree.
+A baseline that cannot be obtained or cannot be tied to its commit yields
+`INDETERMINATE`. The tool never falls back to its own directory.
 
 ### The check set follows the archive
 
@@ -130,9 +213,13 @@ $ python verify/reproduce.py --anchor external-anchor.json --json
   "status": "MATCH",
   "engineering_validity": "NOT_JUDGED",
   "trust_verification_status": "NOT_JUDGED",
+  "publisher_trust": "NOT_JUDGED",
   "review_status": "NOT_REVIEWED",
   "bound": {
     "source_commit": {"bound": true},
+    "source_content_tree_sha256": {"bound": true},
+    "baseline_content_tree_sha256": {"bound": true},
+    "source_tree_manifest_sha256": {"bound": true},
     "release_manifest_sha256": {"bound": true},
     "conformance_payload_sha256": {"bound": true},
     "replay_report_sha256": {"bound": true},
@@ -146,6 +233,8 @@ $ python verify/reproduce.py --anchor external-anchor.json --json
 - **Using an anchor from inside the archive.** Refused by design; see above.
 - **Supplying an internal token to widen trust.** The tool never reads a
   credential and never sends one. Public repositories need none.
+- **Following a moving baseline.** The baseline commit is pinned; a branch
+  name or a short commit is refused.
 - **Treating a status as an approval.** `MATCH` is a digest agreement, not an
   endorsement.
 - **Extending the analysis method.** The reproduction re-runs the published

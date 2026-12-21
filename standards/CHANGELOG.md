@@ -1,6 +1,75 @@
 # Changelog
 
+## OVC-09 — 2026-12-21 (third-party reproduction registry, OVC-08 evidence hardening)
+
+- Feature freeze retained: no new analysis algorithm and no new OVE module.
+  The engine release version is unchanged; this entry adds publication-side
+  evidence infrastructure only.
+- Correction to the OVC-08 entry below. The content tree digest as first
+  published was computed over the archive member names, and those names carry
+  the endpoint-specific root directory. Two download endpoints therefore
+  produced two different digests for the same commit, so the claim that the
+  value does not depend on the download endpoint did not hold. The rule is now
+  fixed as OV-CONTENT-TREE-1: path components are separated by a slash, dot
+  components are dropped, traversal and empty components are refused, the
+  single shared top-level directory is stripped as the archive root, the
+  remaining path is normalized to Unicode NFC, two members that normalize to
+  the same path are refused, and the file list is sorted by the UTF-8 bytes of
+  the path before it is hashed. Archive metadata is ignored entirely. Two
+  endpoints of the same commit now yield one digest.
+- New public record OV-TREE-MANIFEST-1: the per-file tree manifest of a
+  published tree, with the SHA-256 of every regular file. It is bound by the
+  external anchor and lives outside the archive it describes. When the
+  recomputed tree does not match, the reproduction names the files that were
+  added, removed or changed instead of only reporting that something differs.
+- The anchor moved to OV-EXTERNAL-ANCHOR-2 with fourteen bindings in two
+  independent sources. Source A describes the reproduced content: the
+  repository, the commit, the archive digest and the content tree digest.
+  Source B describes the evidence baseline: a second repository, a second
+  pinned commit, its content tree digest and the per-file tree manifest. The
+  four published record digests and the publisher identity complete the
+  anchor. Both commits are full 40-hex identifiers; a short commit or a
+  moving branch is refused.
+- The baseline is no longer the directory the tool happens to run in. It is
+  obtained from the anchored baseline commit, and a baseline that cannot be
+  obtained or cannot be tied to its commit yields INDETERMINATE instead of a
+  silent fallback.
+- The report states the publisher trust status separately: a matching digest
+  is not evidence of a trustworthy publisher.
+- New repository-side tools, byte-identical in both applying repositories:
+  `tools/release_git.py`, `tools/verify_source_tree_manifest.py`,
+  `tools/verify_external_anchor.py` (rebuilt for the two-source anchor),
+  `tools/rebuild_reproduce_manifest.py` and
+  `tools/rebuild_publication_manifest.py`. The rebuild tools recompute a whole
+  manifest, so a digest of a file nobody noticed cannot stay stale.
+- The release anchor now also verifies every file the artifact list names,
+  instead of binding the list alone.
+- Negative tests cover content modification, file addition, file removal, path
+  substitution, member reordering, a different archive root name, a different
+  compression variant, duplicate paths, a Unicode normalization conflict, a
+  symbolic link member, path traversal, an absolute path, anchor
+  substitution, a substituted tree manifest, a substituted baseline tree, an
+  unavailable baseline, a baseline that cannot be tied to a commit, and the
+  incomplete anchor cases.
+- OVC-09 adds a third-party reproduction registry in the policy repository:
+  a record structure, a blank template, a fully synthetic worked example, an
+  append-only index and a check that enforces the rules. A record is written
+  by the party that ran the reproduction, so the publishing project cannot
+  submit a third party's conclusion. The status is MATCH, MISMATCH,
+  INDETERMINATE or BLOCKED, never PASS. The verdict fields stay at
+  NOT_JUDGED and NOT_REVIEWED. The environment summary carries no credential,
+  no private host path and no private network detail. The check has a
+  self-test that proves every rule is refused on synthetic records.
+- The published source tree manifest is now part of the release record, and
+  the release manifest carries the content tree digest and the tree manifest
+  digest next to the digests it already carried.
+
 ## OVC-08 — 2026-12-21 (third-party independent reproduction)
+
+- The content tree and anchor statements in this entry are superseded by the
+  OVC-09 entry above, which fixes the content tree rule and moves the anchor
+  to two independent sources. The entry is kept as the record of what was
+  published at that point.
 
 - Feature freeze retained: no new analysis algorithm and no new OVE module.
   The engine release version is unchanged; OVC-08 adds a publication-side

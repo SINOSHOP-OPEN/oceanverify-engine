@@ -65,7 +65,7 @@ OceanVerify 为四种用途分别使用独立的版本标识：引擎发布版�
 <!-- section:third_party_reproduction -->
 ## 第三方独立复现
 
-不持有内部凭证、不依赖内部环境、不接触内部报告的验证方，可独立取得已发布归档、核对来源于归档之外的锚点，并复现公开判定结果。入口：verify/reproduce.py，仅用标准库，无需安装，不读取也不发送任何凭据。指南：verify/REPRODUCE.md。锚点结构：verify/anchor.schema.json，共十项绑定，其中内容树摘要与下载端点及压缩变体无关。复现器包完整性由 tools/verify_reproduce_integrity.py 依据 verify/reproduce-manifest.json 校验，跨仓同一性由 tools/verify_reproduce_mirror.py 校验。判定口径为 MATCH、MISMATCH、INDETERMINATE 与 BLOCKED。MATCH 仅表示重新计算的摘要与验证方提供的锚点一致，不是审查意见，不代表工程有效性，也不构成安全声明。
+不持有内部凭证、不依赖内部环境、不接触内部报告的验证方，可独立取得已发布归档、核对来源于归档之外的锚点，并复现公开判定结果。入口：verify/reproduce.py，仅用标准库，无需安装，不读取也不发送任何凭据。指南：verify/REPRODUCE.md。锚点结构：verify/anchor.schema.json，共十四项绑定，分属两个互相独立的来源：被复现的内容（源仓库、提交、归档摘要与内容树摘要）与固定的证据基线（基线仓库、提交、内容树摘要与逐文件树清单），另加四项已发布记录摘要与发布者标识。内容树摘要按固定规则（OV-CONTENT-TREE-1）计算：路径规范化、剥离端点相关的归档根目录、拒绝链接与路径穿越，因此该值与下载端点及压缩变体无关。已发布的逐文件树清单（OV-TREE-MANIFEST-1）可逐文件定位差异。复现器包完整性由 tools/verify_reproduce_integrity.py 依据 verify/reproduce-manifest.json 校验，跨仓同一性由 tools/verify_reproduce_mirror.py 校验。判定口径为 MATCH、MISMATCH、INDETERMINATE 与 BLOCKED。MATCH 仅表示重新计算的摘要与验证方提供的锚点一致，不是审查意见，不代表工程有效性，也不构成安全声明，更不构成对发布者的可信度背书。
 
 <!-- section:provenance -->
 ## 来源

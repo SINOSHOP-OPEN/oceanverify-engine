@@ -1,0 +1,62 @@
+{
+  "tree_schema": "OV-TREE-MANIFEST-1",
+  "tree_schema_version": "1.0.0",
+  "description": "Per-file manifest of a published tree. It lists every regular file of the tree with the SHA-256 of its content, so a verifier learns WHICH file differs instead of only that the tree differs. The manifest is bound by the external anchor and lives outside the archive it describes.",
+  "required": [
+    "tree_schema",
+    "source_repository",
+    "source_commit",
+    "file_count",
+    "tree_sha256",
+    "files"
+  ],
+  "properties": {
+    "tree_schema": {
+      "type": "string",
+      "const": "OV-TREE-MANIFEST-1"
+    },
+    "source_repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      "description": "owner/name of the repository the tree was taken from."
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full 40-hex commit the tree belongs to."
+    },
+    "file_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of regular files in the tree. It must equal the length of the files array."
+    },
+    "tree_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "OV-CONTENT-TREE-1 digest of the tree: SHA-256 over the canonical JSON of the files array. It is recomputed from the files array, never trusted as stated."
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Normalized relative path, Unicode NFC, separated by '/', sorted by its UTF-8 bytes."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the file content."
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "The complete file list of the tree."
+    }
+  },
+  "additionalProperties": false,
+  "boundary": "A content inventory, not a verdict. It says which files a published tree contains and what they hash to. It carries no engineering, safety or validity statement."
+}

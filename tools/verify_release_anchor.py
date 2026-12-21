@@ -124,6 +124,19 @@ def main():
                 continue
             if anchor.get(key) != value:
                 problems.append("anchor field stale: " + key)
+    # The artifact list names the files of the release and their digests. The
+    # anchor binds the list, so the list is only meaningful when every file it
+    # names still hashes to the published value.
+    artifacts = common.load_json(ARTIFACT_REL)
+    if artifacts is None:
+        problems.append("artifact list missing")
+    else:
+        for rel, want in sorted(artifacts.get("files", {}).items()):
+            actual = common.file_digest(rel)
+            if actual is None:
+                problems.append("artifact file missing: " + rel)
+            elif actual != want:
+                problems.append("artifact file digest mismatch: " + rel)
     for p in problems:
         print("  FAIL:", p)
     if problems:

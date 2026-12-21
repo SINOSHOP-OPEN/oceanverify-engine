@@ -1,14 +1,13 @@
 {
-  "manifest_version": "1.0.0",
-  "reproduce_schema": "OV-THIRD-PARTY-REPRODUCE-1",
+  "anchor_schema": "verify/anchor.schema.json",
+  "boundary": "Software and evidence layer only. A MATCH states that the digests recomputed from the published archive agree with the verifier-supplied anchor. It is not an audit opinion, not an engineering validity statement, not a safety claim and not a third-party identity attestation.",
   "description": "Integrity record for the third-party reproduction entry point. The reproduce tool is deliberately NOT part of standards/verification-tool-manifest.json: it must be distributable on its own, without the internal tool chain, so a third party can run it against a published archive without holding any internal credential.",
   "entry_point": "verify/reproduce.py",
-  "guide": "verify/REPRODUCE.md",
-  "anchor_schema": "verify/anchor.schema.json",
   "entry_points": {
-    "verify/reproduce.py": "d9f0376816e4d0b4478317ab250bc9ad2999407a6409e9894336817be44e5e55",
-    "verify/anchor.schema.json": "e8c941c2884ac6ecd7cc5008da8c16cb5cc94fd7725c6ffce95eaf40eb281abb",
-    "verify/REPRODUCE.md": "2d004d513d9481a171e03ce8833a29a4c4171ef37162fe1f183f367d0c76f309"
+    "verify/REPRODUCE.md": "9e65bc76177f42b2d0fcc98cf32beb521693aad4660cb88d67249bd00351cf83",
+    "verify/anchor.schema.json": "27c4c4d20127e97133ef118cd80cd5f5d318aeae0d693fd6df35cac2337cd0cf",
+    "verify/reproduce.py": "5e1789ae53604f92054cafb51558769a07749a6a1bf321d15f0ff044c3561848",
+    "verify/tree-manifest.schema.json": "12cbc18fe85c95e913cfeeb11618cab5236c1399ac0d3acb0d4dca55c71190ce"
   },
   "guarantees": [
     "standard library only; no package installation is required",
@@ -17,5 +16,7 @@
     "reports MATCH / MISMATCH / INDETERMINATE / BLOCKED and never PASS",
     "never claims engineering validity, third-party identity or safety"
   ],
-  "boundary": "Software and evidence layer only. A MATCH states that the digests recomputed from the published archive agree with the verifier-supplied anchor. It is not an audit opinion, not an engineering validity statement, not a safety claim and not a third-party identity attestation."
+  "guide": "verify/REPRODUCE.md",
+  "manifest_version": "1.0.0",
+  "reproduce_schema": "OV-THIRD-PARTY-REPRODUCE-1"
 }

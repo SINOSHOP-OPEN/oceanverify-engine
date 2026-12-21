@@ -1,0 +1,91 @@
+# -*- coding: utf-8 -*-
+"""Rebuild docs/i18n/publication-tool-manifest.json from the current files.
+
+The publication manifest publishes the digest of every file that takes part in
+the bilingual publication and in the release anchor. Updating only the entries
+that were noticed leaves stale digests behind, and the manifest check then
+reports a mismatch for a file nobody touched. This tool recomputes the whole
+file, so a rebuilt manifest always describes the tree it was built from.
+
+Usage: python tools/rebuild_publication_manifest.py [--check]
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+MANIFEST_REL = "docs/i18n/publication-tool-manifest.json"
+
+# Every file that takes part in the publication and in the release anchor.
+# The list is explicit, so a new file has to be added on purpose.
+PUBLISHED_FILES = (
+    "docs/i18n/content.yaml",
+    "docs/i18n/protected-facts.json",
+    "docs/i18n/terminology.json",
+    "generated/gitee/README.md",
+    "generated/github/README.md",
+    "reports/release/decision-structure.json",
+    "reports/release/source-tree-manifest.json",
+    "tools/i18n_common.py",
+    "tools/render_readme.py",
+    "tools/release_git.py",
+    "tools/rebuild_publication_manifest.py",
+    "tools/rebuild_reproduce_manifest.py",
+    "tools/verify_anchor_mirror.py",
+    "tools/verify_decision_structure.py",
+    "tools/verify_external_anchor.py",
+    "tools/verify_locale.py",
+    "tools/verify_protected_facts.py",
+    "tools/verify_publication.py",
+    "tools/verify_publication_manifest.py",
+    "tools/verify_release_anchor.py",
+    "tools/verify_remote_readme.py",
+    "tools/verify_reproduce_integrity.py",
+    "tools/verify_reproduce_mirror.py",
+    "tools/verify_source_tree_manifest.py",
+    "tools/verify_translation.py",
+    "verify/REPRODUCE.md",
+    "verify/anchor.schema.json",
+    "verify/reproduce-manifest.json",
+    "verify/reproduce.py",
+    "verify/tree-manifest.schema.json",
+)
+
+
+def sha(rel: str) -> str:
+    return hashlib.sha256((BASE / rel).read_bytes()).hexdigest()
+
+
+def build() -> dict:
+    current = json.loads((BASE / MANIFEST_REL).read_text(encoding="utf-8"))
+    body = {k: v for k, v in current.items() if k != "canonical_sha256"}
+    body["files"] = {rel: sha(rel) for rel in PUBLISHED_FILES}
+    canon = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    body["canonical_sha256"] = hashlib.sha256(canon.encode("utf-8")).hexdigest()
+    return body
+
+
+def main() -> int:
+    check = "--check" in sys.argv[1:]
+    manifest = build()
+    rendered = json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    path = BASE / MANIFEST_REL
+    if check:
+        if path.read_text(encoding="utf-8") != rendered:
+            print("PUBLICATION_MANIFEST=STALE")
+            return 2
+        print("PUBLICATION_MANIFEST=OK")
+        print("PUBLISHED_FILES=%d" % len(manifest["files"]))
+        return 0
+    path.write_text(rendered, encoding="utf-8")
+    print("PUBLICATION_MANIFEST_WRITTEN=" + MANIFEST_REL)
+    print("CANONICAL_SHA256=" + manifest["canonical_sha256"])
+    print("PUBLISHED_FILES=%d" % len(manifest["files"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

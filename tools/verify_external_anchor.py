@@ -1,99 +1,216 @@
 # -*- coding: utf-8 -*-
-"""OVC-07 R07-01/R07-02: external anchor independence verification.
+"""OVC-08: external release anchor (OV-EXTERNAL-ANCHOR-2).
 
-A release anchor that lives INSIDE the archive it describes is self-declared:
-a single editor can rewrite the anchor and the manifest together. This tool
-accepts an anchor supplied by the verifier from OUTSIDE the archive and checks
-it against the archive's actual files. It never promotes a declaration into a
-trusted anchor by itself.
+Two independent sources are bound in one anchor:
 
-Required bindings (R07-02). Missing any one => NOT a complete MATCH:
-  source_repository, source_commit (40-hex), source_archive_sha256,
-  release_manifest_sha256, conformance_payload_sha256, replay_report_sha256,
-  tool_integrity_sha256, publisher, published_at (ISO-8601 time proof).
+  Source A - the reproduced content
+    the published archive of one pinned commit;
+  Source B - the evidence baseline
+    a second, pinned commit that carries the published records and the
+    per-file tree manifest.
 
-Statuses: MATCH / MISMATCH / INDETERMINATE / BLOCKED. No PASS.
-Software/evidence layer only.
+Both commits are full 40-hex identifiers and never follow a moving branch, so
+a verifier can obtain both sides independently and confirm that the baseline
+is the published one rather than a local working tree. An anchor that lives
+inside the archive it describes is self-declared and is never accepted as a
+trusted anchor, so the anchor is meant to be published outside that archive.
 
-Usage:
-  python tools/verify_external_anchor.py --anchor /path/to/external-anchor.json
-  python tools/verify_external_anchor.py --anchor FILE --json
+Modes:
+  python tools/verify_external_anchor.py --generate \
+      --source-commit <sha> --baseline-commit <sha> \
+      --publisher "<name>" --published-at "<iso8601>" [--out <path>]
+  python tools/verify_external_anchor.py --anchor <file> [--json]
+
+Status: MATCH / MISMATCH / INDETERMINATE / BLOCKED. Never PASS.
+Software and evidence layer only.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import i18n_common as common  # noqa: E402
+import release_git  # noqa: E402
+
+ANCHOR_SCHEMA = "OV-EXTERNAL-ANCHOR-2"
+DEFAULT_REPOSITORY = "SINOSHOP-OPEN/oceanverify-engine"
 
 REQUIRED = (
     "source_repository", "source_commit", "source_archive_sha256",
+    "source_content_tree_sha256",
+    "baseline_repository", "baseline_commit", "baseline_content_tree_sha256",
+    "source_tree_manifest_sha256",
     "release_manifest_sha256", "conformance_payload_sha256",
     "replay_report_sha256", "tool_integrity_sha256",
     "publisher", "published_at",
 )
+
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 COMMIT40 = re.compile(r"^[0-9a-f]{40}$")
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
-ARCHIVE_REL = "reports/release/artifact-sha256.json"  # binds the archive file list
+
 MANIFEST_REL = "reports/release/release-manifest.json"
 PAYLOAD_REL = "reports/release/conformance-payload.json"
 REPLAY_REL = "reports/release/replay-result.json"
 TOOL_MANIFEST_REL = "standards/verification-tool-manifest.json"
-PUB_MANIFEST_REL = "docs/i18n/publication-tool-manifest.json"
+TREE_MANIFEST_REL = "reports/release/source-tree-manifest.json"
 
 
-def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def canonical_digest(obj, excluded=()):
+    body = {k: v for k, v in obj.items() if k not in excluded}
+    canon = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 
-def _canon_excluding(rel: str, excluded: tuple[str, ...]) -> str | None:
-    obj = common.load_json(rel)
+def _sha_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _json_at(commit: str, rel: str):
+    blob = release_git.show_bytes(commit, rel)
+    if blob is None:
+        return None
+    try:
+        return json.loads(blob.decode("utf-8"))
+    except Exception:  # noqa: BLE001 - reported by the caller
+        return None
+
+
+def _canonical_at(commit: str, rel: str, excluded) -> str | None:
+    obj = _json_at(commit, rel)
     if obj is None:
         return None
-    return common.digest_obj(obj, excluded)
+    return canonical_digest(obj, excluded)
 
 
-def _inside_archive(anchor_path: Path) -> bool:
-    """True if the anchor file is inside the archive tree being verified."""
+def _raw_at(commit: str, rel: str) -> str | None:
+    blob = release_git.show_bytes(commit, rel)
+    if blob is None:
+        return None
+    return _sha_bytes(blob)
+
+
+def compute_bindings(source_commit: str, baseline_commit: str) -> tuple:
+    """Compute every digest the anchor binds, from the git objects."""
+    values = {}
+    missing = []
+
+    source_tree = release_git.content_tree_at(source_commit)
+    if source_tree is None:
+        missing.append("source_content_tree_sha256")
+    else:
+        values["source_content_tree_sha256"] = source_tree["tree_sha256"]
+
+    baseline_tree = release_git.content_tree_at(baseline_commit)
+    if baseline_tree is None:
+        missing.append("baseline_content_tree_sha256")
+    else:
+        values["baseline_content_tree_sha256"] = baseline_tree["tree_sha256"]
+
+    manifest = _json_at(baseline_commit, MANIFEST_REL)
+    if manifest is None:
+        missing.append("release_manifest_sha256")
+    else:
+        values["source_archive_sha256"] = manifest.get("archive_sha256")
+        values["release_manifest_sha256"] = _raw_at(baseline_commit, MANIFEST_REL)
+
+    tree_manifest_sha = _raw_at(baseline_commit, TREE_MANIFEST_REL)
+    if tree_manifest_sha is None:
+        missing.append("source_tree_manifest_sha256")
+    else:
+        values["source_tree_manifest_sha256"] = tree_manifest_sha
+
+    payload = _canonical_at(baseline_commit, PAYLOAD_REL, ("conformance_payload_sha256",))
+    if payload is None:
+        missing.append("conformance_payload_sha256")
+    else:
+        values["conformance_payload_sha256"] = payload
+
+    replay = _canonical_at(baseline_commit, REPLAY_REL, ("checked_at",))
+    if replay is None:
+        missing.append("replay_report_sha256")
+    else:
+        values["replay_report_sha256"] = replay
+
+    tool = _canonical_at(baseline_commit, TOOL_MANIFEST_REL,
+                         ("canonical_sha256", "release_commit", "repositories"))
+    if tool is None:
+        missing.append("tool_integrity_sha256")
+    else:
+        values["tool_integrity_sha256"] = tool
+
+    return values, missing
+
+
+def generate(source_commit: str, baseline_commit: str, source_repository: str,
+             baseline_repository: str, publisher: str, published_at: str,
+             out: Path) -> int:
+    if not release_git.commit_exists(source_commit):
+        print("EXTERNAL_ANCHOR=INDETERMINATE")
+        print("SOURCE_COMMIT_NOT_AVAILABLE:" + str(source_commit))
+        return 3
+    if not release_git.commit_exists(baseline_commit):
+        print("EXTERNAL_ANCHOR=INDETERMINATE")
+        print("BASELINE_COMMIT_NOT_AVAILABLE:" + str(baseline_commit))
+        return 3
+    values, missing = compute_bindings(source_commit, baseline_commit)
+    if missing:
+        print("EXTERNAL_ANCHOR=INDETERMINATE")
+        print("BINDINGS_NOT_COMPUTABLE:" + ",".join(missing))
+        return 3
+    anchor = {
+        "anchor_schema": ANCHOR_SCHEMA,
+        "source_repository": source_repository,
+        "source_commit": str(source_commit),
+        "baseline_repository": baseline_repository,
+        "baseline_commit": str(baseline_commit),
+        "publisher": publisher,
+        "published_at": published_at,
+    }
+    anchor.update(values)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8") as fh:
+        fh.write(json.dumps(anchor, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+    print("EXTERNAL_ANCHOR_WRITTEN=" + str(out))
+    print("SOURCE_CONTENT_TREE=" + str(anchor.get("source_content_tree_sha256")))
+    print("BASELINE_CONTENT_TREE=" + str(anchor.get("baseline_content_tree_sha256")))
+    return 0
+
+
+def _inside_repository(anchor_path: Path) -> bool:
+    """True if the anchor file sits inside the tree it describes."""
     try:
-        anchor_path.resolve().relative_to(ROOT.resolve())
+        anchor_path.resolve().relative_to(release_git.BASE.resolve())
         return True
     except ValueError:
         return False
 
 
-def _archive_digest_from_manifest() -> str | None:
-    """Recompute the archive digest from release-manifest's own archive_sha256."""
-    m = common.load_json(MANIFEST_REL)
-    if not m:
-        return None
-    val = m.get("archive_sha256")
-    return val if isinstance(val, str) and HEX64.match(val) else None
-
-
 def verify(anchor_path: Path) -> dict:
     result = {
-        "verification_type": "EXTERNAL_ANCHOR_INDEPENDENCE",
+        "verification_type": "EXTERNAL_ANCHOR_BINDING",
+        "anchor_schema_expected": ANCHOR_SCHEMA,
         "status": "BLOCKED",
         "checks": {},
         "missing": [],
         "findings": [],
         "review_status": "NOT_REVIEWED",
         "engineering_validity": "NOT_JUDGED",
-        "note": "Software/evidence-layer binding only; not a third-party audit opinion.",
+        "note": ("Software and evidence layer only. The publisher identity is "
+                 "recorded, never verified: a matching digest is not evidence "
+                 "of a trustworthy publisher."),
     }
-    # R07-01: the anchor must originate outside the verified archive.
-    if _inside_archive(anchor_path):
-        result["findings"].append("ANCHOR_INSIDE_VERIFIED_ARCHIVE:self_declared_not_external")
+    # An anchor inside the tree it describes is self-declared: a single editor
+    # can rewrite the anchor and the records together. It proves nothing about
+    # independence and is therefore refused.
+    if _inside_repository(anchor_path):
+        result["findings"].append(
+            "ANCHOR_INSIDE_VERIFIED_ARCHIVE:self_declared_not_external")
         result["checks"]["external_origin"] = False
         result["status"] = "BLOCKED"
         return result
@@ -113,7 +230,10 @@ def verify(anchor_path: Path) -> dict:
         result["status"] = "INDETERMINATE"
         return result
 
-    # R07-02: field completeness. Missing any binding => never complete MATCH.
+    schema = str(anchor.get("anchor_schema", ""))
+    if schema and schema != ANCHOR_SCHEMA:
+        result["findings"].append("ANCHOR_SCHEMA_UNEXPECTED:" + schema)
+
     missing = [k for k in REQUIRED if not anchor.get(k)]
     result["missing"] = missing
     if missing:
@@ -123,17 +243,19 @@ def verify(anchor_path: Path) -> dict:
         return result
     result["checks"]["field_completeness"] = True
 
-    # Identity / format validation of the publisher and time proof.
     fmt_ok = True
-    if not REPO_RE.match(str(anchor["source_repository"])):
-        fmt_ok = False
-        result["findings"].append("INVALID_SOURCE_REPOSITORY")
-    if not COMMIT40.match(str(anchor["source_commit"])):
-        fmt_ok = False
-        result["findings"].append("INVALID_SOURCE_COMMIT")
-    for key in ("source_archive_sha256", "release_manifest_sha256",
-                "conformance_payload_sha256", "replay_report_sha256",
-                "tool_integrity_sha256"):
+    for key in ("source_repository", "baseline_repository"):
+        if not REPO_RE.match(str(anchor[key])):
+            fmt_ok = False
+            result["findings"].append("INVALID_REPOSITORY:" + key)
+    for key in ("source_commit", "baseline_commit"):
+        if not COMMIT40.match(str(anchor[key])):
+            fmt_ok = False
+            result["findings"].append("INVALID_COMMIT:" + key)
+    for key in ("source_archive_sha256", "source_content_tree_sha256",
+                "baseline_content_tree_sha256", "source_tree_manifest_sha256",
+                "release_manifest_sha256", "conformance_payload_sha256",
+                "replay_report_sha256", "tool_integrity_sha256"):
         if not HEX64.match(str(anchor[key])):
             fmt_ok = False
             result["findings"].append("INVALID_DIGEST:" + key)
@@ -150,18 +272,29 @@ def verify(anchor_path: Path) -> dict:
         result["status"] = "INDETERMINATE"
         return result
 
-    # Recompute each binding against the archive's actual files.
-    checks = {
-        "source_repository": str(anchor["source_repository"]) == common.load_json(MANIFEST_REL).get("repository") if common.load_json(MANIFEST_REL) else False,
-        "source_commit": (common.load_json(MANIFEST_REL) or {}).get("release_commit") == str(anchor["source_commit"]),
-        "source_archive_sha256": _archive_digest_from_manifest() == str(anchor["source_archive_sha256"]),
-        "release_manifest_sha256": _sha(ROOT / MANIFEST_REL) == str(anchor["release_manifest_sha256"]),
-        "conformance_payload_sha256": (_canon_excluding(PAYLOAD_REL, ("conformance_payload_sha256",)) or "") == str(anchor["conformance_payload_sha256"]),
-        "replay_report_sha256": _canon_excluding(REPLAY_REL, ("checked_at",)) == str(anchor["replay_report_sha256"]),
-        "tool_integrity_sha256": (_canon_excluding(TOOL_MANIFEST_REL, ("canonical_sha256", "release_commit", "repositories")) or "") == str(anchor["tool_integrity_sha256"]),
-    }
-    result["checks"].update(checks)
-    mismatched = [k for k, v in checks.items() if not v]
+    source_commit = str(anchor["source_commit"])
+    baseline_commit = str(anchor["baseline_commit"])
+    for commit, label in ((source_commit, "SOURCE"), (baseline_commit, "BASELINE")):
+        if not release_git.commit_exists(commit):
+            result["findings"].append(label + "_COMMIT_NOT_AVAILABLE")
+            result["status"] = "INDETERMINATE"
+            return result
+
+    values, missing_digests = compute_bindings(source_commit, baseline_commit)
+    if missing_digests:
+        result["findings"].append("BINDINGS_NOT_COMPUTABLE:" + ",".join(missing_digests))
+        result["status"] = "INDETERMINATE"
+        return result
+
+    mismatched = []
+    for key in ("source_archive_sha256", "source_content_tree_sha256",
+                "baseline_content_tree_sha256", "source_tree_manifest_sha256",
+                "release_manifest_sha256", "conformance_payload_sha256",
+                "replay_report_sha256", "tool_integrity_sha256"):
+        bound = str(anchor[key]) == str(values.get(key))
+        result["checks"][key] = bound
+        if not bound:
+            mismatched.append(key)
     if mismatched:
         result["findings"].append("DIGEST_MISMATCH:" + ",".join(mismatched))
         result["status"] = "MISMATCH"
@@ -171,18 +304,44 @@ def verify(anchor_path: Path) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--anchor", required=True, help="external anchor JSON path (outside the archive)")
-    ap.add_argument("--json", action="store_true", help="emit full JSON report")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser(
+        description="Generate or verify the external release anchor.")
+    parser.add_argument("--anchor", help="external anchor JSON path")
+    parser.add_argument("--generate", action="store_true",
+                        help="write an external anchor for publication")
+    parser.add_argument("--source-commit", help="pinned commit of the published archive")
+    parser.add_argument("--baseline-commit", help="pinned commit of the evidence baseline")
+    parser.add_argument("--source-repository", default=DEFAULT_REPOSITORY)
+    parser.add_argument("--baseline-repository", default=DEFAULT_REPOSITORY)
+    parser.add_argument("--publisher", default="")
+    parser.add_argument("--published-at", default="")
+    parser.add_argument("--out", help="output path for --generate")
+    parser.add_argument("--json", action="store_true", help="emit the full JSON report")
+    args = parser.parse_args()
+
+    if args.generate:
+        if not args.source_commit or not args.baseline_commit:
+            print("EXTERNAL_ANCHOR=INDETERMINATE")
+            print("SOURCE_AND_BASELINE_COMMIT_REQUIRED")
+            return 3
+        published_at = args.published_at or datetime.now(timezone.utc).isoformat()
+        out = Path(args.out) if args.out else (release_git.BASE / "reports" / "release" /
+                                               "external-anchor.json")
+        return generate(args.source_commit, args.baseline_commit,
+                        args.source_repository, args.baseline_repository,
+                        args.publisher or "SINOSHOP-OPEN", published_at, out)
+
+    if not args.anchor:
+        print("EXTERNAL_ANCHOR=INDETERMINATE")
+        print("ANCHOR_REQUIRED")
+        return 3
     report = verify(Path(args.anchor))
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
         print("EXTERNAL_ANCHOR_STATUS=" + report["status"])
-        if report["findings"]:
-            print("FINDINGS=" + ";".join(report["findings"]))
-    # MATCH => 0; MISMATCH => 2; INDETERMINATE/BLOCKED => 3 (insufficient/blocked)
+        for finding in report["findings"]:
+            print("FINDING=" + finding)
     return {"MATCH": 0, "MISMATCH": 2, "INDETERMINATE": 3, "BLOCKED": 3}[report["status"]]
 
 
