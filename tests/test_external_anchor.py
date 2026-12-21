@@ -41,6 +41,26 @@ def _git(args) -> bytes:
     return proc.stdout
 
 
+def _has_git_objects() -> bool:
+    """True when the published objects are reachable from this checkout."""
+    try:
+        proc = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+                              capture_output=True, timeout=60)
+    except Exception:  # noqa: BLE001 - git may be absent
+        return False
+    return proc.returncode == 0
+
+
+# An extracted archive carries no repository history. The bindings are then
+# not recomputable, and the cases below are reported as skipped rather than
+# as a pass. The behaviour without the objects is checked separately and runs
+# in every environment.
+HAS_GIT_OBJECTS = _has_git_objects()
+requires_git = pytest.mark.skipif(
+    not HAS_GIT_OBJECTS,
+    reason="the published objects are only reachable in a checkout")
+
+
 def _tree_digest(commit: str) -> str:
     """The content tree digest of a commit, computed independently."""
     blob = _git(["archive", "--format=tar", commit])
@@ -100,6 +120,7 @@ def _run(tmp_path: Path, anchor: dict) -> dict:
     return vea.verify(p)
 
 
+@requires_git
 def test_positive_match(tmp_path):
     r = _run(tmp_path, _anchor())
     assert r["status"] == "MATCH", r["findings"]
@@ -108,6 +129,7 @@ def test_positive_match(tmp_path):
     assert "outcome" not in r
 
 
+@requires_git
 def test_missing_any_binding_never_match(tmp_path):
     for key in vea.REQUIRED:
         a = _anchor()
@@ -117,6 +139,7 @@ def test_missing_any_binding_never_match(tmp_path):
         assert key in r["missing"], key
 
 
+@requires_git
 def test_anchor_inside_archive_is_blocked(tmp_path):
     inside = ROOT / "reports" / "release" / "_tmp_anchor_inside.json"
     inside.write_text(json.dumps(_anchor()), encoding="utf-8")
@@ -128,6 +151,7 @@ def test_anchor_inside_archive_is_blocked(tmp_path):
         inside.unlink()
 
 
+@requires_git
 def test_anchor_substitution_detected(tmp_path):
     a = _anchor()
     a["release_manifest_sha256"] = "0" * 64
@@ -136,6 +160,7 @@ def test_anchor_substitution_detected(tmp_path):
     assert any("release_manifest_sha256" in f for f in r["findings"])
 
 
+@requires_git
 def test_archive_substitution_detected(tmp_path):
     """A commit this repository does not hold cannot be recomputed."""
     a = _anchor()
@@ -145,6 +170,7 @@ def test_archive_substitution_detected(tmp_path):
     assert any("SOURCE_COMMIT_NOT_AVAILABLE" in f for f in r["findings"])
 
 
+@requires_git
 def test_baseline_commit_substitution_detected(tmp_path):
     a = _anchor()
     a["baseline_commit"] = "e" * 40
@@ -153,6 +179,7 @@ def test_baseline_commit_substitution_detected(tmp_path):
     assert any("BASELINE_COMMIT_NOT_AVAILABLE" in f for f in r["findings"])
 
 
+@requires_git
 def test_baseline_tree_substitution_detected(tmp_path):
     a = _anchor()
     a["baseline_content_tree_sha256"] = "1" * 64
@@ -161,6 +188,7 @@ def test_baseline_tree_substitution_detected(tmp_path):
     assert any("baseline_content_tree_sha256" in f for f in r["findings"])
 
 
+@requires_git
 def test_tree_manifest_substitution_detected(tmp_path):
     a = _anchor()
     a["source_tree_manifest_sha256"] = "2" * 64
@@ -169,6 +197,7 @@ def test_tree_manifest_substitution_detected(tmp_path):
     assert any("source_tree_manifest_sha256" in f for f in r["findings"])
 
 
+@requires_git
 def test_publisher_identity_forgery_detected(tmp_path):
     a = _anchor()
     a["publisher"] = "  "
@@ -177,6 +206,7 @@ def test_publisher_identity_forgery_detected(tmp_path):
     assert any("EMPTY_PUBLISHER" in f for f in r["findings"])
 
 
+@requires_git
 def test_time_proof_forgery_detected(tmp_path):
     a = _anchor()
     a["published_at"] = "not-a-timestamp"
@@ -185,6 +215,7 @@ def test_time_proof_forgery_detected(tmp_path):
     assert any("INVALID_PUBLISHED_AT" in f for f in r["findings"])
 
 
+@requires_git
 def test_short_baseline_commit_detected(tmp_path):
     a = _anchor()
     a["baseline_commit"] = "abc1234"
@@ -197,3 +228,32 @@ def test_verification_class_boundary():
     src = (ROOT / "oceanverify" / "signatures" / "verifier.py").read_text(encoding="utf-8")
     assert "MAC_VERIFIED" in src
     assert "SIGNATURE_VERIFIED" in src
+
+
+def test_without_the_published_objects_the_result_is_indeterminate(tmp_path):
+    """Without the published objects nothing can be recomputed.
+
+    This case runs in every environment, including an extracted archive that
+    carries no repository history. The result is INDETERMINATE, never a
+    match and never a failure dressed up as a pass.
+    """
+    anchor = {
+        "anchor_schema": vea.ANCHOR_SCHEMA,
+        "source_repository": "SINOSHOP-OPEN/oceanverify-engine",
+        "source_commit": "0" * 40,
+        "source_archive_sha256": "0" * 64,
+        "source_content_tree_sha256": "0" * 64,
+        "baseline_repository": "SINOSHOP-OPEN/oceanverify-engine",
+        "baseline_commit": "1" * 40,
+        "baseline_content_tree_sha256": "0" * 64,
+        "source_tree_manifest_sha256": "0" * 64,
+        "release_manifest_sha256": "0" * 64,
+        "conformance_payload_sha256": "0" * 64,
+        "replay_report_sha256": "0" * 64,
+        "tool_integrity_sha256": "0" * 64,
+        "publisher": "example-verifier",
+        "published_at": "2026-12-21T08:00:00+08:00",
+    }
+    r = _run(tmp_path, anchor)
+    assert r["status"] == "INDETERMINATE"
+    assert any("COMMIT_NOT_AVAILABLE" in f for f in r["findings"])
