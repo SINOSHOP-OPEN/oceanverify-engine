@@ -1,0 +1,28 @@
+{
+  "boundary": "Software and evidence layer only. The bundle checks that the anchor bytes, the entry of the transparency log, the publisher signature and the signatures of the log agree with each other, and that the log holds a signed statement of the time of the publication. It is not an audit opinion, not an engineering validity statement, not a safety claim, not a regulatory statement and not an attestation that the publisher is trustworthy.",
+  "bundle_schema": "OV-ANCHOR-PUBLICATION-MANIFEST-1",
+  "entry_point": "verify/anchor_publication.py",
+  "entry_points": {
+    "reports/release/anchor-publication.json": "be5f9371e44576f4b483e3b193cafa58ad5ba7a11d2398bc88053387467bd7de",
+    "reports/release/anchor-publisher-public.pem": "3013ea16d3dfa21c213248e25740f4b88dd8052877f8fc8d0d925a31e3a493b1",
+    "verify/ANCHOR_PUBLICATION.md": "62e36ec841579191e47a040ce3211efe2c3c3310ccae76606ccbf2e144057aa2",
+    "verify/anchor-publication.schema.json": "eb63816850adfc738ce40760c6c598eba82330dcb25ae1893b5623159356e3a0",
+    "verify/anchor_publication.py": "50e0af9abeba2628eb34f53c5cb3a27ffea83a60e1b42341dcf42fecb4a80058",
+    "verify/transparency_log.py": "62f1d3b2a34f41bda2e3d10a3ffea4d38be397c682fc4df75524e3eb26822dd6"
+  },
+  "guarantees": [
+    "standard library only; no package installation is required",
+    "reads no credential and sends no credential",
+    "the private key of the publisher is not part of this bundle",
+    "the anchor bytes come from a carrier outside the repository, or from the verifier",
+    "the transparency log and the publisher signature are checked separately and neither substitutes for the other",
+    "a moving tree head is reported as a note and never as a mismatch",
+    "reports MATCH / MISMATCH / INDETERMINATE / BLOCKED and never PASS",
+    "never claims engineering validity, publisher trustworthiness, third-party review or safety"
+  ],
+  "guide": "verify/ANCHOR_PUBLICATION.md",
+  "manifest_version": "1.0.0",
+  "publication_record": "reports/release/anchor-publication.json",
+  "publisher_public_key": "reports/release/anchor-publisher-public.pem",
+  "record_schema": "verify/anchor-publication.schema.json"
+}

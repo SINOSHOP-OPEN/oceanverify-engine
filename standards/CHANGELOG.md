@@ -1,5 +1,81 @@
 # Changelog
 
+## OVC-10 — 2026-12-21 (public publication of the external anchor)
+
+- Feature freeze retained: no new analysis algorithm and no new OVE module.
+  The engine release version is unchanged; this entry adds publication-side
+  evidence infrastructure only.
+- The external anchor of a release is now published outside the archive it
+  describes. An anchor that lives inside that archive is self-declared: one
+  editor can rewrite the anchor and the published records together, and the
+  files still agree with each other. The publication therefore has two halves
+  that carry different weight.
+  - The carrier is a public HTTPS object store that holds the bytes of the
+    anchor. It is a retrieval path. The trust of the publication does not rest
+    on it, and a carrier that loses or alters the bytes produces a mismatch
+    rather than a false agreement.
+  - The transparency log is a public append only log operated independently of
+    the publisher. It holds one entry that commits to the SHA-256 digest of
+    the anchor, that carries the publisher signature over those bytes and that
+    carries the time the log gave the entry. It also publishes a signed
+    checkpoint, so the time of the publication is verifiable and the entry
+    cannot be rewritten unnoticed.
+- The concrete instance published with this entry uses the sigstore Rekor log
+  as the witness and a public HTTPS paste service as the carrier. The entry
+  identifier, the integration time, the identifier of the log, the digest of
+  the public key of the log and the carrier URL are recorded in
+  `reports/release/anchor-publication.json`. The private key of the publisher
+  stays outside the repository and is never published.
+- New public record OV-ANCHOR-PUBLICATION-1: the publication record, with the
+  anchor digest, the carrier, the publisher key and signature, the log entry
+  and the tree head observed at the moment of the publication. Its schema is
+  `verify/anchor-publication.schema.json`.
+- The tree head of an append only log moves as entries are added. The size of
+  the tree, its root hash and the checkpoint are therefore recorded as an
+  observation of that moment and are never a binding. The verifier reports a
+  difference as a note and never as a mismatch. The bindings are the index of
+  the entry, the integration time, the identifier of the log and the digest of
+  the anchor.
+- New third-party entry point `verify/anchor_publication.py`: it obtains the
+  anchor bytes, computes their digest, obtains the log entry and checks the
+  digest against the entry, the publisher signature against the digest, the
+  inclusion proof against the reported tree root, the signed checkpoint
+  against the key of the log, and the signed entry timestamp against the key
+  of the log. It reports MATCH, MISMATCH, INDETERMINATE or BLOCKED and never
+  PASS.
+- The check uses the standard library only. It carries its own
+  implementation of ECDSA over the NIST P-256 curve, of the deterministic
+  nonce generation of RFC 6979, of the DER and PEM and X.509 parsing it
+  needs, of the RFC 6962 inclusion proof, of the signed note and of the
+  canonical JSON. It reads no credential and sends no credential.
+- New public bundle manifest OV-ANCHOR-PUBLICATION-MANIFEST-1 in
+  `verify/anchor-publication-manifest.json`, with a rebuild tool
+  (`tools/rebuild_anchor_publication_manifest.py`) that recomputes the whole
+  file, an integrity check (`tools/verify_anchor_publication_integrity.py`)
+  and a cross-repository mirror check
+  (`tools/verify_anchor_publication_mirror.py`). A digest of a file nobody
+  noticed therefore cannot stay stale.
+- New publisher-side tool `tools/publish_anchor.py`: it reads the anchor
+  bytes, signs them, places them at the carrier, writes the log entry and
+  writes the publication record. It refuses an anchor that lives inside the
+  repository, and it reuses an existing log entry instead of writing a second
+  one for the same statement.
+- The publisher public key is published with the record, and the internal
+  check `tools/verify_anchor_publication.py` confirms that the published key
+  is the one the record names, that its digest agrees and that the publisher
+  signature really covers the digest of the anchor. It runs offline by
+  default; the remote half is available with its online switch.
+- The carrier host is refused when it belongs to the repository that holds
+  the archive, so the anchor can never be pulled back under the control of
+  the publishing party by a change of configuration.
+- The publication record states the boundary of what it says: it is a pointer,
+  never a trust root on its own, and the trust rests on the transparency log
+  and on the publisher signature. It says nothing about engineering validity,
+  physical safety, regulatory compliance and never states that the publisher
+  is trustworthy.
+- The bundle is byte-identical in both applying repositories, so a verifier
+  can take it from either one.
+
 ## OVC-09 — 2026-12-21 (third-party reproduction registry, OVC-08 evidence hardening)
 
 - Feature freeze retained: no new analysis algorithm and no new OVE module.
