@@ -62,6 +62,11 @@ The two platform README files are generated from one bilingual source, docs/i18n
 
 Method and evidence boundary: docs/public-verification.md. One command: python tools/verify_public.py; add --with-release for clean-room replay. Conformance evidence is split in two: the conformance payload must be identical in both repositories, while the execution attestation records each repository's execution identity and must not be byte-identical. Missing or unreachable evidence is reported as INDETERMINATE or BLOCKED, never as success. Release integrity statuses are MATCH, MISMATCH, INDETERMINATE and BLOCKED; they describe software and evidence only, never physical validity, structural safety or regulatory compliance.
 
+<!-- section:third_party_reproduction -->
+## Third-party independent reproduction
+
+A verifier holding no internal credential, no internal environment and no internal report can independently obtain the published archive, check an anchor that originates from OUTSIDE the archive, and reproduce the public decision results. Entry point: verify/reproduce.py, standard library only, no installation is required and no credential is read or sent. Guide: verify/REPRODUCE.md. Anchor schema: verify/anchor.schema.json, ten bindings including the content tree digest, which is independent of the download endpoint and the compression variant. Bundle integrity is checked by tools/verify_reproduce_integrity.py against verify/reproduce-manifest.json; cross-repository identity is checked by tools/verify_reproduce_mirror.py. Statuses are MATCH, MISMATCH, INDETERMINATE and BLOCKED. A MATCH states that the recomputed digests agree with the verifier-supplied anchor; it is not an audit opinion, not an engineering validity statement and not a safety claim.
+
 <!-- section:provenance -->
 ## Provenance
 

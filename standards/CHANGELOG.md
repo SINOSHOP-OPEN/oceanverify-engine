@@ -1,5 +1,54 @@
 # Changelog
 
+## OVC-08 — 2026-12-21 (third-party independent reproduction)
+
+- Feature freeze retained: no new analysis algorithm and no new OVE module.
+  The engine release version is unchanged; OVC-08 adds a publication-side
+  reproduction entry point only.
+- New public bundle `verify/`, byte-identical in both applying repositories:
+  `reproduce.py` (standard library only), `REPRODUCE.md` (guide),
+  `anchor.schema.json` (anchor structure) and `reproduce-manifest.json`
+  (published digests of the bundle).
+- A verifier holding no internal credential, no internal environment and no
+  internal report can obtain the published archive, check an anchor that
+  originates from OUTSIDE that archive, and reproduce the public decision
+  results with one command.
+- The reproduction refuses an anchor that lives inside the archive it
+  describes: such an anchor is self-declared and cannot establish
+  independence.
+- The anchor carries ten bindings. Two of them describe the archive: the
+  compressed-byte digest and a content tree digest computed over the sorted
+  (path, file sha256) pairs. The compressed-byte digest depends on the
+  download endpoint and on the compression implementation, so it is reported
+  for reference; the content tree digest is the binding that decides the
+  outcome. A verifier who fetches the same commit from a different endpoint
+  therefore still reproduces the published content.
+- The archive supplies the reproduced code and corpus. The published evidence
+  records are read from an evidence baseline, which defaults to the tree the
+  verifier obtained and can be pointed elsewhere with `--baseline`. A
+  published release may point at a commit whose archive predates those very
+  records, so the archive alone is not always a sufficient evidence baseline.
+- The public checks are resolved from the archive itself. A check that the
+  archive version does not contain is reported as CHECK_NOT_IN_THIS_VERSION
+  rather than counted as a failure; a check that ran and failed is always a
+  failure.
+- Statuses are MATCH / MISMATCH / INDETERMINATE / BLOCKED. A MATCH states that
+  the recomputed digests agree with the verifier-supplied anchor. Engineering
+  validity stays NOT_JUDGED, third-party identity and review stay
+  NOT_REVIEWED. A match is never an audit opinion, never an engineering
+  validity statement and never a safety claim.
+- Negative tests cover content substitution, archive substitution, anchor
+  substitution, commit substitution, publisher forgery, time-proof forgery,
+  missing bindings, malformed fields, unavailable anchors, unreachable
+  archives, the same content under a different compression variant and the
+  engineering-validity boundary.
+- `tools/verify_reproduce_integrity.py` checks the bundle against its
+  published digests; `tools/verify_reproduce_mirror.py` checks that the
+  counterpart repository publishes the same bytes. Both are required CI
+  checks in both repositories. The reproduction tool is deliberately NOT part
+  of the internal tool-integrity manifest, so it stays distributable without
+  the internal tool chain.
+
 ## 1.2.9 — 2026-12-20 (release integrity anchors & trust-root separation)
 
 - Feature freeze retained: no new analysis algorithm and no new OVE module.

@@ -53,6 +53,12 @@ jobs:
           python tools/verify_decision_structure.py
       - name: Release integrity anchor
         run: python tools/verify_release_anchor.py
+      - name: Third-party reproduction bundle integrity (OVC-08)
+        run: python tools/verify_reproduce_integrity.py
+      - name: Third-party reproduction bundle cross-repository mirror (OVC-08)
+        run: python tools/verify_reproduce_mirror.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Publication tool manifest integrity
         run: python tools/verify_publication_manifest.py
       - name: Version consistency gate

@@ -1,11 +1,11 @@
 {
-  "canonical_sha256": "160e4037a522cef413b4a1510450e17bc7ebabc3e38bd05ea5597bded4826f28",
+  "canonical_sha256": "388eefc8e05836229c275af8443d1256d842a80d96ac36f1dcd3475a13467dca",
   "files": {
-    "docs/i18n/content.yaml": "11c839fa54cab795ceeb26b508d6b8a4bb5b4670a75f4c980ff35086bdcfee3e",
+    "docs/i18n/content.yaml": "113cd0de6bce3f4877eae865b76ec405f72f0120c2172f99859c1373651b28f1",
     "docs/i18n/protected-facts.json": "ad68520b0c250ae9c36931605fdecd6f1876d27af0b2eefcc4598b2fbfe5b348",
     "docs/i18n/terminology.json": "f8879680ad04ffc135cc842e7f7a97268304eed642ae8a58cd4cc2a4dab681e3",
-    "generated/gitee/README.md": "df571e831037b411d455b1a3d048069dc22b831c13238bcf6a72650a568e8642",
-    "generated/github/README.md": "b17f2c01bc8aff107111e6cd38e5db1158767c4632ef3864237c7fcc083dd49e",
+    "generated/gitee/README.md": "d99a935d6f8c969fe05748e7a4539fb19bf273f777c85e9ae38d962e4160861d",
+    "generated/github/README.md": "8e7c98081e2fb37c4fd39cab06bde81fac118b9a72c6b1e00ec21c63555359d6",
     "reports/release/decision-structure.json": "e185ac2bf3db1a57c3499a9474bc545f84f0ab4498146bf3cdeee6cba3344843",
     "tools/i18n_common.py": "1b9119c744c39005d2610b70f237664f21025d103b0e910648af0f0f9894f73a",
     "tools/render_readme.py": "626da20f821f1fc78070681e2e535101044f3c97fcd558beff0c51b7dc515895",
@@ -17,7 +17,13 @@
     "tools/verify_publication_manifest.py": "aaf0ca7cd83ac387e98a245e54a0ada045f01c91155f42da743753345cf9c2be",
     "tools/verify_release_anchor.py": "503754e88194a43411f77af80fe9309c9df8cfe39ef7f891794555b23c060aa0",
     "tools/verify_remote_readme.py": "b679b1474f5cc0dcc3c044de1bb0970ca3450d6222415b036efa6df1539ec680",
-    "tools/verify_translation.py": "722cb608abdf4a1f5b7f3b366115ec9eb3f06cc2ce343f3417015d674bfc5aec"
+    "tools/verify_reproduce_integrity.py": "e3cfb1d7df778a681d5d420f91a096bcca17c349141cd31ed6796485c450082a",
+    "tools/verify_reproduce_mirror.py": "a9f7e635f614e5477a2c1a45a4adf4c90474cce87b8e86deb6c18e9c76954ff6",
+    "tools/verify_translation.py": "722cb608abdf4a1f5b7f3b366115ec9eb3f06cc2ce343f3417015d674bfc5aec",
+    "verify/REPRODUCE.md": "2d004d513d9481a171e03ce8833a29a4c4171ef37162fe1f183f367d0c76f309",
+    "verify/anchor.schema.json": "e8c941c2884ac6ecd7cc5008da8c16cb5cc94fd7725c6ffce95eaf40eb281abb",
+    "verify/reproduce-manifest.json": "ee7e6bb74e48fc164ed0f3d208dee109392704afb6ab903dafa89b3fd90ab7de",
+    "verify/reproduce.py": "d9f0376816e4d0b4478317ab250bc9ad2999407a6409e9894336817be44e5e55"
   },
   "manifest_schema": "OV-PUBLICATION-TOOL-MANIFEST-1",
   "manifest_version": "1.0.0",

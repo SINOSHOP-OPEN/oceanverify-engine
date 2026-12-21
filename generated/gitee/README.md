@@ -62,6 +62,11 @@ OceanVerify 为四种用途分别使用独立的版本标识：引擎发布版�
 
 方法与证据边界：docs/public-verification.md。一键命令：python tools/verify_public.py；增加 --with-release 可执行仓外复算。一致性证据分为两层：差分载荷在两仓必须完全一致，执行证明记录各仓执行身份、不应逐字节相同。缺失或不可达的证据一律判为 INDETERMINATE 或 BLOCKED，绝不降级为通过。发布完整性状态为 MATCH、MISMATCH、INDETERMINATE 与 BLOCKED，它们只描述软件与证据层，绝不代表物理有效性、结构安全性或法规符合性。
 
+<!-- section:third_party_reproduction -->
+## 第三方独立复现
+
+不持有内部凭证、不依赖内部环境、不接触内部报告的验证方，可独立取得已发布归档、核对来源于归档之外的锚点，并复现公开判定结果。入口：verify/reproduce.py，仅用标准库，无需安装，不读取也不发送任何凭据。指南：verify/REPRODUCE.md。锚点结构：verify/anchor.schema.json，共十项绑定，其中内容树摘要与下载端点及压缩变体无关。复现器包完整性由 tools/verify_reproduce_integrity.py 依据 verify/reproduce-manifest.json 校验，跨仓同一性由 tools/verify_reproduce_mirror.py 校验。判定口径为 MATCH、MISMATCH、INDETERMINATE 与 BLOCKED。MATCH 仅表示重新计算的摘要与验证方提供的锚点一致，不是审查意见，不代表工程有效性，也不构成安全声明。
+
 <!-- section:provenance -->
 ## 来源
 

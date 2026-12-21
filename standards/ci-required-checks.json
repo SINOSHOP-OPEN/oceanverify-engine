@@ -18,6 +18,8 @@
       "python tools/verify_protected_facts.py",
       "python tools/verify_decision_structure.py",
       "python tools/verify_release_anchor.py",
+      "python tools/verify_reproduce_integrity.py",
+      "python tools/verify_reproduce_mirror.py",
       "python tools/verify_publication_manifest.py"
     ],
     "SINOSHOP-OPEN/oceanverify-engine": [
@@ -37,6 +39,8 @@
       "python tools/verify_protected_facts.py",
       "python tools/verify_decision_structure.py",
       "python tools/verify_release_anchor.py",
+      "python tools/verify_reproduce_integrity.py",
+      "python tools/verify_reproduce_mirror.py",
       "python tools/verify_publication_manifest.py"
     ]
   }

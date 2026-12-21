@@ -1,0 +1,21 @@
+{
+  "manifest_version": "1.0.0",
+  "reproduce_schema": "OV-THIRD-PARTY-REPRODUCE-1",
+  "description": "Integrity record for the third-party reproduction entry point. The reproduce tool is deliberately NOT part of standards/verification-tool-manifest.json: it must be distributable on its own, without the internal tool chain, so a third party can run it against a published archive without holding any internal credential.",
+  "entry_point": "verify/reproduce.py",
+  "guide": "verify/REPRODUCE.md",
+  "anchor_schema": "verify/anchor.schema.json",
+  "entry_points": {
+    "verify/reproduce.py": "d9f0376816e4d0b4478317ab250bc9ad2999407a6409e9894336817be44e5e55",
+    "verify/anchor.schema.json": "e8c941c2884ac6ecd7cc5008da8c16cb5cc94fd7725c6ffce95eaf40eb281abb",
+    "verify/REPRODUCE.md": "2d004d513d9481a171e03ce8833a29a4c4171ef37162fe1f183f367d0c76f309"
+  },
+  "guarantees": [
+    "standard library only; no package installation is required",
+    "reads no credential and sends no credential",
+    "accepts an anchor only from outside the archive it describes",
+    "reports MATCH / MISMATCH / INDETERMINATE / BLOCKED and never PASS",
+    "never claims engineering validity, third-party identity or safety"
+  ],
+  "boundary": "Software and evidence layer only. A MATCH states that the digests recomputed from the published archive agree with the verifier-supplied anchor. It is not an audit opinion, not an engineering validity statement, not a safety claim and not a third-party identity attestation."
+}

@@ -459,3 +459,19 @@ to either appears as a gate-source diff.
   `standards/verification-tool-manifest.json`; fixture lock and history:
   `tests/contract-fixtures/fixture_baseline.lock.json` and `history/`.
 - Missing or unreachable evidence is `INDETERMINATE` / `BLOCKED`, never PASS.
+
+## Third-party independent reproduction
+
+- Guide: [verify/REPRODUCE.md](verify/REPRODUCE.md). Anchor schema:
+  [verify/anchor.schema.json](verify/anchor.schema.json).
+- One command: `python verify/reproduce.py --anchor /path/to/your-anchor.json`.
+- Standard library only: no installation, and no credential is read or sent.
+- The anchor must originate from OUTSIDE the archive it describes. An anchor
+  stored inside that archive is self-declared and is refused.
+- The tool obtains the published archive, checks its digest against your
+  anchor, re-runs the public checks inside the extracted copy, re-computes the
+  published digests and compares each one with your anchor.
+- Statuses are `MATCH` / `MISMATCH` / `INDETERMINATE` / `BLOCKED`. A `MATCH`
+  states that the recomputed digests agree with the anchor you supplied; it is
+  not an audit opinion, not an engineering validity statement and not a safety
+  claim.
