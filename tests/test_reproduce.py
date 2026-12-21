@@ -302,6 +302,31 @@ def test_different_archive_root_name_still_matches(tmp_path):
     assert report["checks"]["content_tree_digest"] is True
 
 
+def test_archive_without_a_root_directory_is_accepted(tmp_path):
+    """An archive that is a tree in itself is extracted and reproduced.
+
+    A local archive may carry no single top-level directory. The tree root is
+    then the extraction directory itself, and the content tree digest is the
+    same as the one of the rooted variant.
+    """
+    source, baseline, anchor = _fixtures(tmp_path)
+    rootless_baseline = tmp_path / "baseline_rootless.tar.gz"
+    with tarfile.open(baseline, "r:gz") as src, \
+            tarfile.open(rootless_baseline, "w:gz") as dst:
+        for member in src.getmembers():
+            if not member.isfile():
+                continue
+            name = member.name.split("/", 1)[1] if "/" in member.name else member.name
+            info = tarfile.TarInfo(name)
+            info.size = member.size
+            info.mtime = 0
+            dst.addfile(info, src.extractfile(member))
+    assert rp.content_tree_digest(baseline) == rp.content_tree_digest(rootless_baseline)
+    report = _run(tmp_path, anchor, source, rootless_baseline)
+    assert report["status"] == "MATCH", report["findings"]
+    assert report["checks"]["baseline_content_tree_digest"] is True
+
+
 # --- negative: content tree rules ---------------------------------------------
 
 def test_duplicate_path_is_indeterminate(tmp_path):

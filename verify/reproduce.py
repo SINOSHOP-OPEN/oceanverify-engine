@@ -369,16 +369,24 @@ def fetch_archive(url: str, dest: Path) -> None:
             shutil.copyfileobj(response, fh)
 
 
-def extract_archive(tarball: Path, workdir: Path) -> Path:
+def extract_archive(tarball: Path, workdir: Path, root: str | None = None) -> Path:
+    """Extract an archive and return the tree root.
+
+    The root is the single top-level directory the content tree rule found.
+    An archive without such a directory is a tree in itself, and the
+    extraction directory is then the root.
+    """
     with tarfile.open(tarball, "r:*") as tf:
         try:
             tf.extractall(workdir, filter="data")
         except TypeError:  # Python < 3.12
             tf.extractall(workdir)
-    roots = [n for n in os.listdir(workdir) if (workdir / n).is_dir()]
-    if len(roots) != 1:
-        raise RuntimeError("archive root is not unique")
-    return workdir / roots[0]
+    if root is not None:
+        candidate = workdir / root
+        if not candidate.is_dir():
+            raise RuntimeError("archive root is missing")
+        return candidate
+    return workdir
 
 
 def run_public_checks(root: Path) -> list:
@@ -537,14 +545,14 @@ def resolve_baseline(anchor: dict, baseline_dir: Path | None,
 
     out["mode"] = "archive"
     try:
-        files, _root = collect_content_tree(archive)
+        files, archive_root = collect_content_tree(archive)
     except ContentTreeError as exc:
         out["findings"].append(exc.code)
         return out
     out["files"] = files
     out["tree_sha256"] = tree_digest_from_files(files)
     try:
-        out["root"] = extract_archive(archive, workdir / "baseline")
+        out["root"] = extract_archive(archive, workdir / "baseline", archive_root)
     except Exception as exc:  # noqa: BLE001
         out["findings"].append("BASELINE_EXTRACT_FAILED:" + type(exc).__name__)
         return out
@@ -735,7 +743,7 @@ def reproduce(anchor_path: Path, archive_path: Path | None = None,
 
         # --- Step 7: extract into a clean directory ------------------------
         try:
-            root = extract_archive(archive, workdir / "extracted")
+            root = extract_archive(archive, workdir / "extracted", tree["root"])
         except Exception as exc:  # noqa: BLE001
             report["findings"].append("ARCHIVE_EXTRACT_FAILED:" + type(exc).__name__)
             report["status"] = "INDETERMINATE"

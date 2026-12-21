@@ -63,6 +63,10 @@
 - The published source tree manifest is now part of the release record, and
   the release manifest carries the content tree digest and the tree manifest
   digest next to the digests it already carried.
+- An archive that carries no single top-level directory is a tree in itself.
+  The extraction root is now taken from the content tree rule instead of from
+  the directory listing, so a locally produced archive is extracted and
+  reproduced like a published one.
 
 ## OVC-08 — 2026-12-21 (third-party independent reproduction)
 

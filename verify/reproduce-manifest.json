@@ -6,7 +6,7 @@
   "entry_points": {
     "verify/REPRODUCE.md": "9e65bc76177f42b2d0fcc98cf32beb521693aad4660cb88d67249bd00351cf83",
     "verify/anchor.schema.json": "27c4c4d20127e97133ef118cd80cd5f5d318aeae0d693fd6df35cac2337cd0cf",
-    "verify/reproduce.py": "5e1789ae53604f92054cafb51558769a07749a6a1bf321d15f0ff044c3561848",
+    "verify/reproduce.py": "9f2ed285a77960974ea3915a7f0372725b4687a4eead22d28a5177025c5c6e72",
     "verify/tree-manifest.schema.json": "12cbc18fe85c95e913cfeeb11618cab5236c1399ac0d3acb0d4dca55c71190ce"
   },
   "guarantees": [

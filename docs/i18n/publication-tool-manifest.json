@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "9de4439d261de897d74d4885c6049a96f4c49efffcc0504d4dde1332802cf188",
+  "canonical_sha256": "213dc8360d6e9646260c9e94f84ca425415326be7a3ba4605f4eff7474650ff5",
   "files": {
     "docs/i18n/content.yaml": "02824c20cd461e3559c551b39dea824dab28e9fd4b02b880abc4c45fe6c89b2a",
     "docs/i18n/protected-facts.json": "ad68520b0c250ae9c36931605fdecd6f1876d27af0b2eefcc4598b2fbfe5b348",
@@ -28,8 +28,8 @@
     "tools/verify_translation.py": "722cb608abdf4a1f5b7f3b366115ec9eb3f06cc2ce343f3417015d674bfc5aec",
     "verify/REPRODUCE.md": "9e65bc76177f42b2d0fcc98cf32beb521693aad4660cb88d67249bd00351cf83",
     "verify/anchor.schema.json": "27c4c4d20127e97133ef118cd80cd5f5d318aeae0d693fd6df35cac2337cd0cf",
-    "verify/reproduce-manifest.json": "b03e49385ef8b8bdf11e9279ca89a80939c895b972d774ad3c74e7a39adee4d2",
-    "verify/reproduce.py": "5e1789ae53604f92054cafb51558769a07749a6a1bf321d15f0ff044c3561848",
+    "verify/reproduce-manifest.json": "5ec146d7b5d63b04122d81474e18c97001afbf6c9163f9cf43f537f338bc1a5b",
+    "verify/reproduce.py": "9f2ed285a77960974ea3915a7f0372725b4687a4eead22d28a5177025c5c6e72",
     "verify/tree-manifest.schema.json": "12cbc18fe85c95e913cfeeb11618cab5236c1399ac0d3acb0d4dca55c71190ce"
   },
   "manifest_schema": "OV-PUBLICATION-TOOL-MANIFEST-1",

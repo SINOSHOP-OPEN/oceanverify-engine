@@ -137,10 +137,11 @@ def test_anchor_substitution_detected(tmp_path):
 
 
 def test_archive_substitution_detected(tmp_path):
+    """A commit this repository does not hold cannot be recomputed."""
     a = _anchor()
     a["source_commit"] = "f" * 40
     r = _run(tmp_path, a)
-    assert r["status"] == "MISMATCH"
+    assert r["status"] == "INDETERMINATE"
     assert any("SOURCE_COMMIT_NOT_AVAILABLE" in f for f in r["findings"])
 
 
@@ -148,7 +149,7 @@ def test_baseline_commit_substitution_detected(tmp_path):
     a = _anchor()
     a["baseline_commit"] = "e" * 40
     r = _run(tmp_path, a)
-    assert r["status"] == "MISMATCH"
+    assert r["status"] == "INDETERMINATE"
     assert any("BASELINE_COMMIT_NOT_AVAILABLE" in f for f in r["findings"])
 
 
