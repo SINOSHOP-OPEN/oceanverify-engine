@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "5333819216dcfdf38fc9666ec50e1c0d2008df0c19cb5f5a00c006f209278038",
+  "canonical_sha256": "c12b71ad96d2866f493304bc96cabcb488dd8415a8999789a4dacc5e33819fbe",
   "files": {
     "docs/i18n/content.yaml": "1f4010353f1937bb6af8180315c57dd1b6f71d5b08e461c3ef91164c814d5cd0",
     "docs/i18n/protected-facts.json": "ad68520b0c250ae9c36931605fdecd6f1876d27af0b2eefcc4598b2fbfe5b348",
@@ -60,7 +60,7 @@
     "tools/verify_translation.py": "722cb608abdf4a1f5b7f3b366115ec9eb3f06cc2ce343f3417015d674bfc5aec",
     "tools/verify_transparency_monitoring.py": "72ef3460fea65ca0241c443ba99cfb77c1d07c0fb2b39935c420db4171e7b105",
     "tools/verify_trust_root_bootstrap.py": "eb43a77e0a2dd18d2eb618e4ed2225d26b233edcf84dc4efc0b7d16b4d7f90da",
-    "tools/verify_zenodo_mirror.py": "d16b4c77334b836a4d99e280034c7031eecd1dd2ee7cfa1217cb401f1834c30c",
+    "tools/verify_zenodo_mirror.py": "3a163414fa29f0060a9892aac70211afec1b2864b2c762721a3ab2626d2739bd",
     "verify/ANCHOR_PUBLICATION.md": "c06463ab02230ee918dca89ae06f2726e1587c90d8988a9c79e56538454b5fb0",
     "verify/PUBLISHER_KEY_POLICY.md": "d271d493460a3a5d082c29de64afe247df9885edba207e01bad0b9525aac224e",
     "verify/REPRODUCE.md": "9e65bc76177f42b2d0fcc98cf32beb521693aad4660cb88d67249bd00351cf83",
