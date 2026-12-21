@@ -77,6 +77,10 @@ jobs:
         run: python tools/verify_publisher_key_registry.py
       - name: Transparency log monitoring record (OVC-11B)
         run: python tools/verify_transparency_monitoring.py
+      - name: Reference vectors of RFC 6962 (OVC-11B)
+        run: python tools/generate_rfc6962_reference_vectors.py --check
+      - name: Preservation mirrors of the anchor bytes (OVC-11B)
+        run: python tools/verify_preservation_mirrors.py
       - name: Publication tool manifest integrity
         run: python tools/verify_publication_manifest.py
       - name: Version consistency gate

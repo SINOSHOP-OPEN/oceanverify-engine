@@ -1,0 +1,97 @@
+{
+  "acceptance_states": {
+    "CROSS_MIRROR_CONTENT_MATCH": "INDETERMINATE",
+    "MIRROR_A_DIGEST": "MATCH",
+    "MIRROR_A_RETRIEVAL": "MATCH",
+    "MIRROR_B_DIGEST": "INDETERMINATE",
+    "MIRROR_B_RETRIEVAL": "INDETERMINATE",
+    "RETENTION_POLICY_AVAILABLE": "MATCH"
+  },
+  "acceptance_definitions": {
+    "CROSS_MIRROR_CONTENT_MATCH": "The two mirrors hold the same bytes as one another and the same bytes as the subject. Two addresses of one operator are one source and not two, so this state needs two operator domains.",
+    "MIRROR_A_DIGEST": "The digest of the bytes that the first mirror returns is the digest of the subject.",
+    "MIRROR_A_RETRIEVAL": "The first mirror answers and hands back the bytes it holds.",
+    "MIRROR_B_DIGEST": "The digest of the bytes that the second mirror returns is the digest of the subject.",
+    "MIRROR_B_RETRIEVAL": "The second mirror answers and hands back the bytes it holds.",
+    "RETENTION_POLICY_AVAILABLE": "The operator of a mirror publishes the terms under which the material is kept, at an address that answers."
+  },
+  "boundary": "Software and evidence layer only. This record says which bytes a mirror holds and where they can be fetched. It says nothing about engineering validity, physical safety, regulatory compliance, and never states that the publisher is trustworthy.",
+  "corrections": [
+    {
+      "corrected_at": "2026-12-21T15:39:07+00:00",
+      "previous_claim": "The Internet Archive was said to store the anchor with the line endings normalised, which made the snapshot seventeen bytes shorter than the anchor.",
+      "subject": "the archive service loses the line endings of the anchor",
+      "true_cause": "The retrieval on our side decoded the body as text and read it with the line endings of the platform normalised. The stored bytes were the whole time identical to the bytes of the anchor.",
+      "evidence": "The snapshot of the Internet Archive returns 1210 bytes with the digest a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde, which is the digest of the anchor. The shorter body of 1193 bytes is the anchor with the carriage returns removed, and it is what our own retrieval produced.",
+      "rule_now": "A mirror is read as bytes. The bytes are never decoded as text and never written back, because a text decoding of the body changes the bytes that are compared."
+    }
+  ],
+  "mirrors": [
+    {
+      "attempts": [],
+      "digest_status": "MATCH",
+      "independence_from_publisher": true,
+      "measured_at": "2026-12-21T15:39:07+00:00",
+      "name": "internet-archive-wayback",
+      "observed_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
+      "observed_size_bytes": 1210,
+      "operator": "Internet Archive",
+      "operator_domain": "internet-archive",
+      "retention_policy_url": "https://archive.org/about/terms.php",
+      "retention_policy_status": "MATCH",
+      "retrieval_status": "MATCH",
+      "retrieval_url": "https://web.archive.org/web/2026id_/https://paste.rs/53OVT",
+      "retrieval_url_note": "The id_ form hands back the stored bytes without the toolbar that the service otherwise adds to a page."
+    },
+    {
+      "attempts": [
+        {
+          "outcome": "BLOCKED",
+          "reason": "The submission page of the service answers with a challenge page instead of a form that a program can fill in, so no snapshot was created.",
+          "service": "archive.today",
+          "url": "https://archive.ph/submit/"
+        },
+        {
+          "outcome": "BLOCKED",
+          "reason": "The service states that it restricts retrievals that it considers to be made by a robot, so the retrieval was refused and no snapshot was created.",
+          "service": "megalodon.jp",
+          "url": "https://megalodon.jp/?url=https%3A%2F%2Fpaste.rs%2F53OVT"
+        },
+        {
+          "outcome": "INDETERMINATE",
+          "reason": "The index of the service holds no crawl of that address in the crawls of the period, and the service does not take a submission for an address that it has not crawled.",
+          "service": "common-crawl",
+          "url": "https://index.commoncrawl.org/collinfo.json"
+        },
+        {
+          "outcome": "BLOCKED",
+          "reason": "The service takes a submission only from an account, and this project holds none and does not create one to satisfy its own evidence.",
+          "service": "software-heritage",
+          "url": "https://archive.softwareheritage.org/"
+        }
+      ],
+      "digest_status": "INDETERMINATE",
+      "independence_from_publisher": null,
+      "measured_at": null,
+      "name": "second-independent-mirror",
+      "observed_sha256": null,
+      "observed_size_bytes": null,
+      "operator": null,
+      "operator_domain": null,
+      "retention_policy_url": null,
+      "retention_policy_status": "INDETERMINATE",
+      "retrieval_status": "INDETERMINATE",
+      "retrieval_url": null
+    }
+  ],
+  "note": "The bytes of the anchor live outside the archive that the anchor describes, so that the archive does not vouch for itself. A mirror is a second place where the same bytes can be fetched. One mirror is a path of retrieval and not yet a preservation: the state that is missing is a second operator domain, and the record says so instead of counting two addresses of one operator as two sources.",
+  "preservation_schema": "OV-PRESERVATION-MIRRORS-1",
+  "preservation_status": "ONE_MIRROR_ONLY",
+  "subject": {
+    "carrier_url": "https://paste.rs/53OVT",
+    "kind": "external-anchor-bytes",
+    "note": "The bytes of the anchor are held outside the archive that the anchor describes.",
+    "sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
+    "size_bytes": 1210
+  }
+}

@@ -55,6 +55,9 @@ BUNDLE_FILES = (
     "reports/release/anchor-publication/timestamp-proof.json",
     "reports/release/publisher-key-registry.json",
     "reports/release/transparency-monitoring.json",
+    "reports/release/trust-roots.json",
+    "reports/release/preservation-mirrors.json",
+    "verify/rfc6962-reference-vectors.json",
 )
 
 

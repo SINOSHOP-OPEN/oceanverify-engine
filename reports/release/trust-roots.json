@@ -1,0 +1,48 @@
+{
+  "independent_operator_note": "The trust roots of this record are proposed by the publisher. A reader who wants a trust root that does not come from the publisher obtains the digest from the source that is named for it and fixes it before the bundle arrives, and then compares the bundle against the fixed digest. The record in the repository is a convenience, not the trust itself.",
+  "log_public_key": {
+    "digest_scope": "sha256 of the DER of the subject public key info",
+    "independence": "The log distributes its own key. The address that serves the key belongs to the operator of the log, so it is not an independent source. The distribution repository of the Sigstore project is also operated by Sigstore, so it is a second address of the same party and not a second party. A reader who wants a source that is not the log operator fixes the digest from a third address and compares the bundle against that digest.",
+    "key_hint": "3235003754",
+    "name": "sigstore-rekor",
+    "out_of_band_sources": [
+      {
+        "kind": "sigstore-tuf-repository",
+        "note": "The target is named, not addressed. The address of the target carries the digest of the file and therefore changes when the file changes. The verifier finds the target in the signed targets metadata of the repository and reads the address from there.",
+        "operator": "sigstore",
+        "target": "rekor.pub",
+        "url": "https://tuf-repo-cdn.sigstore.dev"
+      },
+      {
+        "kind": "log-public-key-endpoint",
+        "operator": "sigstore",
+        "url": "https://rekor.sigstore.dev/api/v1/log/publicKey"
+      }
+    ],
+    "sha256": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d"
+  },
+  "note": "The bundle of a publication carries the public key of the log and the certificates of the time stamp authority, so that the bundle can be read without the network. A file that travels with the bundle is not a trust root: the key and the certificates in it can agree with each other and still be the key and the certificates of somebody else. The digests below are what a reader compares against. A digest that is not fixed beforehand is not a trust root, it is another file of the publisher.",
+  "timestamp_roots": [
+    {
+      "digest_scope": "sha256 of the DER of the root certificate",
+      "independence": "The time stamp authority publishes its own root. The authority is not the publisher, so the root is not written by the party that published the anchor, but the reader still has to fix the digest before the bundle arrives.",
+      "leaf_certificate_sha256": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc",
+      "name": "freetsa",
+      "out_of_band_sources": [
+        {
+          "kind": "authority-root-certificate",
+          "operator": "freetsa",
+          "url": "https://freetsa.org/files/cacert.pem"
+        },
+        {
+          "kind": "authority-leaf-certificate",
+          "operator": "freetsa",
+          "url": "https://freetsa.org/files/tsa.crt"
+        }
+      ],
+      "root_certificate_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+      "sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc"
+    }
+  ],
+  "trust_roots_schema": "OV-TRUST-ROOTS-1"
+}

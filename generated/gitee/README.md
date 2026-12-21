@@ -40,7 +40,12 @@
 - 见证状态标注每个通道的运营方：同一运营方的两个通道不是两个见证；在该运营方之外的观测者留下自己的观测之前，状态保持 NO_INDEPENDENT_WITNESS_AVAILABLE。
 - 发布者密钥登记表记录指纹的发布渠道、轮换的交接声明与撤销情况。发布者可信度保持 NOT_JUDGED。
 - 第三方复现登记目前仍无外部记录。本项目提供工具与指南，不代填该登记。
-- 指南：verify/ANCHOR_PUBLICATION.md。入口：python verify/anchor_bundle.py --bundle reports/release/anchor-publication --anchor /path/to/external-anchor.json
+- - 包内的信任根与「包到达之前就固定的摘要」比对。随包携带的文件不是信任根：日志公钥与时间戳权威证书须与读者事先固定的摘要一致。提供日志公钥的地址属于日志运营方，记录如实写明这一点，不把它算作独立来源。
+
+- 一致性证明与 RFC 6962 的参考向量比对。参考向量由依标准文本独立写成的实现产生，与校验器不共用任何 Merkle 代码，并公开发布，使校验器可与标准比对，而非仅与自身比对。
+
+- 各状态彼此分开。总判定只说明随包材料是否自洽；并列的分层状态说明总判定未回答的问题。实施范围为软件与证据层；日志核验只覆盖两个具名检查点，不覆盖日志其余部分；在日志运营域之外的观测者留下自己的观测之前，见证状态保持 NO_INDEPENDENT_WITNESS_AVAILABLE；长期保存状态为 ONE_MIRROR_ONLY，因为尚未建立第二个持有相同字节的运营域；外部采纳状态为 AWAITING_EXTERNAL_INPUT，本项目提供工具与指南，不代填第三方登记。
+指南：verify/ANCHOR_PUBLICATION.md。入口：python verify/anchor_bundle.py --bundle reports/release/anchor-publication --anchor /path/to/external-anchor.json
 
 <!-- section:version_compatibility -->
 ## 版本与兼容性

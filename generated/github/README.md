@@ -40,7 +40,12 @@ The publication record is a pointer. The offline proof bundle holds the whole ev
 - The witness status names the operator of every channel: two channels of one operator are not two witnesses, and the status stays NO_INDEPENDENT_WITNESS_AVAILABLE until an observer outside that operator records an observation of its own.
 - The registry of the keys of the publisher records the channels of the fingerprints, the handover statements of a rotation and the revocations. The trust of the publisher stays NOT_JUDGED.
 - The third-party reproduction registry still holds no external record. The project publishes the tools and the guide and does not write into it.
-- Guide: verify/ANCHOR_PUBLICATION.md. Entry point: python verify/anchor_bundle.py --bundle reports/release/anchor-publication --anchor /path/to/external-anchor.json
+- - The trust roots of the bundle are compared with digests that were fixed before the bundle arrived. A file that travels with the bundle is not a trust root: the key of the log and the certificates of the time stamp authority are checked against digests that a reader fixes beforehand. The address that serves the key of the log belongs to the operator of the log, and the record says so instead of counting it as an independent source.
+
+- The consistency proof is checked against the reference vectors of RFC 6962. The vectors are produced by an implementation written from the text of the standard, which shares no Merkle code with the checker, and they are published so that the checker can be compared with the standard and not only with itself.
+
+- The states are kept apart. The total verdict says whether the material that travels with the bundle agrees with itself; the layers beside it name the questions that the total does not answer. The implementation scope is the software and the evidence. The log verification covers the two named checkpoints and not the rest of the log. The witness status stays NO_INDEPENDENT_WITNESS_AVAILABLE until an observer outside the operating domain of the log records an observation of its own. The preservation status is ONE_MIRROR_ONLY, because a second operator domain that holds the same bytes has not been established yet. The adoption status is AWAITING_EXTERNAL_INPUT: the project publishes the tools and the guide and does not write into the registry of the third parties.
+Guide: verify/ANCHOR_PUBLICATION.md. Entry point: python verify/anchor_bundle.py --bundle reports/release/anchor-publication --anchor /path/to/external-anchor.json
 
 <!-- section:version_compatibility -->
 ## Version and compatibility

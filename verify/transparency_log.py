@@ -881,6 +881,40 @@ def _raw_note(text: str) -> str:
     return ""
 
 
+def signed_note_bytes(text: str):
+    """The bytes that the signature of a signed note covers.
+
+    A transparency log writes a note with one line feed after every line and
+    signs exactly those bytes. A transport may rewrite the line endings of the
+    note on its way, so the note is normalised once before it is checked, and
+    the form is decided by the note itself:
+
+    - a note whose lines all end with a line feed is taken as it is;
+    - a note whose lines all end with a carriage return and a line feed is
+      taken in the form of the log, with the carriage returns removed;
+    - a note that mixes the two forms, and a note that holds a carriage
+      return that does not end a line, are refused.
+
+    The note is not tried in two forms. A note that is tried in two forms
+    verifies in a form that nobody signed, and the difference between the two
+    forms is exactly the difference that a rewrite of the line endings makes.
+
+    Return (bytes, error code). The error code is empty when the bytes were
+    determined.
+    """
+    if "\r" in text.replace("\r\n", ""):
+        return None, "CHECKPOINT_LINE_ENDINGS_AMBIGUOUS"
+    crlf = text.count("\r\n")
+    bare_lf = text.count("\n") - crlf
+    if crlf and bare_lf:
+        return None, "CHECKPOINT_LINE_ENDINGS_MIXED"
+    normalized = text.replace("\r\n", "\n")
+    cut = normalized.rfind("\n\n")
+    if cut < 0:
+        return None, "CHECKPOINT_MALFORMED"
+    return normalized[:cut + 1].encode("utf-8"), ""
+
+
 def parse_checkpoint(text: str):
     """The origin, size and root hash of a signed checkpoint."""
     note, signatures = parse_signed_note(text)

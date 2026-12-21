@@ -61,6 +61,7 @@ class Report:
         self.unavailable = []
         self.notes = []
         self.blocked_state = False
+        self.dimensions = {}
 
     def fail(self, code: str) -> None:
         self.findings.append(code)
@@ -98,24 +99,106 @@ def _read(path: Path):
         return None, type(exc).__name__
 
 
-def _checkpoint_signature_holds(log_key, checkpoint, signature_line) -> bool:
+def _checkpoint_signature_holds(log_key, checkpoint_text, signature_line):
     """Check the signature of a checkpoint over the note that it signs.
 
-    A transport may rewrite the line endings of a note, so the note is
-    checked in the form it arrived and in the form with the line endings
-    normalised. Either form may be the one that was signed.
+    The bytes that the signature covers are decided once, by the note itself:
+    the note of a transparency log is signed with one line feed after every
+    line, and a note that mixes the line endings or that holds a carriage
+    return that does not end a line is refused instead of being tried in two
+    forms.
+
+    Return (holds, error code). The error code is empty when the signature
+    was checked.
     """
-    candidates = [checkpoint["note"].encode("utf-8")]
-    raw = checkpoint.get("note_raw")
-    if raw and raw != checkpoint["note"]:
-        candidates.append(raw.encode("utf-8"))
-    for payload in candidates:
-        if log.p256_verify(log_key["point"], payload, signature_line["signature"]):
-            return True
-    return False
+    payload, error = log.signed_note_bytes(checkpoint_text)
+    if payload is None:
+        return False, error
+    if log.p256_verify(log_key["point"], payload, signature_line["signature"]):
+        return True, ""
+    return False, "CHECKPOINT_SIGNATURE_DOES_NOT_VERIFY"
 
 
-def verify(bundle_dir: Path, anchor_path: Path) -> dict:
+def _check_trust_roots(report: Report, bundle_dir: Path, trust_roots_path) -> None:
+    """Compare the trust roots that travel with the bundle with the fixed ones.
+
+    A file that travels with the bundle is not a trust root. The bundle may
+    carry the public key of the log and the certificates of the time stamp
+    authority, and those files may agree with each other perfectly while
+    belonging to somebody else. Only a digest that the reader fixed before
+    the bundle arrived says which authority the bundle is about.
+
+    Without such a fixed digest the two checks are left open rather than
+    answered: the bundle is self consistent, and that is all that can be said.
+    """
+    if trust_roots_path is None:
+        report.checks["trust_root_log_key"] = None
+        report.checks["trust_root_timestamp_root"] = None
+        report.unreachable(
+            "TRUST_ROOTS_NOT_SUPPLIED:the trust roots of the bundle were not "
+            "fixed beforehand, so the key of the log and the certificates of "
+            "the time stamp authority are only checked against the bundle "
+            "itself and not against anything the reader trusts")
+        return
+    roots, error = _load_json(Path(trust_roots_path))
+    if roots is None:
+        report.checks["trust_root_log_key"] = None
+        report.checks["trust_root_timestamp_root"] = None
+        report.unreachable("TRUST_ROOTS_UNREADABLE:" + error)
+        return
+
+    expected = str((roots.get("log_public_key") or {}).get("sha256") or "")
+    raw, error = _read(bundle_dir / "checkpoint-public-key")
+    if raw is None:
+        report.checks["trust_root_log_key"] = None
+        report.unreachable("LOG_PUBLIC_KEY_UNREADABLE:" + error)
+    elif not expected:
+        report.checks["trust_root_log_key"] = None
+        report.unreachable("TRUST_ROOT_LOG_KEY_NOT_PINNED")
+    else:
+        try:
+            key = log.public_key_from_pem(raw.decode("utf-8", "replace"))
+        except Exception as exc:  # noqa: BLE001
+            report.fail("LOG_PUBLIC_KEY_UNREADABLE:" + type(exc).__name__)
+            report.checks["trust_root_log_key"] = False
+        else:
+            if key["fingerprint"] == expected:
+                report.checks["trust_root_log_key"] = True
+                report.observed["trusted_log_public_key_sha256"] = expected
+            else:
+                report.fail("LOG_PUBLIC_KEY_IS_NOT_THE_PINNED_KEY")
+                report.checks["trust_root_log_key"] = False
+
+    pinned = set()
+    for entry in roots.get("timestamp_roots") or []:
+        for field in ("sha256", "root_certificate_sha256"):
+            value = str(entry.get(field) or "")
+            if value:
+                pinned.add(value)
+    root_raw, error = _read(bundle_dir / "timestamp-authority-root.pem")
+    if root_raw is None:
+        report.checks["trust_root_timestamp_root"] = None
+        report.unreachable("TIME_STAMP_ROOT_UNREADABLE:" + error)
+    elif not pinned:
+        report.checks["trust_root_timestamp_root"] = None
+        report.unreachable("TRUST_ROOT_TIMESTAMP_ROOT_NOT_PINNED")
+    else:
+        try:
+            der = log.pem_body(root_raw.decode("utf-8", "replace"))
+        except Exception as exc:  # noqa: BLE001
+            report.fail("TIME_STAMP_ROOT_UNREADABLE:" + type(exc).__name__)
+            report.checks["trust_root_timestamp_root"] = False
+        else:
+            digest = hashlib.sha256(der).hexdigest()
+            if digest in pinned:
+                report.checks["trust_root_timestamp_root"] = True
+                report.observed["trusted_timestamp_root_sha256"] = digest
+            else:
+                report.fail("TIME_STAMP_ROOT_IS_NOT_A_PINNED_ROOT")
+                report.checks["trust_root_timestamp_root"] = False
+
+
+def verify(bundle_dir: Path, anchor_path: Path, trust_roots_path=None) -> dict:
     """Check the bundle against the bytes of the anchor; return the report."""
     report = Report()
 
@@ -254,17 +337,26 @@ def verify(bundle_dir: Path, anchor_path: Path) -> dict:
             report.fail("INCLUSION_PROOF_DOES_NOT_REACH_THE_ROOT")
             report.checks["inclusion_proof"] = False
 
+    # --- the trust roots ---------------------------------------------------
+    # The bundle carries the key of the log and the certificates of the time
+    # stamp authority. They are compared with the digests that were fixed
+    # beforehand, because a file that travels with the bundle cannot vouch for
+    # the bundle.
+    _check_trust_roots(report, bundle_dir, trust_roots_path)
+
     # --- the signed checkpoint ---------------------------------------------
     log_key = None
     key_raw, error = _read(bundle_dir / "checkpoint-public-key")
     checkpoint_raw, error2 = _read(bundle_dir / "checkpoint.txt")
+    checkpoint_text = ""
     if key_raw is None or checkpoint_raw is None:
         report.fail("CHECKPOINT_MATERIAL_UNREADABLE")
         report.checks["checkpoint_signature"] = False
     else:
         try:
             log_key = log.public_key_from_pem(key_raw.decode("utf-8", "replace"))
-            checkpoint = log.parse_checkpoint(checkpoint_raw.decode("utf-8", "replace"))
+            checkpoint_text = checkpoint_raw.decode("utf-8", "replace")
+            checkpoint = log.parse_checkpoint(checkpoint_text)
         except Exception as exc:  # noqa: BLE001
             report.fail("CHECKPOINT_MATERIAL_UNREADABLE:" + type(exc).__name__)
             report.checks["checkpoint_signature"] = False
@@ -275,11 +367,20 @@ def verify(bundle_dir: Path, anchor_path: Path) -> dict:
             if signature_line["key_hint"] != log_key["key_hint"]:
                 report.fail("CHECKPOINT_KEY_HINT_DOES_NOT_MATCH_THE_LOG_KEY")
                 report.checks["checkpoint_signature"] = False
-            elif not _checkpoint_signature_holds(log_key, checkpoint, signature_line):
-                report.fail("CHECKPOINT_SIGNATURE_DOES_NOT_VERIFY")
-                report.checks["checkpoint_signature"] = False
             else:
-                report.checks["checkpoint_signature"] = True
+                holds, error = _checkpoint_signature_holds(log_key, checkpoint_text,
+                                                           signature_line)
+                if holds:
+                    report.checks["checkpoint_signature"] = True
+                elif error.startswith("CHECKPOINT_LINE_ENDINGS") or error == "CHECKPOINT_MALFORMED":
+                    # The note cannot be read in one form, so the signature
+                    # cannot be checked. That is an open state and not a
+                    # failure of the signature.
+                    report.unreachable(error)
+                    report.checks["checkpoint_signature"] = None
+                else:
+                    report.fail(error)
+                    report.checks["checkpoint_signature"] = False
             report.observed["checkpoint_tree_id"] = checkpoint.get("tree_id")
             if report.checks.get("inclusion_proof"):
                 if checkpoint["root_hash"] != bytes.fromhex(str(inclusion.get("rootHash"))):
@@ -444,6 +545,102 @@ def verify(bundle_dir: Path, anchor_path: Path) -> dict:
     return _finish(report)
 
 
+def _verdict(value) -> str:
+    """Turn one check into a verdict of its own dimension.
+
+    A check that failed is a mismatch of the thing it checked. A check that
+    could not be carried out is not a failure: the evidence may be sound, but
+    this verifier cannot say so, so the dimension stays undecided.
+    """
+    if value is True:
+        return "MATCH"
+    if value is False:
+        return "MISMATCH"
+    return "INDETERMINATE"
+
+
+def _dimensions(report: Report) -> dict:
+    """Split the verdict into the dimensions it actually covers.
+
+    The total verdict of the bundle says whether the material that travels
+    with it agrees with itself. It does not say whether the log of the
+    transparency service shows the same state to every observer. Those are
+    two different claims, and a single MATCH must not carry both of them.
+
+    The bundle carries no checkpoint of an observer outside the operating
+    domain of the log, so the question whether the log was shown a different
+    view to a different observer cannot be decided from it at all. That
+    dimension stays undecided and is reported as such.
+    """
+    dimensions = {
+        "checkpoint_signature_status": _verdict(report.checks.get("checkpoint_signature")),
+        "inclusion_proof_status": _verdict(report.checks.get("inclusion_proof")),
+        "consistency_proof_status": _verdict(report.checks.get("consistency_proof")),
+        "publisher_signature_status": _verdict(report.checks.get("publisher_signature")),
+        "time_proof_status": _verdict(report.checks.get("timestamp_proof")),
+        "trust_root_status": _verdict(report.checks.get("trust_root_log_key")),
+        "independent_witness_status": "INDETERMINATE",
+        "split_view_status": "INDETERMINATE",
+        "global_log_consistency": "INDETERMINATE",
+    }
+    return dimensions
+
+
+def _layers(report: Report) -> dict:
+    """The states that stand beside the total verdict.
+
+    The total verdict of the bundle says whether the material that travels
+    with it agrees with itself. The layers below name the questions that the
+    total does not answer, and they are not merged into the total: a reader
+    that sees only one of them will read it as the answer to a question that
+    it does not answer.
+
+    A layer that this report cannot decide says so and is not filled with a
+    value from another question.
+    """
+    return {
+        "implementation_scope": "SOFTWARE_AND_EVIDENCE_LAYER_ONLY",
+        "preservation_status": "NOT_DECIDED_HERE",
+        "log_verification_status": _verdict(report.checks.get("consistency_proof")),
+        "witness_status": "NO_INDEPENDENT_WITNESS_AVAILABLE",
+        "adoption_status": "NOT_DECIDED_HERE",
+    }
+
+
+def _layer_notes(layers: dict) -> dict:
+    """The reading of each layer, next to the layer itself."""
+    return {
+        "implementation_scope_note": (
+            "The check covers the bytes of the anchor, the entry of the "
+            "transparency log, the Merkle path of that entry, the signature "
+            "of the publisher, the signed checkpoint of the log, the "
+            "consistency proof between two named checkpoints, the time stamps "
+            "of a third party and the trust roots that were fixed beforehand. "
+            "It does not cover the engineering of what the anchor describes, "
+            "and it does not cover whether the log showed the same state to "
+            "every observer."),
+        "preservation_status_note": (
+            "The bundle carries no record of the mirrors that keep the bytes "
+            "of the anchor, so this report does not decide whether the bytes "
+            "are preserved. The record of the mirrors is published beside "
+            "this one."),
+        "log_verification_status_note": (
+            "The consistency proof between the state at the moment of the "
+            "publication and the checkpoint of the bundle was recomputed, and "
+            "this layer holds that verdict. It says that two named "
+            "checkpoints agree. It says nothing about the rest of the log, "
+            "which is what the witness layer is about."),
+        "witness_status_note": (
+            "The bundle carries no checkpoint of an observer outside the "
+            "operating domain of the log, so no independent witness exists "
+            "for this publication and the layer says so."),
+        "adoption_status_note": (
+            "The bundle carries no record of a third party that reproduced "
+            "the result, so this report does not decide whether the "
+            "publication was adopted outside this project."),
+    }
+
+
 def _finish(report: Report) -> dict:
     failed = [key for key, value in report.checks.items() if value is False]
     if report.blocked_state:
@@ -456,11 +653,25 @@ def _finish(report: Report) -> dict:
         report.status = "MATCH"
     else:
         report.status = "INDETERMINATE"
+    report.dimensions = _dimensions(report)
+    layers = _layers(report)
+    notes = _layer_notes(layers)
     return {
         "report_type": "ANCHOR_BUNDLE_VERIFICATION",
         "report_schema": REPORT_SCHEMA,
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "status": report.status,
+        "dimensions": report.dimensions,
+        "implementation_scope": layers["implementation_scope"],
+        "preservation_status": layers["preservation_status"],
+        "log_verification_status": layers["log_verification_status"],
+        "witness_status": layers["witness_status"],
+        "adoption_status": layers["adoption_status"],
+        "implementation_scope_note": notes["implementation_scope_note"],
+        "preservation_status_note": notes["preservation_status_note"],
+        "log_verification_status_note": notes["log_verification_status_note"],
+        "witness_status_note": notes["witness_status_note"],
+        "adoption_status_note": notes["adoption_status_note"],
         "checks": report.checks,
         "findings": report.findings,
         "notes": report.notes,
@@ -479,7 +690,33 @@ def _finish(report: Report) -> dict:
                  "statement and not a statement that the publisher is "
                  "trustworthy. The publisher identity is checked as a key; the "
                  "name inside the certificate is a self declared name."),
+        "dimension_note": ("The total verdict covers the material that "
+                           "travels with the bundle. It does not cover the "
+                           "question whether the log of the transparency "
+                           "service showed the same state to every observer: "
+                           "the bundle carries no checkpoint of an observer "
+                           "outside the operating domain of the log, so "
+                           "independent_witness_status, split_view_status and "
+                           "global_log_consistency stay INDETERMINATE. Proof "
+                           "that a proof holds between two given checkpoints "
+                           "is not proof that no fork exists."),
     }
+
+
+def _exit_code(status: str) -> int:
+    """The exit code of the check, kept apart from the verdict.
+
+    A script that ends with code zero is read by a pipeline as "it passed".
+    The verdict of this verifier is therefore always printed next to the exit
+    code, so that an undecided result is never read as a complete one.
+    """
+    if status == "MATCH":
+        return 0
+    if status == "MISMATCH":
+        return 2
+    if status == "BLOCKED":
+        return 3
+    return 0
 
 
 def main() -> int:
@@ -487,14 +724,26 @@ def main() -> int:
         description="Check the offline proof bundle of a published anchor.")
     parser.add_argument("--bundle", required=True, help="directory of the bundle")
     parser.add_argument("--anchor", required=True, help="file of the anchor bytes")
+    parser.add_argument("--trust-roots", help="file of the trust roots that were "
+                                               "fixed before the bundle arrived")
     parser.add_argument("--json", action="store_true", help="print the report as JSON")
     args = parser.parse_args()
 
-    report = verify(Path(args.bundle).resolve(), Path(args.anchor).resolve())
+    trust_roots = Path(args.trust_roots).resolve() if args.trust_roots else None
+    report = verify(Path(args.bundle).resolve(), Path(args.anchor).resolve(), trust_roots)
+    code = _exit_code(report["status"])
     if args.json:
+        report["process_exit_code"] = code
         print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))
-        return 0 if report["status"] == "MATCH" else 1
+        return code
     print("BUNDLE_STATUS=%s" % report["status"])
+    print("VERIFICATION_STATUS=%s" % report["status"])
+    print("PROCESS_EXIT_CODE=%d" % code)
+    for name in ("implementation_scope", "preservation_status",
+                 "log_verification_status", "witness_status", "adoption_status"):
+        print("LAYER %-28s %s" % (name, report[name]))
+    for name in sorted(report["dimensions"]):
+        print("DIMENSION %-36s %s" % (name, report["dimensions"][name]))
     for name in sorted(report["checks"]):
         value = report["checks"][name]
         print("CHECK %-38s %s" % (name, {True: "YES", False: "NO", None: "OPEN"}[value]))
@@ -506,7 +755,7 @@ def main() -> int:
         print("NOTE=%s" % note)
     for finding in report["findings"]:
         print("FINDING=%s" % finding)
-    return 0 if report["status"] == "MATCH" else 1
+    return code
 
 
 if __name__ == "__main__":
