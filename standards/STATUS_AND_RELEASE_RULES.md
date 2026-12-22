@@ -7,8 +7,24 @@
 - COMPLETED 后 outcome 可为 PASS/FAIL/BLOCKED/REVIEW_REQUIRED/NOT_APPLICABLE。
 - 已发布记录不得原位覆盖；修订必须创建新 run_id。
 
+## 证据判定与测试/CI 状态的区分（R29-02）
+
+证据判定只使用四态：MATCH / MISMATCH / INDETERMINATE / BLOCKED，不使用 PASS。
+以下三种结果属于不同域，不得互相改写：
+
+| 域 | 规范形式 | 示例 | 是否项目证据判定 |
+| --- | --- | --- | --- |
+| 测试数量 | `<n> passed` | 281 passed | 否 |
+| CI 平台执行结果 | `<name>=success` | gate=success | 否 |
+| 工具内部结果 | `<field>=OK` | protected_facts=OK | 否 |
+| 证据判定 | `<field>=<state>` | anchor_binding_status=INDETERMINATE | 是 |
+
+机器报告禁止输出 `ALL_CHECKS=PASS`；改用 `CHECKS_COMPLETED=<n>/<n>` 与
+`CHECK_RESULT=<state>`。完整机器可读规则见 `standards/verdict-vocabulary.json`。
+
 ## 关键禁止事项
 
+0. `ALL_CHECKS=PASS`：非法（混淆测试计数与证据判定）。
 1. NOT_RUN + PASS：非法。
 2. execution_status != COMPLETED + PASS：非法。
 3. failed > 0 + PASS：非法。

@@ -8,12 +8,25 @@ the same directory and then renames it over the target with os.replace, which
 is atomic on the same filesystem. A concurrent reader therefore sees either
 the complete old bytes or the complete new bytes, never a partial file.
 
-This does not make concurrent rebuild and testing safe by itself: a reader can
-still see a complete but newer object. The release rebuild therefore runs to
-completion before the full test suite starts, and the inputs a test copies to
-its own temporary directory stay read-only for that test. This module only
-removes the torn-write failure mode; the process-ordering rule is enforced by
-the rebuild driver and documented in the round report.
+Round 29 (R29-03) boundary: atomic replacement solves the torn-write problem,
+not the multi-writer logical race. If two generators both read old inputs and
+each writes a complete file, the later os.replace can overwrite the newer
+version with a stale one. Atomic replace guarantees a reader sees whole bytes;
+it does not serialize writers or order their decisions. This module is NOT a
+lock service and does not provide a concurrency transaction.
+
+The minimal rule used by this project, enforced by the rebuild driver and
+documented in verify/ATOMIC_GENERATION.md, is:
+
+  * one writer for a release chain; no concurrent rebuild of the same chain;
+  * verify input digests before writing;
+  * recompute output digests after writing;
+  * freeze inputs and finish the chain before the full test suite starts.
+
+The temp file is created in the target's own directory, flushed and fsynced
+before os.replace, so it is on the same filesystem. Directory-level sync is
+platform-dependent and is not claimed here. A reader can still see a complete
+but newer object; the process rule above, not this helper, prevents that.
 
 Standard library only. No network, no credentials.
 """

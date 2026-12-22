@@ -22,8 +22,17 @@ four-state verdict to the role separation:
 
 It adds no algorithm and creates no digest cycle: the map is an appended
 record, not an input to the digests it names. This tool is offline: it reads
-commit fields from records and never fetches git objects, so object-level
-obtainability stays INDETERMINATE and is never promoted by a record MATCH.
+commit fields from records and never fetches git objects. Round 29 (R29-01)
+therefore reports three explicit layers so a record MATCH is never restated as
+an object-content verification:
+
+  * commit_source_record_status    - the declaring records agree (MATCH here)
+  * commit_object_retrieval_status - git objects obtained (INDETERMINATE here)
+  * commit_role_content_status     - tree contents checked (INDETERMINATE here)
+
+Object retrieval and role content stay INDETERMINATE. Only a verifier that
+actually fetches the object and inspects its tree may raise them, and a real
+content contradiction would be MISMATCH. No such verifier exists here.
 
 Status: MATCH / MISMATCH / INDETERMINATE / BLOCKED. Never PASS.
 Software and evidence layer only. No network, no credentials, standard library.
@@ -149,12 +158,20 @@ def check(base: Path) -> tuple:
     else:
         role_status = "MATCH"
 
+    # R29-01: three explicit layers. A record-level MATCH proves only that the
+    # declaring records agree. It does NOT prove the git objects were obtained
+    # or that their tree contents match the roles claimed. Those two layers
+    # stay INDETERMINATE because this offline tool never fetches an object or
+    # inspects a tree. Keeping them as separate named fields prevents a record
+    # MATCH from being restated as an object-content verification.
     fields = {
         "contract_source_commit": declared_contract,
         "release_source_commit": declared_release,
         "commits_are_equal": "true" if equal_commits else "false",
-        "commit_source_role_separation_status": role_status,
+        "commit_source_record_status": role_status,
         "commit_object_retrieval_status": "INDETERMINATE",
+        "commit_role_content_status": "INDETERMINATE",
+        "commit_source_role_separation_status": role_status,
         "commit_source_mapping_status": declared_status or "INDETERMINATE",
     }
 
@@ -195,8 +212,12 @@ def main() -> int:
         "findings": findings,
         "object_scope_note": (
             "This offline verifier reads commit fields from records and never "
-            "fetches git objects. commit_object_retrieval_status is therefore "
-            "INDETERMINATE and is not promoted by a record-level MATCH."),
+            "fetches git objects. commit_source_record_status may be MATCH "
+            "because the declaring records agree, but "
+            "commit_object_retrieval_status and commit_role_content_status "
+            "stay INDETERMINATE. A record MATCH is not a statement that an "
+            "object was obtained or that its tree contents were checked, and "
+            "is never promoted to one."),
         "review_status": "NOT_REVIEWED",
         "engineering_validity": "NOT_JUDGED",
         "trust_verification_status": "NOT_JUDGED",

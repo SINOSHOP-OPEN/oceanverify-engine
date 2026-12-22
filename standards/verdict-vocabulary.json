@@ -1,0 +1,58 @@
+{
+  "schema": "OV-VERDICT-VOCABULARY-1",
+  "boundary": "Software and evidence layer vocabulary. Separates three concept domains that must never be restated as one another. This is a semantic rule, not an engineering-validity, physical-safety, regulatory or publisher-trust claim.",
+  "purpose": "Prevent a test count, a CI platform status or a tool-local OK string from being reported as a project evidence verdict, and prevent the four-state evidence verdict from being written as PASS.",
+  "domains": {
+    "TEST_COUNT": {
+      "kind": "count of executed test cases",
+      "canonical_form": "<n> passed",
+      "example": "281 passed",
+      "is_project_verdict": false,
+      "note": "A test framework result. It is not a project evidence verdict and must not be written as MATCH."
+    },
+    "CI_PLATFORM_STATUS": {
+      "kind": "continuous-integration platform job outcome",
+      "canonical_form": "<name>=success",
+      "example": "remote-replay=success",
+      "allowed_values": ["success", "failure", "cancelled", "skipped"],
+      "is_project_verdict": false,
+      "note": "A platform execution result. It says the job ran; it is not a project evidence verdict."
+    },
+    "TOOL_LOCAL_RESULT": {
+      "kind": "a single tool's internal check result",
+      "canonical_form": "<field>=OK",
+      "examples": ["protected_facts=OK", "VERSION_GOVERNANCE=OK", "CI_REQUIRED=OK"],
+      "is_project_verdict": false,
+      "note": "May stay in tool output. It must not be interpreted as an independent engineering certification or as a project verdict."
+    },
+    "EVIDENCE_VERDICT": {
+      "kind": "project evidence verdict",
+      "canonical_form": "<field>=<state>",
+      "allowed_states": ["MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED"],
+      "forbidden_states": ["PASS", "FAIL", "OK", "SUCCESS"],
+      "is_project_verdict": true,
+      "note": "The only domain that is a project evidence verdict. PASS is not a state in this domain and must never be used here."
+    }
+  },
+  "machine_report_rule": {
+    "forbidden_line": "ALL_CHECKS=PASS",
+    "reason": "Combines a check count with a PASS token that belongs to the test/CI domains, and presents it as an overall verdict.",
+    "replacement": {
+      "count_line": "CHECKS_COMPLETED=<n>/<n>",
+      "verdict_line": "CHECK_RESULT=<state>"
+    },
+    "verdict_condition": "CHECK_RESULT may be MATCH only when every checked object's digest, contract and expected result agree. Otherwise use MISMATCH, INDETERMINATE or BLOCKED under the four-state rule.",
+    "example": "CHECKS_COMPLETED=28/28\nCHECK_RESULT=MATCH"
+  },
+  "never_promoted": [
+    "TEST_COUNT must not become EVIDENCE_VERDICT",
+    "CI_PLATFORM_STATUS must not become EVIDENCE_VERDICT",
+    "TOOL_LOCAL_RESULT must not become EVIDENCE_VERDICT",
+    "source_map_status=CURRENT must not promote anchor_binding_status, trust_verification_status or publisher_trust",
+    "A record-level MATCH must not promote commit_object_retrieval_status or commit_role_content_status"
+  ],
+  "unjudged_fields": ["engineering_validity", "trust_verification_status", "publisher_trust"],
+  "unjudged_value": "NOT_JUDGED",
+  "review_field": "review_status",
+  "review_value": "NOT_REVIEWED"
+}

@@ -60,14 +60,30 @@ def _make_equal_commit_sandbox(base: Path, commit: str) -> None:
         _write(base, rel, obj)
 
 
-def test_the_published_map_matches_with_distinct_roles():
+def test_the_published_map_matches_at_record_layer_only():
     status, findings, fields = cs.check(ROOT)
     assert findings == []
     assert status == "MATCH"
     assert fields["contract_source_commit"] != fields["release_source_commit"]
     assert fields["commits_are_equal"] == "false"
-    assert fields["commit_source_role_separation_status"] == "MATCH"
+    assert fields["commit_source_record_status"] == "MATCH"
+    # R29-01: a record MATCH never raises object retrieval or role content.
     assert fields["commit_object_retrieval_status"] == "INDETERMINATE"
+    assert fields["commit_role_content_status"] == "INDETERMINATE"
+
+
+def test_equal_commit_record_match_does_not_verify_object_content(tmp_path):
+    base = _sandbox(tmp_path)
+    _make_equal_commit_sandbox(base, "a" * 40)
+    status, findings, fields = cs.check(base)
+    assert findings == []
+    assert status == "MATCH"
+    assert fields["commits_are_equal"] == "true"
+    # The declaration is only a record-level claim. With no object fetch the
+    # two object layers remain undecided, even though the roles are equal.
+    assert fields["commit_source_record_status"] == "MATCH"
+    assert fields["commit_object_retrieval_status"] == "INDETERMINATE"
+    assert fields["commit_role_content_status"] == "INDETERMINATE"
 
 
 def test_equal_commits_with_declared_dual_role_are_a_match(tmp_path):

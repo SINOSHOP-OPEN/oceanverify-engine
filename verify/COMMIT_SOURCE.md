@@ -70,10 +70,28 @@ only stops rejecting a legitimate one-commit release.
   confirmed by the lock and all three release records.
 
 It is not a verdict on any transparency log, any time stamp, any publisher or
-any engineering property. `commit_object_retrieval_status` stays
-`INDETERMINATE`: this offline tool reads commit fields from records and never
-fetches git objects. MATCH never replaces `engineering_validity`, which stays
-`NOT_JUDGED`, or `review_status`, which stays `NOT_REVIEWED`.
+any engineering property. MATCH never replaces `engineering_validity`, which
+stays `NOT_JUDGED`, or `review_status`, which stays `NOT_REVIEWED`.
+
+## Three status layers (round 29)
+
+A record-level MATCH must not be restated as an object-content verification.
+The result therefore names three independent layers:
+
+| field | what it reports | value in this tool |
+| --- | --- | --- |
+| `commit_source_record_status` | the declaring records agree with the map and with one another | MATCH here when the records are consistent |
+| `commit_object_retrieval_status` | the git objects were actually obtained | INDETERMINATE (no object fetch) |
+| `commit_role_content_status` | the tree contents were checked against the claimed roles | INDETERMINATE (no tree inspection) |
+
+This tool reads commit fields from records and never fetches a git object, so
+the two object layers stay `INDETERMINATE`. When both fields name one commit
+and `same_commit_carries_both_roles=true`, the record layer may be MATCH, but
+that only means the records declare the dual role. It does not prove the
+commit tree actually contains both the contract and the release source. Only
+a verifier that fetches the object and inspects the tree may raise those
+layers; a real content contradiction would be MISMATCH. No such verifier is
+part of this offline tool.
 
 ## No digest cycle
 
