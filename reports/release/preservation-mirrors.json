@@ -9,8 +9,8 @@
   },
   "acceptance_states": {
     "CROSS_MIRROR_CONTENT_MATCH": "INDETERMINATE",
-    "MIRROR_A_DIGEST": "MATCH",
-    "MIRROR_A_RETRIEVAL": "MATCH",
+    "MIRROR_A_DIGEST": "INDETERMINATE",
+    "MIRROR_A_RETRIEVAL": "INDETERMINATE",
     "MIRROR_B_DIGEST": "INDETERMINATE",
     "MIRROR_B_RETRIEVAL": "INDETERMINATE",
     "RETENTION_POLICY_AVAILABLE": "MATCH"
@@ -24,31 +24,44 @@
       "rule_now": "A mirror is read as bytes. The bytes are never decoded as text and never written back, because a text decoding of the body changes the bytes that are compared.",
       "subject": "the archive service loses the line endings of the anchor",
       "true_cause": "The retrieval on our side decoded the body as text and read it with the line endings of the platform normalised. The stored bytes were the whole time identical to the bytes of the anchor."
+    },
+    {
+      "corrected_at": "2026-12-22T14:19:34+00:00",
+      "current_state": "The subject is the anchor of this round at https://paste.rs/rigoK with 1724 bytes. No mirror outside the archive is known to hold these bytes yet, so the states of the mirrors are INDETERMINATE and the completeness of the preservation is INDETERMINATE.",
+      "evidence": "The publication record names the anchor of this round and its digest. The retrieval from the Internet Archive was attempted and every attempt was refused by the network before a body was received.",
+      "previous_claim": "The subject of the record was the anchor of the previous round at https://paste.rs/53OVT with 1210 bytes, and the Internet Archive was said to hold those bytes.",
+      "why": "The record describes the bytes of the anchor that the current publication names. Keeping the previous subject would have described an anchor that is no longer published, and the publication record and the record would have disagreed."
     }
   ],
   "maintenance_note": "Each mirror keeps the time of its last successful retrieval, its last verification and its last attempt, a failure counter and an error category. These are refreshed only by a real retrieval; they are never copied forward as a claim of freshness. verification_scope names what was checked and source_commit names the tree the check belonged to.",
   "mirrors": [
     {
-      "attempts": [],
-      "consecutive_failures": 0,
-      "digest_status": "MATCH",
-      "error_category": null,
+      "attempts": [
+        {
+          "attempted_at": "2026-12-22T14:19:34+00:00",
+          "outcome": "BLOCKED",
+          "reason": "The mirror did not answer for this subject. The address of the Internet Archive returned a transport refusal from the network on every attempt, and no snapshot of this subject is known to exist yet. The bytes of the previous anchor remain held there and the evidence of that is kept in the corrections of this record."
+        }
+      ],
+      "consecutive_failures": 1,
+      "digest_status": "INDETERMINATE",
+      "error_category": "TRANSPORT_REFUSAL_OR_NO_SNAPSHOT_OF_THIS_SUBJECT_YET",
       "independence_from_publisher": true,
-      "last_attempt_at": "2026-12-21T15:39:07+00:00",
-      "last_successful_retrieval": "2026-12-21T15:39:07+00:00",
-      "last_verified_at": "2026-12-21T15:39:07+00:00",
-      "measured_at": "2026-12-21T15:39:07+00:00",
+      "last_attempt_at": "2026-12-22T14:19:34+00:00",
+      "last_successful_retrieval": null,
+      "last_verified_at": null,
+      "measured_at": null,
       "name": "internet-archive-wayback",
-      "observed_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
-      "observed_size_bytes": 1210,
+      "observed_sha256": null,
+      "observed_size_bytes": null,
       "operator": "Internet Archive",
       "operator_domain": "internet-archive",
       "retention_policy_status": "MATCH",
       "retention_policy_url": "https://archive.org/about/terms.php",
-      "retrieval_status": "MATCH",
-      "retrieval_url": "https://web.archive.org/web/2026id_/https://paste.rs/53OVT",
+      "retrieval_status": "INDETERMINATE",
+      "retrieval_url": "https://web.archive.org/web/2026id_/https://paste.rs/rigoK",
       "retrieval_url_note": "The id_ form hands back the stored bytes without the toolbar that the service otherwise adds to a page.",
-      "source_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+      "source_commit": "",
       "verification_scope": "The raw bytes returned by the mirror at the retrieval URL are compared with the subject SHA-256. One operator domain only."
     },
     {
@@ -111,11 +124,11 @@
   "preservation_status": "ONE_MIRROR_ONLY",
   "preservation_status_note": "MIRROR_A_RETRIEVAL and MIRROR_A_DIGEST say that the first mirror answered with the expected bytes when it was last asked. They do not say that the bytes will be there later. A retention policy that answers today is not a guarantee of future retrieval. The time of the last successful retrieval and the time of the last verification are kept for each mirror, and both have to be refreshed by a new retrieval rather than copied forward.",
   "subject": {
-    "carrier_url": "https://paste.rs/53OVT",
+    "carrier_url": "https://paste.rs/rigoK",
     "kind": "external-anchor-bytes",
     "note": "The bytes of the anchor are held outside the archive that the anchor describes.",
-    "sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
-    "size_bytes": 1210
+    "sha256": "7da14cd17b999ad67b823eff2c0370cf27b035d0076497d85478847df8955c2c",
+    "size_bytes": 1724
   },
   "zenodo_candidate": {
     "operator": "CERN",

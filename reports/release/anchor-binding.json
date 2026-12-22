@@ -1,14 +1,14 @@
 {
   "binding_claim": {
     "kind": "NO_CLAIM_PENDING_EXTERNAL_WITNESS",
-    "note": "The external witnesses obtained in rounds 21 to 24 commit to the external anchor, not to the release integrity anchor rebuilt in round 25. The publisher makes no claim that those historical proofs bind the current release anchor."
+    "note": "The external witnesses of this round commit to the external anchor that was published for this release. They do not commit to the internal release anchor that is rebuilt with every publication, and the publisher makes no claim that they do."
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "7bf6183838be771ef75dae529ff6f2c95aaf47a7d815aa288e26269d46233b8e",
-    "preserved_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
-    "timestamped_object_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
-    "witnessed_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde"
+    "current_release_anchor_sha256": "a04936839476dbd269d9c4da2885bd18affe871c1a8a4990f876728d4fd62967",
+    "preserved_anchor_sha256": "7da14cd17b999ad67b823eff2c0370cf27b035d0076497d85478847df8955c2c",
+    "timestamped_object_sha256": "7da14cd17b999ad67b823eff2c0370cf27b035d0076497d85478847df8955c2c",
+    "witnessed_anchor_sha256": "7da14cd17b999ad67b823eff2c0370cf27b035d0076497d85478847df8955c2c"
   },
   "binding_schema": "OV-ANCHOR-BINDING-1",
   "boundary": "Software and evidence layer only. This record says which object each external witness commits to. A MATCH of the witness chain is not a statement that the current release anchor was witnessed, and never a statement of engineering validity, physical safety, regulatory compliance or publisher trust.",
@@ -22,25 +22,25 @@
     },
     "current_release_anchor_sha256": {
       "evidence_file": "reports/release/release-anchor.json",
-      "evidence_source_sha256": "e73cd7abf169aef5764c1487a4f010571395adddeb401a6d3bcb799fe8632bb0",
+      "evidence_source_sha256": "e8a298152a747351f092a3ae961e5fc32b488c24626a0dc86fddd868af6cfeac",
       "field_in_evidence": "anchor_sha256",
       "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
     },
     "preserved_anchor_sha256": {
       "evidence_file": "reports/release/preservation-mirrors.json",
-      "evidence_source_sha256": "32a4dec93c728770b4957d9ff246e255853fd9b7cc788475579e5c3168f92d85",
+      "evidence_source_sha256": "6cdf309d0edde7cbfba2b878ef11022fd13cd84df357b895ab1beeb9c3524a95",
       "field_in_evidence": "subject.sha256",
       "read_method": "Read the mirror snapshot as raw bytes and record subject.sha256."
     },
     "timestamped_object_sha256": {
       "evidence_file": "reports/release/anchor-publication/timestamp-proof.json",
-      "evidence_source_sha256": "d2a6bb464e29e04a9a3aa2c73a0d8033ec20bcda346fbd8c79b2ea594b92928d",
+      "evidence_source_sha256": "ad2e1fb43c3f08648556ed56910ba19c2e2fe18f1512837e8e158786b3c2683c",
       "field_in_evidence": "imprint",
       "read_method": "Verify the RFC 3161 token message imprint recorded as imprint."
     },
     "witnessed_anchor_sha256": {
       "evidence_file": "reports/release/anchor-publication.json",
-      "evidence_source_sha256": "f27dc02da81b57fae17f77f872ec1b4285c3a8518b70efb966c4391b407aa2d4",
+      "evidence_source_sha256": "3480a4d915340069f596e949f11e03bc4ac4b9660f87ad92d7798240aca749b6",
       "field_in_evidence": "anchor.sha256",
       "read_method": "Re-parse the Rekor entry and publisher signature record and read anchor.sha256."
     }
@@ -53,7 +53,7 @@
       "size_bytes": 1210
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "7bf6183838be771ef75dae529ff6f2c95aaf47a7d815aa288e26269d46233b8e",
+      "anchor_sha256": "a04936839476dbd269d9c4da2885bd18affe871c1a8a4990f876728d4fd62967",
       "role": "the internal digest of the release chain rebuilt in round 33; it binds the publication manifest, and the publication manifest names the join manifest, so the chain from the anchor to the entry point of a remote participant is closed inside this repository. It still has no witness of its own: the witness is the external anchor",
       "schema": "OV-RELEASE-ANCHOR-1"
     }

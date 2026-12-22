@@ -1,49 +1,49 @@
 {
-  "checked_at": "2026-12-20T06:02:44+00:00",
+  "checked_at": "2026-12-22T14:13:34+00:00",
   "checks": [
     {
-      "command": "python gate_public.py",
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe gate_public.py",
       "exit": 0,
-      "tail_sha256": "2bc99282a31b494caad794d48aa9761c48b4d487fc82fb835e9adb8f329a20d9"
+      "tail_sha256": "41ae8b7d5938b99e66684a5ab0ce48343ff5c4037e9c3f5a42e1dd156e6f9289"
     },
     {
-      "command": "python tools/contract_conformance.py --check-report",
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/contract_conformance.py --check-report",
       "exit": 0,
-      "tail_sha256": "0771efadf807af5673e51e12bb9fd05c9b757a51f1bf224a13d16c84d9eb69d5"
+      "tail_sha256": "98bc9dcb9e22ea85d80b84ff7fc961cb3a3de27dbda4aa304177571592a11efb"
     },
     {
-      "command": "python tools/verify_contract_version.py --offline",
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_contract_version.py --offline",
       "exit": 0,
       "tail_sha256": "8a09bf8f1496667dd172a6c393bfa9b0a02389717c1fafe8bb5b2d39e6f0ef6c"
     },
     {
-      "command": "python tools/verify_fixture_baseline.py",
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_fixture_baseline.py",
       "exit": 0,
       "tail_sha256": "97105ccc39d5216c3601de5580e89bc3e69df69a8483296f2c730a7135415d41"
     },
     {
-      "command": "python tools/verify_tool_integrity.py",
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_tool_integrity.py",
       "exit": 0,
-      "tail_sha256": "84176ea83628799d7276a9ab7d7136c0305a40c5440a023f7a71416203e818f8"
+      "tail_sha256": "ca2aa74eb9e8172d91e43efe72d8380f4ee3d3ca0c67ddf59c208a8848f8e690"
     },
     {
-      "command": "python tools/verify_conformance.py",
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_conformance.py",
       "exit": 0,
       "tail_sha256": "481ed54641bfe230fd0423272c81596ffa7b37a3fbbb0c259391fcbb5cec6402"
     },
     {
-      "command": "python -m pytest -q",
-      "exit": 0,
-      "tail_sha256": "1b6133649350d959f27246b6c2877ae2da9b451d3da3bbe2f190a4b8c5508974"
+      "command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe -m pytest -q",
+      "exit": 1,
+      "tail_sha256": "9de17e8bb1d5f83cdf5a1679e6cff0b6f05b62e34d1b009d8ca2f93472b01168"
     }
   ],
   "recomputed_digests": {
-    "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
-    "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
-    "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743"
+    "conformance_payload_sha256": "3dd83c692083f2c2db81c130573b94db25987ab3b76eaa38f29cd5ab1ffb8e71",
+    "contract_sha256": "6b91a3badd78ff4a387b005f70b204f35b14eb38cae5a7132626497ddc907e11",
+    "fixture_baseline_sha256": "e2cc2f620dddd45cf487bec65a25d81bafb507cdd4c4b5465c5949086bd21126"
   },
-  "release_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+  "release_commit": "a13b5f57fcfd00fa416bbb57784c28cd55276da7",
   "report_type": "REPLAY_RESULT",
   "repository": "SINOSHOP-OPEN/oceanverify-engine",
-  "status": "MATCH"
+  "status": "MISMATCH"
 }

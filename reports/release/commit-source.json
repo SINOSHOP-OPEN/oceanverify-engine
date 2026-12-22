@@ -4,30 +4,30 @@
   "contract_source_commit": {
     "commit": "553ab082f2e5cf3e5f79d62040278c3436b6f7eb",
     "declared_in": "standards/public-risk-rule-contract.lock.json:canonical_commit",
+    "does_not_prove": "which tree the published release package was built from",
     "meaning": "The commit whose tree holds the canonical rule contract. Contract version governance (the online check) fetches the contract from this commit.",
-    "proves": "which tree the rule contract content came from",
-    "does_not_prove": "which tree the published release package was built from"
+    "proves": "which tree the rule contract content came from"
   },
+  "no_digest_cycle": "This record reads commit fields from the records above and is not itself listed in the publication manifest, the artifact list or the source-tree manifest. It is an appended map, not an input to the digests it names, so it cannot enter a circular dependency.",
   "release_source_commit": {
-    "commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+    "commit": "a13b5f57fcfd00fa416bbb57784c28cd55276da7",
     "declared_in": [
       "reports/release/release-manifest.json:release_commit",
       "reports/release/source-tree-manifest.json:source_commit",
       "reports/release/replay-result.json:release_commit"
     ],
+    "does_not_prove": "which tree the rule contract content was read from",
     "meaning": "The complete source-tree commit that the published release package and the remote replay correspond to. The source-tree manifest binds the final source tree at this commit.",
-    "proves": "which complete source tree the published archive and the replay were built from",
-    "does_not_prove": "which tree the rule contract content was read from"
+    "proves": "which complete source tree the published archive and the replay were built from"
   },
   "role_separation": {
-    "the_two_fields_have_distinct_roles": true,
-    "same_commit_carries_both_roles": false,
-    "role_definition": "contract_source_commit and release_source_commit are two distinct ROLES. The roles are distinct by definition, but the two hashes are not required to differ. A single commit that contains the contract, the release source tree and the publication manifest is a legitimate one-commit release.",
-    "equal_commit_rule": "If the two hashes are equal, the record must declare same_commit_carries_both_roles=true and the single commit must be confirmed both by the contract lock and by all three release records. Only then is the equal case MATCH.",
     "current_instance": "In this release the contract source commit and the release source commit are different commits. The release evidence that belongs to the release source commit is NOT attributed to the contract source commit, and the contract version evidence is NOT presented as evidence about the release package.",
+    "equal_commit_rule": "If the two hashes are equal, the record must declare same_commit_carries_both_roles=true and the single commit must be confirmed both by the contract lock and by all three release records. Only then is the equal case MATCH.",
+    "role_definition": "contract_source_commit and release_source_commit are two distinct ROLES. The roles are distinct by definition, but the two hashes are not required to differ. A single commit that contains the contract, the release source tree and the publication manifest is a legitimate one-commit release.",
+    "same_commit_carries_both_roles": false,
+    "the_two_fields_have_distinct_roles": true,
     "two_stage_rule": "When a contract is published before a pointer update, the commit that first contains the contract is the contract source. The later commit that updates pointers and from which the final package is built is the release source. A proof of one is not a proof of the other."
   },
-  "no_digest_cycle": "This record reads commit fields from the records above and is not itself listed in the publication manifest, the artifact list or the source-tree manifest. It is an appended map, not an input to the digests it names, so it cannot enter a circular dependency.",
   "status": {
     "commit_source_mapping_status": "MATCH",
     "note": "MATCH here means only that the two commit fields are present, are recorded in the named files, agree across the records that restate them, and that the two roles are not cross-attributed. It is not a verdict on any log, publisher, object obtainability or engineering property."

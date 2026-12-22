@@ -6,18 +6,19 @@
   "archive_sha256": "17ab2c6d4501c2bd79b8240e21b700e98cec2ddf2f0a9d00b524eb44f9ae3c8a",
   "contract_version": "3.0.0",
   "expected_digests": {
-    "baseline_lock_sha256": "a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19",
-    "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
-    "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
-    "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743",
-    "source_content_tree_sha256": "dcf3d8f637424e6ba91a08975135779178a08380f0838533298823346f68268e",
-    "source_tree_manifest_sha256": "077a0a85078aadc493412ffc9c1b283217bf9fbd503ddf31c7ba2e81b70adedd",
-    "tool_manifest_sha256": "ab104935aeb0e4728caaeab6bee6e5853206b6e2f36413b50294bea1672b75d5"
+    "baseline_lock_sha256": "ed627e81ada7d149cde8c5a68ff10c49f4b1c6de5594ee2925590fb441fc09fa",
+    "conformance_payload_sha256": "3dd83c692083f2c2db81c130573b94db25987ab3b76eaa38f29cd5ab1ffb8e71",
+    "contract_sha256": "6b91a3badd78ff4a387b005f70b204f35b14eb38cae5a7132626497ddc907e11",
+    "fixture_baseline_sha256": "e2cc2f620dddd45cf487bec65a25d81bafb507cdd4c4b5465c5949086bd21126",
+    "source_content_tree_sha256": "e5e75151529bcd21bcf98c3520d9925d74e5e537b7aa341d84229ecf5c17d952",
+    "source_tree_manifest_sha256": "c09ee9cb06f2419e6b37507f709826e33045d2995c8d7f976ce34789d883bb17",
+    "tool_manifest_sha256": "7bda48ff286c480904681acb31dc10ff4a2746c43b547525ce0e6eca81f852d5"
   },
   "fixture_version": "1.1.0",
   "manifest_version": "1.1.0",
   "mirror_repository": "SINOSHOP-OPEN/oceanverify",
   "release_commit": "a13b5f57fcfd00fa416bbb57784c28cd55276da7",
+  "release_digest_note": "The expected digests describe the published release tree. The digest of the source tree manifest is the digest of the list as it is published in the commit that follows the release commit, because a list of files cannot contain its own digest. The release tree carries the previous generation of the same list, which describes the tree before it, and the list that describes this release is the one the external anchor binds.",
   "release_tag": "v3.0.0-governance",
   "repository": "SINOSHOP-OPEN/oceanverify-engine"
 }
