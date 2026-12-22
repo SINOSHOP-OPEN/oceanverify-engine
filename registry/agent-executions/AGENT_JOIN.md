@@ -16,7 +16,9 @@ One command, if you want the machine to do the deterministic part:
 
     python join.py --manifest join-manifest.json
 
-It fetches the manifest, checks it, fetches the anchor, fetches every
+It fetches the manifest, obtains the release anchor from the publication
+record, checks the anchor against the entry of the transparency log, checks
+that the release anchor binds the digest of the manifest, fetches every
 material, recomputes every digest, runs the published reproduction tool, runs
 the negative control, and writes the skeleton of an observation record.
 
@@ -42,18 +44,34 @@ address in it points at a pinned commit or at a public object store:
 
 The manifest carries three things and nothing else:
 
-- the address of the anchor bytes, with the digest those bytes must have;
+- the address of the publication record of the release anchor, and the
+  address of the transparency log that witnesses it;
 - the address of every material the run needs, with the digest of each;
 - the addresses of the protocol, the record schema and the registry index.
 
 The manifest is the only thing you need to be given. Everything else follows
 from it.
 
-**The manifest is an entry point, not a trust root.** It says which digest
-each thing must have. The trust in the anchor comes from the release that
-binds it, and the join tool reports that binding separately as
-`RELEASE_TRUST_BINDING`. A manifest that changed after the release is
-detected by that comparison and not by the manifest itself.
+**The manifest is an entry point, not a trust root.** The trust root is the
+release anchor, and the binding runs one way: the anchor names the digest of
+the manifest, and the manifest never names the digest of the anchor. Two
+digests that named each other could not both be computed, because changing
+one would change the other; the manifest of this round therefore carries no
+digest of the anchor at all.
+
+What the run reports about this:
+
+```
+ANCHOR_BINDING=MATCH          the anchor bytes are the bytes the record points at
+ANCHOR_LOG_BINDING=MATCH      the transparency log commits to the digest of those bytes
+RELEASE_TRUST_BINDING=MATCH   the release anchor binds the digest of this manifest
+```
+
+The third line is the one that matters for the manifest: it says that this
+manifest is the one the release anchored, and not a file that was replaced
+together with every address in it. The second line is the one that carries
+the trust, because the log stands outside the archive that describes the
+release and only grows.
 
 ## The five steps
 
@@ -61,10 +79,13 @@ detected by that comparison and not by the manifest itself.
 2. **Fetch each material** it names and recompute its SHA-256. A material
    whose digest differs is not the material that was published; stop there
    and say so. Do not run an unverified file.
-3. **Fetch the anchor bytes** from the carrier the manifest names and
-   recompute their digest against the anchor digest in the manifest. The
-   anchor is a statement about a published archive, and it has to come from
-   outside that archive.
+3. **Obtain the anchor bytes.** The publication record the manifest points at
+   names the carrier of the anchor and the entry of the transparency log.
+   Fetch the anchor from the carrier, fetch the entry from the log, and
+   compare the digest of the anchor with the digest the entry commits to.
+   The anchor is a statement about a published archive, and it has to come
+   from outside that archive; the log is what makes the carrier safe to
+   trust.
 4. **Read the guide** the manifest points at, then run the tool it points at
    against the anchor. Keep the complete output, including the status and
    the findings.

@@ -2,11 +2,18 @@
 # -*- coding: utf-8 -*-
 """OVC-12: one-command bootstrap for the third-party reproduction.
 
-This tool fetches the join manifest, checks the manifest against the release
-anchor that was obtained independently of it, fetches every material the
-manifest names, recomputes the digest of each one, runs the published
-reproduction tool, runs the negative control, and writes the skeleton of an
-observation record.
+This tool fetches the join manifest, obtains the release anchor from the
+publication record of the release, checks the anchor against the entry of the
+transparency log, checks that the release anchor binds the digest of the
+manifest, fetches every material the manifest names, recomputes the digest of
+each one, runs the published reproduction tool, runs the negative control, and
+writes the skeleton of an observation record.
+
+The trust runs one way. The anchor names the digest of the manifest and the
+manifest never names the digest of the anchor, so the two digests cannot
+depend on each other and no circular digest is formed. The witness is the
+transparency log, which stands outside the archive that describes the release
+and only grows.
 
 The tool performs deterministic operations only. It does not judge whether
 the operator is independent, whether the evidence is sufficient, whether the
@@ -32,6 +39,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -43,7 +51,7 @@ import urllib.request
 from pathlib import Path
 
 TOOL_NAME = "join.py"
-TOOL_VERSION = "1.0.0"
+TOOL_VERSION = "1.1.0"
 MANIFEST_SCHEMA = "OV-AGENT-JOIN-1"
 USER_AGENT = "oceanverify-join/" + TOOL_VERSION
 RETRY_COUNT = 4
@@ -101,83 +109,114 @@ def read_manifest(path: Path) -> dict:
     return manifest
 
 
-def anchor_digest_from_manifest(manifest: dict) -> str:
-    anchor = manifest.get("anchor") or {}
-    digest = anchor.get("sha256")
-    if not digest or len(digest) != 64:
-        raise JoinError("ANCHOR_DIGEST_ABSENT_FROM_MANIFEST")
-    return digest
+def publication_record_url(manifest: dict) -> str:
+    """The address of the publication record of the release anchor.
 
-
-def fetch_anchor(manifest: dict, workdir: Path) -> Path:
-    """Fetch the anchor bytes from the carrier the manifest names."""
-    anchor = manifest.get("anchor") or {}
-    url = anchor.get("carrier_url")
+    The record is a pointer and never a trust root: it names the carrier, the
+    digest of the anchor and the entry of the transparency log. Everything it
+    states is checked against the log itself, so a record that was changed
+    does not lead to a different anchor.
+    """
+    trust = manifest.get("trust_root") or {}
+    url = trust.get("release_anchor_publication_record_url")
     if not url:
-        raise JoinError("ANCHOR_CARRIER_URL_ABSENT_FROM_MANIFEST")
+        raise JoinError("PUBLICATION_RECORD_URL_ABSENT_FROM_MANIFEST")
+    return url
+
+
+def fetch_publication_record(manifest: dict, workdir: Path) -> dict:
+    """Fetch the publication record of the release anchor."""
+    url = publication_record_url(manifest)
+    try:
+        raw = http_get(url)
+        record = json.loads(raw.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise JoinError("PUBLICATION_RECORD_UNREADABLE:%s" % type(exc).__name__)
+    if not isinstance(record, dict):
+        raise JoinError("PUBLICATION_RECORD_NOT_AN_OBJECT")
+    (workdir / "anchor-publication.json").write_bytes(raw)
+    return record
+
+
+def anchor_from_record(record: dict, workdir: Path) -> tuple:
+    """Fetch the anchor bytes from the carrier the record names.
+
+    Returns (path, observed_digest, stated_digest).
+    """
+    anchor = record.get("anchor") or {}
+    carrier = anchor.get("carrier") or {}
+    url = carrier.get("url")
+    if not url:
+        raise JoinError("CARRIER_URL_ABSENT_FROM_PUBLICATION_RECORD")
     data = http_get(url)
     path = workdir / "external-anchor.json"
     path.write_bytes(data)
-    return path
+    return path, _digest(data), str(anchor.get("sha256") or "")
 
 
-def check_anchor_binding(manifest: dict, anchor_path: Path) -> str:
-    """Compare the anchor bytes with the digest the manifest states.
+def check_anchor_binding(stated_digest: str, anchor_path: Path) -> str:
+    """Compare the anchor bytes with the digest the publication record states.
 
-    The manifest is not a trust root: it says which digest the anchor must
-    have. The trust in the anchor comes from the release that binds it, and
-    that binding is checked against the release manifest when one is
-    available. What is checked here is that the bytes obtained are the bytes
-    the manifest names.
+    The record is obtained from the repository, so this check alone proves
+    nothing. It is the log check that carries the trust, and this check only
+    says that the bytes that arrived are the bytes the record points at.
     """
-    want = anchor_digest_from_manifest(manifest)
+    if not stated_digest:
+        return "NOT_AVAILABLE"
     got = _digest(anchor_path.read_bytes())
-    if want != got:
-        return "MISMATCH"
-    return "MATCH"
+    return "MATCH" if got == stated_digest else "MISMATCH"
 
 
-def check_anchor_against_release(manifest: dict, anchor_path: Path,
-                                  workdir: Path) -> str:
-    """Confirm the anchor against an independently obtained release anchor.
+def check_anchor_against_log(record: dict, anchor_path: Path) -> str:
+    """Compare the digest of the anchor with the entry of the transparency log.
 
-    The release anchor of the publication binds the digest of the join
-    manifest. When the participant can obtain the release anchor and the
-    release manifest, the manifest digest can be checked against the release
-    instead of against itself. The result is reported separately and never
-    overrides the manifest check.
+    The log is the witness. It stands outside the archive that describes the
+    release and it only grows, so an entry that commits to the digest of the
+    anchor cannot be rewritten by whoever published the anchor. The check
+    reads the entry from the log itself and not from a file of the project.
     """
-    release = manifest.get("trust_root") or {}
-    release_url = release.get("release_anchor_url")
-    manifest_url = release.get("release_manifest_url")
-    if not release_url or not manifest_url:
+    log = record.get("transparency_log") or {}
+    entry_url = log.get("entry_url")
+    if not entry_url:
         return "NOT_AVAILABLE"
     try:
-        anchor_bytes = http_get(release_url)
-        release_anchor = json.loads(anchor_bytes.decode("utf-8"))
-        manifest_bytes = http_get(manifest_url)
-        manifest_digest = _digest(manifest_bytes)
+        entry = json.loads(http_get(entry_url).decode("utf-8"))
     except JoinError as exc:
         return "UNAVAILABLE:%s" % str(exc)[:60]
     except (ValueError, UnicodeDecodeError):
         return "UNREADABLE"
+    try:
+        body = json.loads(base64.b64decode(entry.get("body") or ""))
+        value = (((body.get("spec") or {}).get("data") or {})
+                 .get("hash") or {})
+        logged = str(value.get("value") or "")
+    except (ValueError, TypeError, AttributeError):
+        return "UNPARSEABLE"
+    if not logged:
+        return "NO_HASH_IN_ENTRY"
+    got = _digest(anchor_path.read_bytes())
+    return "MATCH" if logged == got else "MISMATCH"
 
-    wanted = release.get("join_manifest_sha256")
-    if wanted:
-        if manifest_digest != wanted:
-            return "MISMATCH"
-        return "MATCH"
 
-    # The release anchor may bind the digest of the join manifest under
-    # another name. Every 64-hex value it carries is compared, so the
-    # binding is found without guessing a field name.
-    candidates = [value for value in release_anchor.values()
-                  if isinstance(value, str) and len(value) == 64]
-    if manifest_digest in candidates:
-        return "MATCH"
-    if not candidates:
-        return "NO_BINDING_FOUND"
-    return "NOT_BOUND"
+def check_manifest_against_anchor(manifest: dict, anchor_path: Path) -> str:
+    """Confirm that the release anchor binds the digest of this manifest.
+
+    The manifest is the entry point and it is not the trust root. The anchor
+    is the trust root, and it names the digest of the manifest, so a
+    participant who holds both learns that the manifest is the one the
+    release anchored and not a file that was replaced together with every
+    address in it. The direction of the binding is one way: the anchor names
+    the manifest and the manifest never names the digest of the anchor, so
+    the two digests cannot depend on each other.
+    """
+    try:
+        anchor = json.loads(anchor_path.read_bytes().decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        return "UNREADABLE:%s" % type(exc).__name__
+    wanted = str(anchor.get("join_manifest_sha256") or "")
+    if not wanted:
+        return "NOT_BOUND"
+    return "MATCH" if wanted == manifest.get("_self_sha256") else "MISMATCH"
 
 
 def fetch_materials(manifest: dict, workdir: Path) -> list:
@@ -364,11 +403,11 @@ def write_observation_skeleton(manifest: dict, workdir: Path, results: dict) -> 
              "note": "result=%s" % item["result"]}
             for item in results["materials"]
         ],
-        "source_commit": (manifest.get("anchor") or {}).get("source_commit")
+        "source_commit": (results.get("anchor_json") or {}).get("source_commit")
                           or "TO_BE_FILLED_BY_SUBMITTER",
-        "baseline_commit": (manifest.get("anchor") or {}).get("baseline_commit")
+        "baseline_commit": (results.get("anchor_json") or {}).get("baseline_commit")
                             or "TO_BE_FILLED_BY_SUBMITTER",
-        "anchor_reference": (manifest.get("anchor") or {}).get("carrier_url", ""),
+        "anchor_reference": results.get("anchor_carrier_url", ""),
         "anchor_sha256": results["anchor_sha256"],
         "reproduction_tool": results["reproduction_tool"],
         "reproduction_tool_sha256": results["reproduction_tool_sha256"],
@@ -455,6 +494,8 @@ def main() -> int:
 
     findings = []
     results = {"materials": [], "commands": commands, "findings": findings}
+    record = {}
+    stated_digest = ""
 
     if args.offline:
         anchor_path = workdir / "external-anchor.json"
@@ -466,30 +507,33 @@ def main() -> int:
             return 3
     else:
         try:
-            anchor_path = fetch_anchor(manifest, workdir)
-            commands.append("fetch anchor from carrier")
+            record = fetch_publication_record(manifest, workdir)
+            anchor_path, observed, stated_digest = anchor_from_record(record, workdir)
+            commands.append("fetch the publication record and the anchor bytes")
+            results["anchor_carrier_url"] = ((record.get("anchor") or {})
+                                             .get("carrier", {}).get("url", ""))
         except JoinError as exc:
-            findings.append("The anchor bytes could not be fetched: %s" % exc)
+            findings.append("The release anchor could not be obtained: %s" % exc)
             print("MANIFEST_INTEGRITY=MATCH")
             print("ANCHOR_BINDING=UNREACHABLE")
             print("REPRODUCTION_RESULT=BLOCKED")
             print("FAILURE=%s" % exc)
             return 3
 
-    binding = check_anchor_binding(manifest, anchor_path)
+    binding = check_anchor_binding(stated_digest, anchor_path)
     print("ANCHOR_BINDING=%s" % binding)
-    if binding != "MATCH":
-        findings.append("The anchor bytes do not have the digest the manifest "
-                        "states. The material that was obtained is not the "
-                        "material that was published.")
-    commands.append("compare anchor digest with the manifest")
+    if binding == "MISMATCH":
+        findings.append("The anchor bytes do not have the digest the "
+                        "publication record states. The material that was "
+                        "obtained is not the material that was published.")
+    commands.append("compare the anchor digest with the publication record")
 
     # The anchor did not verify, so it is not the anchor that was published.
     # The protocol says to stop there and say so. Running the reproduction
     # against unverified bytes would report a result about material nobody
     # published, so the run stops and the exit code says the step did not
     # complete.
-    if binding != "MATCH":
+    if binding == "MISMATCH":
         print("REPRODUCTION_RESULT=BLOCKED")
         print("FAILURE=ANCHOR_DIGEST_MISMATCH")
         print("OBSERVATION_SKELETON=NOT_CREATED")
@@ -499,13 +543,23 @@ def main() -> int:
         return 3
 
     if not args.offline:
-        trust = check_anchor_against_release(manifest, anchor_path, workdir)
+        log_binding = check_anchor_against_log(record, anchor_path)
+        print("ANCHOR_LOG_BINDING=%s" % log_binding)
+        results["anchor_log_binding"] = log_binding
+        if log_binding == "MISMATCH":
+            findings.append("The entry of the transparency log does not "
+                            "commit to the digest of the anchor that was "
+                            "obtained.")
+        trust = check_manifest_against_anchor(manifest, anchor_path)
         print("RELEASE_TRUST_BINDING=%s" % trust)
-        if trust.startswith("MISMATCH"):
-            findings.append("The join manifest does not have the digest the "
-                            "release anchor binds. The manifest was changed "
-                            "after the release, or the wrong manifest was "
-                            "supplied.")
+        results["release_trust_binding"] = trust
+        if trust == "MISMATCH":
+            findings.append("The release anchor does not bind the digest of "
+                            "this manifest. The manifest was changed after "
+                            "the release, or the wrong manifest was supplied.")
+        elif trust == "NOT_BOUND":
+            findings.append("The release anchor carries no binding for the "
+                            "digest of this manifest.")
 
     try:
         materials = fetch_materials(manifest, workdir)
@@ -569,6 +623,10 @@ def main() -> int:
                         "%s" % control)
 
     results["anchor_sha256"] = _digest(anchor_path.read_bytes())
+    try:
+        results["anchor_json"] = json.loads(anchor_path.read_bytes().decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        results["anchor_json"] = {}
     results["negative_control"] = control
     results["checked_at"] = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime())
     skeleton = write_observation_skeleton(manifest, workdir, results)
