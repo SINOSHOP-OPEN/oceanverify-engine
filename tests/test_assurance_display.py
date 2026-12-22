@@ -73,12 +73,26 @@ def test_the_log_layer_names_its_four_sub_checks(report):
 
 
 def test_a_completeness_claim_needs_every_acceptance(tmp_path: Path):
-    status, findings, states = preservation.check(RECORD, PUBLICATION)
-    assert status == "INDETERMINATE"
-    assert states["MIRROR_A_DIGEST"] == "MATCH"
-    assert states["MIRROR_B_DIGEST"] == "INDETERMINATE"
+    """The completeness claim is checked against the acceptance states.
 
+    The record of this round states what the mirrors actually returned. No
+    mirror operator has answered with the bytes of the subject, so both
+    digest states are INDETERMINATE and the completeness of the
+    preservation is INDETERMINATE as well. The test asserts the recorded
+    facts and then checks that a completeness claim without every
+    acceptance is refused.
+    """
+    status, findings, states = preservation.check(RECORD, PUBLICATION)
     record = json.loads(RECORD.read_text(encoding="utf-8"))
+    assert status == "INDETERMINATE"
+    assert states["MIRROR_A_DIGEST"] == record["acceptance_states"]["MIRROR_A_DIGEST"]
+    assert states["MIRROR_B_DIGEST"] == record["acceptance_states"]["MIRROR_B_DIGEST"]
+    # The retrieval of the subject bytes is not established, so the digest
+    # of a mirror cannot be established either.
+    assert states["MIRROR_A_DIGEST"] == "INDETERMINATE"
+    assert states["MIRROR_B_DIGEST"] == "INDETERMINATE"
+    assert record["preservation_completeness"] == "INDETERMINATE"
+
     record["preservation_completeness"] = "MATCH"
     path = tmp_path / "preservation.json"
     path.write_bytes((json.dumps(record, indent=2) + "\n").encode("utf-8"))

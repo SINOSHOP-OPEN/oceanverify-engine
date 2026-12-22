@@ -185,8 +185,19 @@ def check_anchor_against_log(record: dict, anchor_path: Path) -> str:
         return "UNAVAILABLE:%s" % str(exc)[:60]
     except (ValueError, UnicodeDecodeError):
         return "UNREADABLE"
+    # The log answers with the entry under its own identifier, and the entry
+    # that is stored in a file of the project has the body at the top level.
+    # Both shapes are read the same way.
+    body_text = entry.get("body")
+    if not body_text:
+        for value in entry.values():
+            if isinstance(value, dict) and value.get("body"):
+                body_text = value.get("body")
+                break
+    if not body_text:
+        return "NO_BODY_IN_ENTRY"
     try:
-        body = json.loads(base64.b64decode(entry.get("body") or ""))
+        body = json.loads(base64.b64decode(body_text))
         value = (((body.get("spec") or {}).get("data") or {})
                  .get("hash") or {})
         logged = str(value.get("value") or "")
