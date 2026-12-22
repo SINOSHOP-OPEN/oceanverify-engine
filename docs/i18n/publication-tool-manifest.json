@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "4af235273de5fc11df264dc3372aa61676721d81c54fd381832176dab0a1f359",
+  "canonical_sha256": "272f8a3e7df1390980a4d0bd9909f8d79d40d3ca6cc05ee1a7b77b42b50ce262",
   "files": {
     "docs/i18n/content.yaml": "1f4010353f1937bb6af8180315c57dd1b6f71d5b08e461c3ef91164c814d5cd0",
     "docs/i18n/protected-facts.json": "ad68520b0c250ae9c36931605fdecd6f1876d27af0b2eefcc4598b2fbfe5b348",
@@ -8,11 +8,11 @@
     "generated/github/README.md": "27ddc74d7976d9f0a710c775974be005d3e057b4213932c3110e521429434853",
     "registry/agent-executions/AGENT_JOIN.md": "bf96847fe96d4310b4a376c8d2632f8b5e03d0c2d3f298a5db1903c102392137",
     "registry/agent-executions/COLD_START_PROMPT.md": "a4b685418f63c34a0b4901e1b0891df076907e2c1acbe70a35d1206fd4d51362",
-    "registry/agent-executions/MATERIALS.csv": "4a38ab1ac6f6e18cdcaf561266e97e0a74589884f1fb3061980d3bae1c3327b7",
+    "registry/agent-executions/MATERIALS.csv": "8533f085c490f499b86533bda1adb28c1985e7dfc58bec6fae0d706cd60bd7a1",
     "registry/agent-executions/PROTOCOL.md": "472ca4eb7f9a3623b61aef5cd6f653b20ab80405cdf7fff9fa27fb30ddaff250",
     "registry/agent-executions/claims/public-documentation-claims.json": "d1a5f5198a058c008c565912e8437308f47b1c7fe871ab07bd9fed76dc7ced05",
-    "registry/agent-executions/join-manifest.json": "ed91f1f9fe921ae4b33e679c66e6fcbfe1d978eff5fb43b4cf8b689d95a31539",
-    "registry/agent-executions/join.py": "ad6224312111cb6343fe0141987167094078cbcafb72755df0a555dfcecdda21",
+    "registry/agent-executions/join-manifest.json": "d51d66a7748cce7e9f2289f5f6b0607597386f6fe94b59f31045532782ccbcff",
+    "registry/agent-executions/join.py": "00fc207df26eb31a7bf8918e6278338ec991d7011840261a7484b4e65ed0d213",
     "registry/agent-executions/protocols/public-documentation-assertion-rule.md": "fc21dd1e23dec34a31dcd93d6d87f744f5f955711d577bac7c65cce810ff195c",
     "registry/agent-executions/protocols/submission-protocol.md": "edfda1fa0d54ab2a91d4e4acdace9ca0d61281126ad67162cc8d9a9628fbd98b",
     "registry/agent-executions/schema.json": "81099a5b39f2bdb7e4d741562f0d9840fe335a062020940bfe690f2e7b265eb9",
