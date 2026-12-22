@@ -3,7 +3,7 @@
     "SINOSHOP-OPEN/oceanverify",
     "SINOSHOP-OPEN/oceanverify-engine"
   ],
-  "archive_sha256": "65ef1f145b84f57edab1dae247f1df6d551eaf94faaad8190797c2357d267a44",
+  "archive_sha256": "2c34e10c5e5005e6595c76d9ce32911837677a3423c75a32e66878b558c364d1",
   "contract_version": "3.0.0",
   "expected_digests": {
     "baseline_lock_sha256": "a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19",
@@ -17,7 +17,7 @@
   "fixture_version": "1.1.0",
   "manifest_version": "1.1.0",
   "mirror_repository": "SINOSHOP-OPEN/oceanverify",
-  "release_commit": "67853c0b7edcbf10aeebd3d24d4cf11afb87edfa",
+  "release_commit": "0b71945e21d5ae4bd43ab8c2107f1eb2180e56af",
   "release_tag": "v3.0.0-governance",
   "repository": "SINOSHOP-OPEN/oceanverify-engine"
 }
