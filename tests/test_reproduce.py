@@ -18,7 +18,9 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import shutil
+import subprocess
 import sys
 import tarfile
 import unicodedata
@@ -578,3 +580,44 @@ def test_missing_baseline_evidence_is_indeterminate(tmp_path):
                           baseline_archive=empty / "baseline.tar.gz")
     assert report["status"] == "INDETERMINATE"
     assert "TREE_MANIFEST_UNAVAILABLE" in report["findings"]
+
+
+def _git_commit_in(directory: Path) -> str:
+    """Make the directory a git checkout and return the commit it is at."""
+    env = dict(os.environ)
+    env.update({"GIT_AUTHOR_NAME": "reproduce-test",
+                "GIT_AUTHOR_EMAIL": "test@example.invalid",
+                "GIT_COMMITTER_NAME": "reproduce-test",
+                "GIT_COMMITTER_EMAIL": "test@example.invalid"})
+    for args in (["init"], ["add", "-A"],
+                 ["commit", "-m", "baseline checkout"]):
+        proc = subprocess.run(["git", "-C", str(directory)] + args,
+                              capture_output=True, env=env, timeout=120)
+        assert proc.returncode == 0, (args, proc.stderr[-400:])
+    proc = subprocess.run(["git", "-C", str(directory), "rev-parse", "HEAD"],
+                          capture_output=True, text=True, timeout=60)
+    assert proc.returncode == 0
+    return proc.stdout.strip()
+
+
+def test_baseline_directory_mode_reports_the_tree_without_enforcing_it(tmp_path):
+    """The directory mode reports the baseline tree; it does not enforce it.
+
+    A working tree carries residue and platform-dependent line endings, so its
+    content tree cannot equal the tree of the published baseline archive. The
+    mode enforces the commit the tree is checked out at instead. The final
+    binding comparison used to enforce the reported tree as well, so every run
+    of this mode ended in a mismatch the mode never promised to test.
+    """
+    source, _baseline_archive, anchor = _fixtures(tmp_path)
+    stage = tmp_path / "baseline_stage"
+    checkout = tmp_path / "baseline_checkout"
+    shutil.copytree(stage, checkout)
+    anchor["baseline_commit"] = _git_commit_in(checkout)
+    report = rp.reproduce(_write_anchor(tmp_path, anchor), archive_path=source,
+                          baseline_dir=checkout)
+    assert report["status"] == "MATCH", report["findings"]
+    entry = report["bound"]["baseline_content_tree_sha256"]
+    assert entry["bound"] is None
+    assert entry["enforced"] is False
+    assert "BASELINE_CONTENT_TREE_REPORTED_NOT_ENFORCED" in report["findings"]

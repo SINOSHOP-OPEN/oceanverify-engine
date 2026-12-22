@@ -5,7 +5,7 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "33022191099d0bcc5e0a865d9ae83c8f5cb3fbf1095b547669abf81360e9e909",
+    "current_release_anchor_sha256": "76173c6fabb3311d3f3ac8398e75043d0bd88e6d9e7d385c9e575c75c698d208",
     "preserved_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "timestamped_object_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "witnessed_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde"
@@ -22,7 +22,7 @@
     },
     "current_release_anchor_sha256": {
       "evidence_file": "reports/release/release-anchor.json",
-      "evidence_source_sha256": "102a2b73d5e7a5e06660812517c8fc38192ca2d43560586e4c14b8d6fdd7d069",
+      "evidence_source_sha256": "6ba1ce9142f83b1d89b4cba138e3df18044c14f2cbe582681ce251bb63c8ed94",
       "field_in_evidence": "anchor_sha256",
       "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
     },
@@ -53,8 +53,8 @@
       "size_bytes": 1210
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "33022191099d0bcc5e0a865d9ae83c8f5cb3fbf1095b547669abf81360e9e909",
-      "role": "the internal digest of the release chain rebuilt in round 31; its digest changed again and it still has no witness of its own",
+      "anchor_sha256": "76173c6fabb3311d3f3ac8398e75043d0bd88e6d9e7d385c9e575c75c698d208",
+      "role": "the internal digest of the release chain rebuilt in round 32; its digest changed again and it still has no witness of its own",
       "schema": "OV-RELEASE-ANCHOR-1"
     }
   },

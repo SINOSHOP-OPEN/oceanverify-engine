@@ -196,6 +196,22 @@ consistency proof that cannot be checked is `INDETERMINATE`, because a signed
 checkpoint on its own does not tell an append only log apart from a log that
 was rewritten.
 
+### Line endings of the signed note
+
+The signed checkpoint in the bundle is published with CRLF line endings, and
+the manifest of the bundle carries the digest of the file exactly as it is
+published. Two different rules meet here, and they must not be confused:
+
+- The signature check normalizes the line endings before it verifies. A copy
+  whose lines end in LF still verifies under the key of the log.
+- The manifest of the bundle normalizes nothing. It carries the digest of
+  the published bytes.
+
+So a copy whose line endings were rewritten fails the manifest check while
+the signature still verifies. That is a transport difference, not a signal of
+tampering. Compare the file with the published bytes first, and draw a
+conclusion about the archive only afterwards.
+
 ## The time stamp of a third party (OVC-11A)
 
 A time stamp from an authority outside the publisher and outside the log is a
@@ -211,6 +227,49 @@ certificate is recorded in the registry of the keys of the publisher.
 The bundle of this repository carries the time stamp of one authority. A
 second authority in another management domain is not part of it yet, and the
 manifest says so in `timestamp_authority.limitation`.
+
+### Checking the token without the tool
+
+The token of the authority can be checked with a stock OpenSSL and the two
+certificates that travel with it inside the bundle:
+
+```bash
+IMPRINT=$(python -c "import json; print(json.load(open('reports/release/anchor-publication/timestamp-proof.json'))['imprint'])")
+python -c "import base64, json; open('tsa_token.tsr', 'wb').write(base64.b64decode(json.load(open('reports/release/anchor-publication/timestamp-proof.json'))['token_der_base64']))"
+openssl ts -verify -in tsa_token.tsr -digest "$IMPRINT" -CAfile reports/release/anchor-publication/timestamp-authority-root.pem
+```
+
+The imprint is the `imprint` field of `timestamp-proof.json`. It is the digest
+of the anchor bytes and it is the same value as `anchor.sha256` of the
+publication record, so the token is checked against the very bytes the
+publication claims. The token carries no certificate of its own, which is why
+the certificate of the authority and the certificate of its issuer travel
+with the bundle.
+
+### The four times and what each one states
+
+| Time | Field | What it states |
+|---|---|---|
+| the anchor was written | `published_at` of the anchor | when the publisher stated the bindings |
+| the log took the entry | `transparency_log.integrated_time_utc` | when the log received and signed the commitment |
+| the record was written | `published_at` of the publication record | when the publisher recorded the publication |
+| the authority stamped the bytes | `generated_at` of `timestamp-proof.json` | when the authority held the anchor bytes |
+
+They are four different statements and they are not interchangeable. The time
+of the publication is the time of the log: an entry cannot be integrated into
+an append only log before the log has it. The stamp of the authority comes
+later, because the authority is asked for it after the publication has been
+made; it witnesses that the anchor bytes existed no earlier than that
+moment, and it does not witness the moment of the publication. The two times
+of the publisher say when the statement was written and when it was recorded,
+and neither of them is a witness: they are the publisher's own word about
+itself.
+
+A reader who wants the order and not the claim reads it off the records
+themselves. The three times are in `anchor-publication.json` and in
+`timestamp-proof.json`, and the anchor carries its own `published_at`. In
+this publication the four fall in the order above, within a few hours of one
+another.
 
 ## The monitoring of the log (OVC-11B)
 

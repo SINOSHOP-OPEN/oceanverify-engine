@@ -738,8 +738,11 @@ def reproduce(anchor_path: Path, archive_path: Path | None = None,
             report["status"] = "MISMATCH"
             return report
         if baseline["tree_sha256"]:
-            report["checks"]["baseline_content_tree_digest"] = bool(
-                baseline["enforce_tree"])
+            # None means: this mode reports the value but does not enforce it.
+            # False would mean the digest was tested and disagreed, and that
+            # is a different statement.
+            report["checks"]["baseline_content_tree_digest"] = (
+                True if baseline["enforce_tree"] else None)
 
         # --- Step 7: extract into a clean directory ------------------------
         try:
@@ -790,6 +793,19 @@ def reproduce(anchor_path: Path, archive_path: Path | None = None,
                     "source_tree_manifest_sha256"):
             got = report["recomputed"].get(key)
             want = str(anchor.get(key, ""))
+            if key == "baseline_content_tree_sha256" and not baseline["enforce_tree"]:
+                # In the directory mode the content tree of the working tree is
+                # reported, not enforced: a working tree carries residue and
+                # platform-dependent line endings, so it cannot equal the tree
+                # of the published baseline archive. The mode enforces the
+                # commit the tree is checked out at instead. The flag decided
+                # that already, and this loop must not turn a reported value
+                # into a mismatch the mode never promised to test.
+                report["bound"][key] = {"expected": want, "recomputed": got,
+                                       "bound": None, "enforced": False}
+                report["findings"].append(
+                    "BASELINE_CONTENT_TREE_REPORTED_NOT_ENFORCED")
+                continue
             bound = (got == want)
             report["bound"][key] = {"expected": want, "recomputed": got, "bound": bound}
             if not bound:
@@ -835,7 +851,13 @@ def main() -> int:
     else:
         print("REPRODUCTION_STATUS=" + report["status"])
         for key, value in report["bound"].items():
-            print("BOUND %-30s %s" % (key, "YES" if value["bound"] else "NO"))
+            if value["bound"] is None:
+                # Not tested in this mode. Printing NO would read like a
+                # digest that disagreed.
+                state = "NOT_ENFORCED"
+            else:
+                state = "YES" if value["bound"] else "NO"
+            print("BOUND %-30s %s" % (key, state))
         for finding in report["findings"]:
             print("FINDING=" + finding)
     return {"MATCH": 0, "MISMATCH": 2, "INDETERMINATE": 3, "BLOCKED": 3}.get(

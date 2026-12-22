@@ -31,13 +31,64 @@ editor can rewrite the anchor and the manifest together, and the file will
 still agree with itself. Such a file proves nothing about independence.
 
 This tool therefore accepts only an anchor you obtained yourself, from
-outside the archive. If the anchor lives inside the archive, the tool refuses
-to treat it as an anchor at all.
+outside the archive.
+
+An anchor that lives inside the archive cannot agree with the archive it
+describes: the content tree of that archive would have to contain the bytes
+of the anchor that commits to the tree. The run therefore ends in a
+disagreement, and the difference is named rather than announced:
+
+```
+FINDING=SOURCE_TREE_DIFFERS_FROM_MANIFEST
+```
+
+That is the guarantee this tool gives. It does not inspect where the anchor
+file came from, so it cannot tell an inside anchor from an outside one; the
+project applies the stricter rule to itself and refuses an anchor that lies
+inside the verified archive, reporting `ANCHOR_INSIDE_VERIFIED_ARCHIVE` for
+it.
 
 ## Step 1 — obtain the anchor
 
 The anchor is a single JSON file. Its schema is `verify/anchor.schema.json`.
 It carries fourteen bindings, in four groups.
+
+### Where the anchor bytes are published
+
+The anchor is not inside the archive it describes, so holding the archive is
+not the same as holding an anchor. The repository publishes a record that
+names where the bytes are:
+
+```
+reports/release/anchor-publication.json
+```
+
+Three fields of that record are the retrieval path:
+
+| Field | Meaning |
+|---|---|
+| `anchor.carrier.url` | the public URL that carries the anchor bytes |
+| `anchor.sha256` | the digest those bytes must have |
+| `anchor.size_bytes` | the length of those bytes |
+
+Fetch the bytes from the carrier URL, compute their SHA-256 and compare it
+with `anchor.sha256`. When the two agree, the file you hold is the anchor
+that the publication commits to; when they do not, you do not have that
+anchor and nothing downstream of it means anything. The size is a second
+check of the same fact and needs no computation.
+
+The transparency log holds a commitment to that digest, never the bytes. The
+entry type of this publication is `hashedrekord`, which commits to the digest
+of the anchor, so the carrier is the only place the bytes are and the log is
+the witness that they were made public. The record that names the carrier is
+a pointer and can be edited together with the repository; it becomes usable
+because the bytes it points to carry a digest that the log has committed to
+under the key of the log. The record names the log entry as well, in
+`transparency_log.entry_url`, so the chain from the record to the bytes to
+the log can be walked without any credential.
+
+The publication record, the proof bundle and the time stamps of the
+publication are described in `verify/ANCHOR_PUBLICATION.md`.
 
 **Source A — the content that is reproduced**
 
@@ -182,6 +233,12 @@ The baseline is obtained in one of three ways:
 A baseline that cannot be obtained or cannot be tied to its commit yields
 `INDETERMINATE`. The tool never falls back to its own directory.
 
+In the directory mode the baseline content tree is reported and not tested.
+It appears in the report with `"bound": null`, and the run carries the
+finding `BASELINE_CONTENT_TREE_REPORTED_NOT_ENFORCED`. A null means the
+value was shown and deliberately not enforced there; it does not mean the
+digest disagreed.
+
 ### The check set follows the archive
 
 The public checks are resolved from the archive itself. A check that this
@@ -194,7 +251,7 @@ is always a failure.
 
 | Status | Exit code | Meaning |
 |---|---|---|
-| `MATCH` | 0 | every recomputed digest agrees with your anchor |
+| `MATCH` | 0 | every digest that this mode enforces agrees with your anchor |
 | `MISMATCH` | 2 | a digest disagrees, or a public check failed |
 | `INDETERMINATE` | 3 | evidence was missing, malformed or unreachable |
 | `BLOCKED` | 3 | the request could not be carried out at all |
@@ -203,6 +260,41 @@ is always a failure.
 statement about the software and evidence layers only. `INDETERMINATE` is
 deliberately distinct from failure: missing evidence and network trouble are
 reported, never converted into success.
+
+## Step 4 — show that the check can fail
+
+A reproduction that reports `MATCH` is only meaningful if the same procedure
+reports a disagreement when something is wrong. Run the control before you
+trust a positive result; it costs one altered byte.
+
+Take a copy of the anchor, change one character of one digest in it, and run
+the tool against the copy:
+
+```bash
+python -c "import json; a=json.load(open('anchor.json')); k='source_content_tree_sha256'; a[k]=('0' if a[k][0]!='0' else '1')+a[k][1:]; json.dump(a, open('tampered.json','w'), indent=2)"
+python verify/reproduce.py --anchor tampered.json --json
+```
+
+The unaltered anchor still describes the published archive, so the altered
+copy cannot agree with it. The report must not say `MATCH`: it must report
+`MISMATCH` or `INDETERMINATE`, and the difference must be located rather
+than merely announced. A tool that still answers `MATCH` after a digest was
+changed is not measuring anything, and its positive result carries no
+information.
+
+The same control applies to the archive. Change one byte of one file inside
+the extracted copy and reproduce against the altered tree: the tool must name
+the file that differs. The per-file tree manifest exists for exactly this
+purpose, so a disagreement is reported file by file:
+
+```json
+"tree_diff": {"added": ["injected.md"], "removed": [], "changed": ["README.md"]}
+```
+
+Keep the altered copies outside the tree you are verifying. The control is
+meant to show that the check fails; it is not a defect of the published
+archive, and an altered copy is evidence about the control, not about the
+release.
 
 ## Example
 
