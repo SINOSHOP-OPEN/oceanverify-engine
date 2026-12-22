@@ -40,6 +40,14 @@ import release_git  # noqa: E402
 ANCHOR_SCHEMA = "OV-EXTERNAL-ANCHOR-2"
 DEFAULT_REPOSITORY = "SINOSHOP-OPEN/oceanverify-engine"
 
+# The join manifest and its bootstrap tool are optional bindings. They are
+# read from the baseline tree, where they were mirrored, so that an anchor
+# that names their digests can be checked against the objects of a commit
+# instead of against the file that happens to sit on disk.
+JOIN_MANIFEST_REL = "registry/agent-executions/join-manifest.json"
+JOIN_TOOL_REL = "registry/agent-executions/join.py"
+OPTIONAL_DIGEST_BINDINGS = ("join_manifest_sha256", "join_tool_sha256")
+
 REQUIRED = (
     "source_repository", "source_commit", "source_archive_sha256",
     "source_content_tree_sha256",
@@ -136,6 +144,13 @@ def compute_bindings(source_commit: str, baseline_commit: str) -> tuple:
         missing.append("replay_report_sha256")
     else:
         values["replay_report_sha256"] = replay
+
+    join_manifest = _raw_at(baseline_commit, JOIN_MANIFEST_REL)
+    if join_manifest is not None:
+        values["join_manifest_sha256"] = join_manifest
+    join_tool = _raw_at(baseline_commit, JOIN_TOOL_REL)
+    if join_tool is not None:
+        values["join_tool_sha256"] = join_tool
 
     tool = _canonical_at(baseline_commit, TOOL_MANIFEST_REL,
                          ("canonical_sha256", "release_commit", "repositories"))
@@ -259,6 +274,11 @@ def verify(anchor_path: Path) -> dict:
         if not HEX64.match(str(anchor[key])):
             fmt_ok = False
             result["findings"].append("INVALID_DIGEST:" + key)
+    for key in OPTIONAL_DIGEST_BINDINGS:
+        if key in anchor and anchor[key] is not None:
+            if not HEX64.match(str(anchor[key])):
+                fmt_ok = False
+                result["findings"].append("INVALID_DIGEST:" + key)
     if not str(anchor["publisher"]).strip():
         fmt_ok = False
         result["findings"].append("EMPTY_PUBLISHER")
@@ -292,6 +312,23 @@ def verify(anchor_path: Path) -> dict:
                 "release_manifest_sha256", "conformance_payload_sha256",
                 "replay_report_sha256", "tool_integrity_sha256"):
         bound = str(anchor[key]) == str(values.get(key))
+        result["checks"][key] = bound
+        if not bound:
+            mismatched.append(key)
+    # An optional binding that the anchor carries is checked against the
+    # objects of the baseline commit. A binding that the anchor does not
+    # carry is left open: it is not a failure of an earlier release, it is
+    # the absence of a binding.
+    for key in OPTIONAL_DIGEST_BINDINGS:
+        if key not in anchor or anchor[key] is None:
+            result["checks"][key] = None
+            continue
+        computed = values.get(key)
+        if computed is None:
+            result["checks"][key] = None
+            result["findings"].append("BINDING_NOT_COMPUTABLE:" + key)
+            continue
+        bound = str(anchor[key]) == str(computed)
         result["checks"][key] = bound
         if not bound:
             mismatched.append(key)

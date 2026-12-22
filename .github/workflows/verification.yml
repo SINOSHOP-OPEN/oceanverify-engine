@@ -91,6 +91,8 @@ jobs:
         run: python tools/verify_commit_source.py
       - name: Zenodo second preservation domain (OVC-11 round 25)
         run: python tools/verify_zenodo_mirror.py
+      - name: Participation files mirror (OVC-12)
+        run: python tools/mirror_participation_files.py
       - name: Publication tool manifest integrity
         run: python tools/verify_publication_manifest.py
       - name: Version consistency gate

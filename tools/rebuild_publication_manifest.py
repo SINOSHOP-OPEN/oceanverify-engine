@@ -110,6 +110,23 @@ PUBLISHED_FILES = (
     "verify/anchor-publication.schema.json",
     "verify/anchor-bundle.schema.json",
     "verify/anchor.schema.json",
+# The participation entry is listed here so that the release
+# anchor binds the digest of the join manifest. The manifest is
+# an entry point, and an entry point that nothing binds is not
+# an entry point anyone can trust.
+    "registry/agent-executions/AGENT_JOIN.md",
+    "registry/agent-executions/COLD_START_PROMPT.md",
+    "registry/agent-executions/MATERIALS.csv",
+    "registry/agent-executions/PROTOCOL.md",
+    "registry/agent-executions/claims/public-documentation-claims.json",
+    "registry/agent-executions/join-manifest.json",
+    "registry/agent-executions/join.py",
+    "registry/agent-executions/protocols/public-documentation-assertion-rule.md",
+    "registry/agent-executions/protocols/submission-protocol.md",
+    "registry/agent-executions/schema.json",
+    "registry/agent-executions/schema/observation-v2.schema.json",
+    "registry/agent-executions/templates/ISSUE_TEMPLATE.md",
+    "registry/agent-executions/templates/PR_TEMPLATE.md",
     "verify/anchor_bundle.py",
     "verify/anchor_publication.py",
     "verify/bundle_schema.py",

@@ -1,0 +1,79 @@
+{
+  "claims_schema": "OV-PUBLIC-DOCUMENTATION-CLAIMS-1",
+  "claims_version": "1.0.0",
+  "purpose": "Every assertion in a public file that describes what the software does, what it can verify, what it refuses, how a status changes, or what the evidence guarantees. Each claim names what it rests on and how it is checked. A claim that cannot be verified is present with its limit stated, because a claim that is missing cannot be reviewed.",
+  "claim_types": {
+    "IMPLEMENTATION_BEHAVIOUR": "the program does or does not do something. Needs the implementation and a test in both directions.",
+    "NORMATIVE": "a rule that is stated rather than observed. Needs the published rule and the check that enforces it.",
+    "EXTERNAL_FACT": "a statement about something outside this repository. Needs a dated observation."
+  },
+  "claims": [
+    {
+      "claim_id": "OVC-12-CLAIM-001",
+      "claim_type": "IMPLEMENTATION_BEHAVIOUR",
+      "assertion": "The reproduction tool has no check that refuses an anchor located inside the archive it describes. A guide that stated such a refusal overstated the tool, and the guide was corrected to describe the behaviour that exists.",
+      "evidence_reference": "verify/reproduce.py, the anchor loading and comparison path; the guide verify/REPRODUCE.md, the paragraph on where the anchor comes from.",
+      "verification_method": "Read the implementation, and run the tool against an archive that carries an anchor inside it. The observed outcome is MISMATCH with SOURCE_TREE_DIFFERS_FROM_MANIFEST, not a refusal.",
+      "observed_at": "2026-12-22",
+      "observed_against_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+      "status": "CORRECTED",
+      "note": "This claim exists because the mismatch was found. The corrected guide describes the tool, not the intent."
+    },
+    {
+      "claim_id": "OVC-12-CLAIM-002",
+      "claim_type": "IMPLEMENTATION_BEHAVIOUR",
+      "assertion": "The baseline directory mode reports the content tree of the baseline and does not enforce it, and the final binding comparison does not enforce it either. Before the fix the comparison enforced the reported tree, so every run of that mode ended in a false mismatch.",
+      "evidence_reference": "verify/reproduce.py, the binding comparison; the regression test tests/test_reproduce.py, the case named after the reported-not-enforced fact; the guide verify/REPRODUCE.md, the paragraph on the baseline modes.",
+      "verification_method": "Run the tool against a directory baseline and read the bound entry and the finding. The run reports a MATCH and the fact BASELINE_CONTENT_TREE_REPORTED_NOT_ENFORCED. The old tool was run against the same input and reported BINDING_MISMATCH.",
+      "observed_at": "2026-12-22",
+      "observed_against_commit": "eb43286a7b4d7ec0e2e0a8f1d4a1b0c8e9f7a6b5",
+      "status": "CORRECTED",
+      "note": "The defect and its fix are both kept. The old behaviour is recorded, not overwritten."
+    },
+    {
+      "claim_id": "OVC-12-CLAIM-003",
+      "claim_type": "IMPLEMENTATION_BEHAVIOUR",
+      "assertion": "The join tool stops before the reproduction when the anchor bytes do not have the digest the manifest states, and it does not execute a reproduction tool whose digest does not match the manifest.",
+      "evidence_reference": "registry/agent-executions/join.py, the anchor binding check and the reproduction tool digest check.",
+      "verification_method": "Run the tool against a manifest whose anchor digest was altered. The run reports ANCHOR_BINDING=MISMATCH, REPRODUCTION_RESULT=BLOCKED, OBSERVATION_SKELETON=NOT_CREATED and exits with code 3.",
+      "observed_at": "2026-12-22",
+      "observed_against_commit": "TO_BE_FILLED_ON_COMMIT",
+      "status": "OBSERVED",
+      "note": "This behaviour was found by running the tool during its own construction. The first version continued the run and reported a result about bytes nobody had published."
+    },
+    {
+      "claim_id": "OVC-12-CLAIM-004",
+      "claim_type": "NORMATIVE",
+      "assertion": "An external anchor is accepted only when it was obtained from outside the archive it describes. The anchor schema states this, and the tool checks the digests the anchor carries against the material that was supplied.",
+      "evidence_reference": "verify/anchor.schema.json, the description of the schema; verify/reproduce.py, the comparison of the recomputed digests with the anchor.",
+      "verification_method": "Run the tool with an anchor whose digests do not agree with the material. The run reports a mismatch of the bound fields and exits with code 2.",
+      "observed_at": "2026-12-22",
+      "observed_against_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+      "status": "OBSERVED",
+      "note": "The anchor being self declared does not stop the tool from comparing it. The comparison is what decides."
+    },
+    {
+      "claim_id": "OVC-12-CLAIM-005",
+      "claim_type": "IMPLEMENTATION_BEHAVIOUR",
+      "assertion": "The signed note of the transparency log is checked over the bytes with the line endings normalised to a single line feed, while the digest of the bundle is taken over the bytes as they are. A transported copy whose line endings changed therefore reports a digest that does not agree with the manifest while the signature still holds.",
+      "evidence_reference": "verify/transparency_log.py, the function that builds the bytes of the signed note; verify/anchor_bundle.py, the bundle digest check.",
+      "verification_method": "Replace the line endings of the checkpoint file in a copy of the bundle and run the bundle verifier. The digest of that file no longer agrees with the manifest, and the signature over the normalised bytes still holds.",
+      "observed_at": "2026-12-22",
+      "observed_against_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+      "status": "OBSERVED",
+      "note": "This is a difference between the bytes on the carrier and the bytes the signature covers. It is a transport variation, not a signal of tampering, and the guide says so."
+    },
+    {
+      "claim_id": "OVC-12-CLAIM-006",
+      "claim_type": "EXTERNAL_FACT",
+      "assertion": "The carrier that holds the bytes of the external anchor, the transparency log that holds the entry and the time stamp authority that holds the token are three public services outside this repository. Their reachability changes and is not a property of this repository.",
+      "evidence_reference": "reports/release/anchor-publication.json, the carrier, the log and the authority; the monitoring record of the transparency log.",
+      "verification_method": "A dated observation of the reachability of each endpoint from the publishing machine.",
+      "observed_at": "2026-12-22",
+      "observed_against_commit": "eb43286a7b4d7ec0e2e0a8f1d4a1b0c8e9f7a6b5",
+      "status": "OBSERVED",
+      "note": "On this date the carrier and the log were reachable from the publishing machine only intermittently, and the connection failed in a part of the attempts. The observation is dated because it changes."
+    }
+  ],
+  "boundary": "A claim with evidence is not a guarantee about a future run. It states what was implemented or observed, at a stated place, at a stated time, against a stated commit. The four states stay four states, and a passing test does not become an engineering validity statement."
+}

@@ -1,5 +1,5 @@
 {
-  "manifest_version": "1.1.0",
+  "manifest_version": "1.2.0",
   "note": "Commands that must be present in the workflow for every relevant change path. Presence is checked by tools/verify_ci_required.py; a green badge alone is not evidence.",
   "required_commands": {
     "SINOSHOP-OPEN/oceanverify": [
@@ -26,6 +26,8 @@
       "python tools/verify_protected_facts.py",
       "python tools/verify_publication_manifest.py",
       "python tools/verify_publisher_key_registry.py",
+      "python tools/verify_registry_checksums.py",
+      "python tools/verify_registry_checksums.py --self-test",
       "python tools/verify_release_anchor.py",
       "python tools/verify_reproduce_integrity.py",
       "python tools/verify_reproduce_mirror.py",
@@ -42,6 +44,7 @@
       "python tools/contract_conformance.py --check-report",
       "python tools/contract_negative_tests.py",
       "python tools/generate_rfc6962_reference_vectors.py --check",
+      "python tools/mirror_participation_files.py",
       "python tools/refresh_anchor_binding_sources.py --check",
       "python tools/render_readme.py --check --all",
       "python tools/verify_anchor_binding.py",

@@ -1,0 +1,453 @@
+{
+  "registry_schema": "OV-AGENT-EXECUTION-OBSERVATION-2",
+  "registry_schema_version": "2.0.0",
+  "title": "Agent execution observation record, version 2",
+  "description": "One record of a controlled session that executed the published third-party reproduction entry under a cold-start protocol. Version 2 separates three things that version 1 carried in one place: the identity of the contributor, the independence of the environment, and the authenticity of the execution. They are recorded separately because they fail separately: a session may run on a machine that is not the publisher's and still be operated by the publisher, and a session may be run by a stranger on a stranger's machine and still be rehearsed. A record of this kind is still NOT a third-party reproduction record and never raises the evidence grade by itself.",
+  "type": "object",
+  "required": [
+    "registry_schema",
+    "registry_schema_version",
+    "observation_id",
+    "observation_scope",
+    "executor_class",
+    "executor_session_reference",
+    "operator_relationship",
+    "identity",
+    "environment_independence",
+    "execution_authenticity",
+    "independence_grade",
+    "third_party_adoption_claim",
+    "gate_effect",
+    "p4_upgrade_path",
+    "isolation_conditions",
+    "supplied_materials",
+    "source_commit",
+    "baseline_commit",
+    "anchor_reference",
+    "anchor_sha256",
+    "reproduction_tool",
+    "reproduction_tool_sha256",
+    "commands_executed",
+    "environment_summary",
+    "reproduction_status",
+    "entry_usability",
+    "adversarial_checks",
+    "previous_defect_reproduction",
+    "findings",
+    "report_sha256",
+    "checked_at",
+    "engineering_validity",
+    "review_status",
+    "trust_verification_status",
+    "publisher_trust",
+    "submitted_by",
+    "never_claims",
+    "record_nature"
+  ],
+  "properties": {
+    "registry_schema": {
+      "type": "string",
+      "const": "OV-AGENT-EXECUTION-OBSERVATION-2"
+    },
+    "registry_schema_version": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier of this observation inside the registry. It is never reused for a different observation."
+    },
+    "observation_scope": {
+      "type": "string",
+      "enum": ["PUBLIC_ENTRY_COLD_START"],
+      "description": "What kind of observation this is. The scope names the object that was observed, so a record can never be read as a statement about a wider system than it covers."
+    },
+    "executor_class": {
+      "type": "string",
+      "enum": ["COLD_START_AGENT_SESSION", "COLD_START_HUMAN_SESSION"],
+      "description": "The kind of executor. A session that was started without the project's context is admitted here. A human session is admitted so that a person may file a record under the same format; it does not by itself raise the grade."
+    },
+    "executor_session_reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A handle by which the executing session can be referred to. It is a reference for readers, not an identity proof and not an attestation of who operated it."
+    },
+    "operator_relationship": {
+      "type": "string",
+      "enum": ["SAME_OPERATOR", "INDEPENDENT_OPERATOR", "NOT_JUDGED"],
+      "description": "Whether the session was operated by the publishing project or by a party outside it. An independent party operating an agent is still not a human engineer reproducing the release by hand, and an agent operated inside the publishing domain is not independent at all. NOT_JUDGED is admitted so that a submitter who cannot tell states the uncertainty instead of guessing."
+    },
+    "identity": {
+      "type": "object",
+      "description": "The three identifiers of the observation, kept apart on purpose. One person may perform many executions; one execution may be reviewed by many observers; neither of them is the observation.",
+      "required": ["observation_id", "contributor_id", "execution_id"],
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The identifier of this observation. It repeats the top level field on purpose, so a record that is read on its own still carries the link to the index."
+        },
+        "contributor_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The identity the contributor declares for themselves. It is a declaration. It is never certified by this registry and it is not a name that decides whether two records are the same contributor."
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The identifier of one actual execution. The same contributor may hold many of them, and the same execution may be observed by many contributors."
+        },
+        "note": {
+          "type": "string",
+          "description": "Anything a reader needs in order to judge the identifiers."
+        }
+      },
+      "additionalProperties": false
+    },
+    "environment_independence": {
+      "type": "object",
+      "description": "Whether the machine that ran the session belongs to the publisher. There is no single field that proves this, so the record carries the conditions that can be checked and leaves the judgement to a reviewer.",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["NOT_JUDGED", "DECLARED_INDEPENDENT", "DECLARED_SAME_INFRASTRUCTURE"],
+          "description": "The state of the independence claim. NOT_JUDGED is the default and is never changed by a tool."
+        },
+        "declared_conditions": {
+          "type": "array",
+          "description": "The conditions the submitter declares, each with the evidence that supports it. A declaration without evidence is a declaration.",
+          "items": {
+            "type": "object",
+            "required": ["condition", "evidence_ref"],
+            "properties": {
+              "condition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The condition, for example a self controlled git account history or a python version that the submitter reports."
+              },
+              "evidence_ref": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Where the evidence is, or why there is none."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "note": {
+          "type": "string",
+          "description": "Anything that qualifies the claim."
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution_authenticity": {
+      "type": "object",
+      "description": "Whether the recorded run reflects an execution that actually happened. The tool records what it ran; a reviewer judges what it means.",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["NOT_JUDGED", "DECLARED_AUTHENTIC"],
+          "description": "The state of the claim about the run itself."
+        },
+        "raw_log_ref": {
+          "type": "string",
+          "description": "Where the raw run output is kept, if it is kept."
+        },
+        "note": {
+          "type": "string",
+          "description": "Anything that qualifies the claim."
+        }
+      },
+      "additionalProperties": false
+    },
+    "independence_grade": {
+      "type": "string",
+      "enum": ["P3", "P4"],
+      "description": "The evidence level. P3 is an observation of a session. P4 is a reproduction by a person outside this project on their own infrastructure who filed the observation under their own name. A record written by a tool carries P3 and cannot change itself: the reviewer decides, and the reviewer is not the submitter."
+    },
+    "third_party_adoption_claim": {
+      "type": "string",
+      "enum": ["NOT_CLAIMED", "CLAIMED_BY_SUBMITTER"],
+      "description": "CLAIMED_BY_SUBMITTER means the submitter states that this record is an external adoption. The registry stores the claim and does not grant it. A record of an agent session carries NOT_CLAIMED."
+    },
+    "gate_effect": {
+      "type": "string",
+      "const": "NONE",
+      "description": "Always NONE. A record of this kind does not close OVC-11C, does not change any gate count and does not change any status in reports/release/."
+    },
+    "p4_upgrade_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What would have to happen for this observation to reach P4. It names the missing condition instead of asserting that the condition holds."
+    },
+    "isolation_conditions": {
+      "type": "object",
+      "description": "The cold-start conditions, declared by the submitter. These are declarations, not verified facts: this registry has no automated checker for them, so a reader must treat them as claims.",
+      "required": [
+        "new_session_without_project_context",
+        "project_context_withheld",
+        "internal_repository_access",
+        "expected_conclusion_withheld",
+        "local_worktree_excluded"
+      ],
+      "properties": {
+        "new_session_without_project_context": {
+          "type": "boolean",
+          "description": "The session was started without the project's conversation history, notes, test logs or prior results."
+        },
+        "project_context_withheld": {
+          "type": "boolean",
+          "description": "No internal document, internal report or unpublished artefact was supplied to the session."
+        },
+        "internal_repository_access": {
+          "type": "string",
+          "const": "NONE",
+          "description": "Always NONE. The session did not read the publishing repositories, their working trees or their local caches."
+        },
+        "expected_conclusion_withheld": {
+          "type": "boolean",
+          "description": "The session was not told which outcome to expect, and was not given a digest that would let it confirm a known answer by construction."
+        },
+        "local_worktree_excluded": {
+          "type": "boolean",
+          "description": "The session ran outside every local working directory that holds project files."
+        },
+        "declaration_note": {
+          "type": "string",
+          "description": "Free-text statement of how the isolation was arranged, including anything that was not achieved."
+        }
+      },
+      "additionalProperties": false
+    },
+    "supplied_materials": {
+      "type": "array",
+      "description": "Everything the session was given, with the digest of each item. An item that was supplied without a digest is a defect in the protocol and must be reported as a finding.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "location", "sha256"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["ANCHOR", "REPRODUCE_TOOL", "GUIDE", "PUBLICATION_RECORD", "JOIN_MANIFEST", "ADVERSARIAL_FIXTURE", "OTHER"],
+            "description": "What the item is for. Only the first four roles belong to the reproduction entry itself; ADVERSARIAL_FIXTURE is a deliberately altered input used to test that the entry can fail."
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Where the item was obtained. A public location is required for the ANCHOR role, because an anchor taken from inside the archive it describes is self-declared and is refused by the tool."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Digest of the bytes the session actually received. It is an observation of the transfer, not an endorsement of the item."
+          },
+          "note": {
+            "type": "string",
+            "description": "Anything a reader needs in order to judge the item, including where a fixture was altered."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full 40-hex commit of the reproduced content, as named by the anchor the session used. A short commit or a branch name is refused."
+    },
+    "baseline_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Full 40-hex commit of the evidence baseline the session used. The baseline is pinned and never follows a moving branch."
+    },
+    "anchor_reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where the external anchor was obtained. It must be a location outside the archive the anchor describes."
+    },
+    "anchor_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the anchor bytes the session received. It states that the bytes agree with the digest that was published; it does not state that the publisher is trustworthy."
+    },
+    "reproduction_tool": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The entry point the session ran."
+    },
+    "reproduction_tool_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the tool file the session ran."
+    },
+    "commands_executed": {
+      "type": "array",
+      "description": "The commands the session ran, in order, exactly as they were run. A record that paraphrases the commands cannot be replayed and is not a record of an execution.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "environment_summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A public summary of the environment the session ran in. It carries no credential, no private host path and no private network detail."
+    },
+    "reproduction_status": {
+      "type": "string",
+      "enum": ["MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED"],
+      "description": "The status the reproduction reported. PASS is not a value here and is never derived from MATCH. All four values are accepted; a session that fails to reproduce is a valid observation."
+    },
+    "entry_usability": {
+      "type": "string",
+      "enum": ["USABLE_AS_DOCUMENTED", "USABLE_WITH_DEFECTS", "NOT_USABLE", "NOT_ASSESSED"],
+      "description": "Whether a reader who starts from the published guide alone can reach a result. This is a usability statement about the documentation. It is NOT an evidence verdict, it is not one of the four states, and it must never be aggregated with other green results into a higher assurance; see standards/verdict-vocabulary.json no_aggregation."
+    },
+    "adversarial_checks": {
+      "type": "array",
+      "description": "Deliberately altered inputs used to test that the entry can fail. An observation with no adversarial check cannot show that a MATCH means anything.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["check_id", "description", "expected_outcome", "observed_outcome", "check_passed"],
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Local identifier of the check."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What was altered and what was expected to happen."
+          },
+          "expected_outcome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The outcome the protocol expects, for example MISMATCH after a digest was altered, or a refusal when the anchor was placed inside the archive."
+          },
+          "observed_outcome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The outcome that actually occurred, as reported by the tool or by the session."
+          },
+          "check_passed": {
+            "type": "boolean",
+            "description": "Whether the observed outcome matched the expected one. This is a test-case outcome in the tool-local result domain, not an evidence verdict, and it is never written as PASS."
+          },
+          "note": {
+            "type": "string",
+            "description": "Anything that makes the check readable to somebody who did not run it."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "previous_defect_reproduction": {
+      "type": "array",
+      "description": "Attempts to reproduce a defect that was found earlier. A record that reports only passing tests is worth less than a record that says whether an earlier defect came back, an old release still carries the defect, a new release regressed, or the earlier fix never worked. The array may be empty when no earlier defect was tried.",
+      "items": {
+        "type": "object",
+        "required": ["defect_id", "previous_record_id", "reproduction_attempted", "reproduction_result"],
+        "properties": {
+          "defect_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The identifier of the defect that was tried."
+          },
+          "previous_record_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The observation in which the defect was found."
+          },
+          "reproduction_attempted": {
+            "type": "boolean",
+            "description": "Whether the session actually tried to reproduce it. False with a result of NOT_ATTEMPTED is a complete answer; false with a result that claims an outcome is not."
+          },
+          "reproduction_result": {
+            "type": "string",
+            "enum": ["MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED", "NOT_ATTEMPTED"],
+            "description": "The outcome of the attempt. MATCH means the defect was reproduced; MISMATCH means it did not come back in the tested version."
+          },
+          "environment_difference": {
+            "type": "string",
+            "description": "How the environment of this attempt differs from the environment of the earlier record, because a defect that does not appear is only meaningful next to what changed."
+          },
+          "evidence_refs": {
+            "type": "array",
+            "description": "Where the evidence of the attempt is.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "Defects and obstacles the session hit, in the order they were hit. An empty array means no obstacle was met, and a session that met obstacles and did not record them has produced an unusable record.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the captured machine-readable report of the run."
+    },
+    "checked_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}",
+      "description": "When the run happened. The registry records the time; it does not certify the clock."
+    },
+    "engineering_validity": {
+      "type": "string",
+      "const": "NOT_JUDGED",
+      "description": "Always NOT_JUDGED. A reproduction outcome is not an engineering validity statement."
+    },
+    "review_status": {
+      "type": "string",
+      "const": "NOT_REVIEWED",
+      "description": "Always NOT_REVIEWED. The registry stores the observation; it does not review it."
+    },
+    "trust_verification_status": {
+      "type": "string",
+      "const": "NOT_JUDGED",
+      "description": "Always NOT_JUDGED. Digest agreement is not evidence of a trustworthy party."
+    },
+    "publisher_trust": {
+      "type": "string",
+      "const": "NOT_JUDGED",
+      "description": "Always NOT_JUDGED. The publisher identity is recorded, never verified."
+    },
+    "submitted_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Who submitted the record. The publishing project may submit its own agent observation, but it may never submit a third party's conclusion on their behalf."
+    },
+    "never_claims": {
+      "type": "array",
+      "description": "The statements this record explicitly does not make. It is a fixed list, so a reader never has to infer the boundary from the fields that happen to be present.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "record_nature": {
+      "type": "string",
+      "enum": ["AGENT_EXECUTION_OBSERVATION", "HUMAN_EXECUTION_OBSERVATION", "SYNTHETIC_EXAMPLE"],
+      "description": "A worked example declares SYNTHETIC_EXAMPLE. A record of an actual run declares the kind of session that ran."
+    }
+  },
+  "additionalProperties": false,
+  "boundary": "An observation of one session under a controlled protocol. It states what was given, what was run and what came back. It is not a third-party reproduction record, not an independent audit, not an engineering validity statement, not a safety claim, not an attestation of the publisher's trustworthiness, not a certified identity, and it raises no gate and closes no requirement. An AI execution record is never a human adoption."
+}
