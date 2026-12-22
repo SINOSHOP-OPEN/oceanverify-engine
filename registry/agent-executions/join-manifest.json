@@ -1,9 +1,9 @@
 {
   "anchor": {
-    "carrier_url": "https://paste.rs/gaRMg",
+    "carrier_url": "https://paste.rs/7eCsF",
     "note": "The anchor must be obtained from outside the archive it describes. The transparency log holds a commitment to this digest, never the bytes. The anchor carries the digest of the join manifest, so a participant confirms the manifest against the anchor and never against the manifest itself.",
-    "sha256": "574c8687b3a28b0afe734e9d7ba1407ee9eb6423f5aefe8b0d5393577f5c8b9a",
-    "size_bytes": 1910
+    "sha256": "ab15b1d4c1dd36a9732766d627104687f32415b2a3f12ae331545dfdb7a12f39",
+    "size_bytes": 1724
   },
   "bootstrap_tool": {
     "command": "python join.py --manifest join-manifest.json",
@@ -48,9 +48,9 @@
       "note": "Names the carrier and the transparency-log entry. Use it to cross-check the anchor digest and to see when the publication happened.",
       "required": true,
       "role": "publication_record",
-      "sha256": "bb0a60a6706ee4fd8c1fc5c45d7ae7ef99a4396173c35606ee64d48b6c5ff02d",
+      "sha256": "f27dc02da81b57fae17f77f872ec1b4285c3a8518b70efb966c4391b407aa2d4",
       "size_bytes": 2879,
-      "url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify-engine/553af181e3e605b501086d2301e86f745a519c7b/reports/release/anchor-publication.json"
+      "url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify-engine/67853c0b7edcbf10aeebd3d24d4cf11afb87edfa/reports/release/anchor-publication.json"
     },
     {
       "note": "Lists the published digests of the four entry points and the boundary of what the result means.",
@@ -92,9 +92,9 @@
     "record_location": "registry/agent-executions/records/"
   },
   "trust_root": {
-    "anchor_carrier_url": "https://paste.rs/gaRMg",
-    "anchor_publication_record_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify-engine/553af181e3e605b501086d2301e86f745a519c7b/reports/release/anchor-publication.json",
-    "anchor_sha256": "574c8687b3a28b0afe734e9d7ba1407ee9eb6423f5aefe8b0d5393577f5c8b9a",
+    "anchor_carrier_url": "https://paste.rs/7eCsF",
+    "anchor_publication_record_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify-engine/67853c0b7edcbf10aeebd3d24d4cf11afb87edfa/reports/release/anchor-publication.json",
+    "anchor_sha256": "ab15b1d4c1dd36a9732766d627104687f32415b2a3f12ae331545dfdb7a12f39",
     "how_to_confirm": "Fetch the anchor bytes from the carrier, recompute their digest, and compare it with the digest in this manifest. Then follow the publication record to the entry of the transparency log and check the entry against the signed checkpoint of the log.",
     "note": "The release that publishes this manifest binds the digest of this manifest in its release anchor, so the binding can also be checked against the release rather than against this file.",
     "statement": "This manifest is the entry point and it is not the trust root. The anchor is the trust root: it is obtained from a carrier that is independent of this repository, it carries the publisher signature, and it is committed to in an append only log that carries a signed checkpoint. A participant who trusts only this manifest trusts a file that could have been replaced together with every address and every digest in it."
