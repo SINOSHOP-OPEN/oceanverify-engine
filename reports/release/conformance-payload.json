@@ -1,9 +1,9 @@
 {
-  "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
+  "conformance_payload_sha256": "3dd83c692083f2c2db81c130573b94db25987ab3b76eaa38f29cd5ab1ffb8e71",
   "contract_id": "public-risk-rule-contract",
-  "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
-  "contract_version": "3.0.0",
-  "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743",
+  "contract_sha256": "6b91a3badd78ff4a387b005f70b204f35b14eb38cae5a7132626497ddc907e11",
+  "contract_version": "4.0.0",
+  "fixture_baseline_sha256": "e2cc2f620dddd45cf487bec65a25d81bafb507cdd4c4b5465c5949086bd21126",
   "fixture_results": {
     "B01": {
       "categories": [
@@ -210,6 +210,10 @@
       "categories": [],
       "outcome": "ignore"
     },
+    "E07": {
+      "categories": [],
+      "outcome": "ignore"
+    },
     "N01": {
       "categories": [],
       "outcome": "ignore"
@@ -303,8 +307,8 @@
       "outcome": "detect"
     }
   },
-  "fixture_set_sha256": "1aa91567a3785632a6604bc3e648f082ab2fd372798c54b05d3e4e879a775e9e",
-  "mutation_result_digest": "43eeb3c693a1f8c6393a8933f2b97916b9f252d4be7800130dcb4b3b81e13a22",
+  "fixture_set_sha256": "338afe7f6d0e2820b545ba9253f8fa7af87cf02f8f774716ca663e26ab6343ba",
+  "mutation_result_digest": "e09b604686602194bb05d2c1720676b6ebb3119476e25888a445e53787cc9591",
   "mutation_results": {
     "B01-case": {
       "categories": [
@@ -1877,6 +1881,38 @@
       "categories": [],
       "outcome": "ignore"
     },
+    "E07-case": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E07-comment": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E07-nl": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E07-order": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E07-script": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E07-string": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E07-style": {
+      "categories": [],
+      "outcome": "ignore"
+    },
+    "E07-ws": {
+      "categories": [],
+      "outcome": "ignore"
+    },
     "N01-case": {
       "categories": [],
       "outcome": "ignore"
@@ -2585,5 +2621,5 @@
     }
   },
   "report_type": "CONFORMANCE_PAYLOAD",
-  "result_digest": "d43cc45f388a3f50ca45ec6af0227e75c4a575ddcedcadc8836613db12b36b2e"
+  "result_digest": "c5eb807e7116cf1e96fada1a589d9300f5040333d7c947355d06848f865e8fdb"
 }

@@ -54,11 +54,12 @@ INTERNAL_STATUS = ["IN_PROGRESS", "PLANNED", "DRAFT", "待办", "开发中", "�
 # Such project-specific rules, if ever needed, live in a PRIVATE rule library
 # that never enters this public repository.
 # 每条规则带契约类别号，供共享语料做行为覆盖核对。
+_LONG_DECIMAL_PATTERN = r"\b[0-9]+\.[0-9]{3,}\b"
 _RISK_RULES = [
     ("RC-01", r"\b[0-9]+(?:\.[0-9]+)?\s*(?:MPa|kPa|kN|MW|m/s|kg/m|kg/m3|N|J|W|h)\b"),
     ("RC-02", r"\b\d{1,3}(?:\.\d+)?\s*%"),
     ("RC-03", r"\b\d{1,3}(?:\.\d+)?\s*[°度]"),
-    ("RC-04", r"\b[0-9]+\.[0-9]{3,}\b"),
+    ("RC-04", _LONG_DECIMAL_PATTERN),
     ("RC-05", r"配比\s*[:：=]"),
     ("RC-06", r"控制律\s*[:：=]"),
     ("RC-07", r"标定值\s*[:：=]"),
@@ -110,6 +111,19 @@ def _is_style_or_script(text, pos):
     return False
 
 
+def _is_doi_context(text, pos):
+    """判断命中位置是否落在完整 DOI 标识符语境内（契约 EX-03）。
+
+    只有形如 10.<registrant>/<suffix> 的完整标识符才豁免；裸长小数、
+    片段或仅为数字的串都不豁免。语境由完整语法判定，不依赖任何拆分、
+    编码或转义的字面量形式。
+    """
+    for match in _DOI_CTX.finditer(text):
+        if match.start() <= pos < match.end():
+            return True
+    return False
+
+
 def _scan_view(text):
     """自扫描视图：去掉带自检样本标记的行。"""
     if _SELFTEST_MARK not in text:
@@ -125,6 +139,8 @@ def detect_risk_categories(text):
         flags = 0 if pat in _CASE_SENSITIVE else re.I
         for m in re.finditer(pat, view, flags):
             if _is_style_or_script(view, m.start()):
+                continue
+            if rc == "RC-04" and _is_doi_context(view, m.start()):
                 continue
             hits.add(rc)
             break
@@ -183,7 +199,13 @@ _CONTRACT_RC = {
 _CONTRACT_EX = {
     "EX-01": "style-context",
     "EX-02": "script-context",
+    "EX-03": "doi-identifier-context",
 }
+# EX-03: a complete DOI identifier of the form 10.<registrant>/<suffix> is a
+# public identifier, not a calibration value. Only the complete form is
+# exempt; a bare long decimal is still detected. The rule is expressed by
+# semantic context, with no split, encoded or escaped literal construction.
+_DOI_CTX = re.compile(r"10\.\d{4,9}/\S+")  # G18-RULE-DEF
 _LONG_DECIMAL_DIGITS = 3
 _HIDDEN_FORMS = {
     "char-code-construction",
@@ -206,13 +228,13 @@ _CANON_SPEC = {
 }
 # 摘要锚：契约与共享语料的期望摘要。改动契约或语料必须同步改此处，
 # 因而任何改动都会以门禁源码 diff 的形式出现，无法静默完成。
-_CONTRACT_DIGEST_PIN = "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77"
-_CORPUS_DIGEST_PIN = "1aa91567a3785632a6604bc3e648f082ab2fd372798c54b05d3e4e879a775e9e"
+_CONTRACT_DIGEST_PIN = "6b91a3badd78ff4a387b005f70b204f35b14eb38cae5a7132626497ddc907e11"
+_CORPUS_DIGEST_PIN = "338afe7f6d0e2820b545ba9253f8fa7af87cf02f8f774716ca663e26ab6343ba"
 # 第十八轮固定锚：校验工具清单、可信基线锁、测试集可信锁、差分载荷。
-_TOOL_MANIFEST_DIGEST_PIN = "ab104935aeb0e4728caaeab6bee6e5853206b6e2f36413b50294bea1672b75d5"
+_TOOL_MANIFEST_DIGEST_PIN = "7bda48ff286c480904681acb31dc10ff4a2746c43b547525ce0e6eca81f852d5"
 _BASELINE_LOCK_DIGEST_PIN = "a0f26c69dc723643665c366b40fc28cf7f7c5f999d18f2a4c63a3802fff60d19"
-_FIXTURE_LOCK_DIGEST_PIN = "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743"
-_PAYLOAD_DIGEST_PIN = "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29"
+_FIXTURE_LOCK_DIGEST_PIN = "e2cc2f620dddd45cf487bec65a25d81bafb507cdd4c4b5465c5949086bd21126"
+_PAYLOAD_DIGEST_PIN = "3dd83c692083f2c2db81c130573b94db25987ab3b76eaa38f29cd5ab1ffb8e71"
 
 IDENTIFIERS = [
     (r"SZ\d{6,}\.\d+", "数据登记号"),
@@ -345,6 +367,11 @@ def main():
             flags = 0 if pat in _CASE_SENSITIVE else re.I
             for m in re.finditer(pat, view, flags):
                 if _is_style_or_script(view, m.start()):
+                    continue
+                # EX-03: a complete DOI identifier is a public identifier,
+                # not a calibration value. Only RC-04 long decimals can be
+                # part of a DOI, so the context test is scoped to that rule.
+                if pat == _LONG_DECIMAL_PATTERN and _is_doi_context(view, m.start()):
                     continue
                 h.append(rel + ":" + m.group())
     ck("G4 通用风险形式零命中（含门禁源码）", not h, ";".join(h[:5]))

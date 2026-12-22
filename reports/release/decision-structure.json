@@ -4566,6 +4566,104 @@
       "mutation": true,
       "result_status": "COMPUTED"
     },
+    "E07": {
+      "actual_outcome": "ignore",
+      "case_id": "E07",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "result_status": "COMPUTED"
+    },
+    "E07-case": {
+      "actual_outcome": "ignore",
+      "case_id": "E07-case",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E07-comment": {
+      "actual_outcome": "ignore",
+      "case_id": "E07-comment",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E07-nl": {
+      "actual_outcome": "ignore",
+      "case_id": "E07-nl",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E07-order": {
+      "actual_outcome": "ignore",
+      "case_id": "E07-order",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E07-script": {
+      "actual_outcome": "ignore",
+      "case_id": "E07-script",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E07-string": {
+      "actual_outcome": "ignore",
+      "case_id": "E07-string",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E07-style": {
+      "actual_outcome": "ignore",
+      "case_id": "E07-style",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
+    "E07-ws": {
+      "actual_outcome": "ignore",
+      "case_id": "E07-ws",
+      "error_class": null,
+      "exclusion_applied": true,
+      "expected_outcome": "ignore",
+      "matched_categories": [],
+      "matched_rule_ids": [],
+      "mutation": true,
+      "result_status": "COMPUTED"
+    },
     "N01": {
       "actual_outcome": "ignore",
       "case_id": "N01",
@@ -6631,7 +6729,7 @@
       "result_status": "COMPUTED"
     }
   },
-  "decision_structure_sha256": "b6258b0e18171e94b9e75b3b24fc22f3afc1389c7a2cea14722e03eb041fcf25",
+  "decision_structure_sha256": "e2e79f80c40201aaf29fd161c8084493eea7dcf0ce3a804ce65fed34221708a6",
   "fields": [
     "case_id",
     "expected_outcome",

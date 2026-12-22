@@ -1,17 +1,17 @@
 {
   "anchor_schema": "OV-RELEASE-ANCHOR-1",
-  "anchor_sha256": "4cc1e9c8eee641da1d8a6de97e42db0410dffc2bb34adfab4973b2fac870a539",
-  "artifact_list_sha256": "0c0731f43fb96213b493f483f32b2b733632047579947aed44794227ea538d8e",
-  "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
-  "contract_sha256": "10ee800db7b4293e6fdb270041a65737dd94a3b3d2e451e9ed03f6800fcb3b77",
+  "anchor_sha256": "33458b236371807ec4ba63a81dedd174bf189de23bc8a57ae586673bf4b42fb4",
+  "artifact_list_sha256": "2f71c7d02ce244cff1ca54e386545c86f5deee73844ec672a7d7f51c2784309e",
+  "conformance_payload_sha256": "3dd83c692083f2c2db81c130573b94db25987ab3b76eaa38f29cd5ab1ffb8e71",
+  "contract_sha256": "6b91a3badd78ff4a387b005f70b204f35b14eb38cae5a7132626497ddc907e11",
   "declared_runtime": {
     "python_major_minor": "3.13",
     "system": "Windows"
   },
-  "fixture_baseline_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743",
-  "publication_manifest_sha256": "a18eac032c3e707bf4bcdd474e74be3c94579e60948df2bd08bb7e2f82a4efa7",
+  "fixture_baseline_sha256": "e2cc2f620dddd45cf487bec65a25d81bafb507cdd4c4b5465c5949086bd21126",
+  "publication_manifest_sha256": "295e3618ecdca28f486a2affc08c80fc3264baf309c765649ac2f50422a7f51c",
   "release_manifest_sha256": "8c8a0fba68ee67f9169229d613b7eb108df287657bfccc783c95b97f139be462",
   "source_archive_sha256": "ef77d090cc23421537e7e41391bef2d9091dca0290a687402aa91a220fc373b4",
   "source_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
-  "tool_manifest_canonical_sha256": "ab104935aeb0e4728caaeab6bee6e5853206b6e2f36413b50294bea1672b75d5"
+  "tool_manifest_canonical_sha256": "7bda48ff286c480904681acb31dc10ff4a2746c43b547525ce0e6eca81f852d5"
 }

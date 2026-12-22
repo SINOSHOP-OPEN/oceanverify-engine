@@ -1,0 +1,44 @@
+{
+  "binding_claim": {
+    "kind": "NO_CLAIM_PENDING_EXTERNAL_WITNESS",
+    "note": "The external witnesses obtained in rounds 21 to 24 commit to the external anchor, not to the release integrity anchor rebuilt in round 25. The publisher makes no claim that those historical proofs bind the current release anchor."
+  },
+  "binding_fields": {
+    "anchor_binding_status": "INDETERMINATE",
+    "current_release_anchor_sha256": "33458b236371807ec4ba63a81dedd174bf189de23bc8a57ae586673bf4b42fb4",
+    "preserved_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
+    "timestamped_object_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
+    "witnessed_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde"
+  },
+  "binding_schema": "OV-ANCHOR-BINDING-1",
+  "boundary": "Software and evidence layer only. This record says which object each external witness commits to. A MATCH of the witness chain is not a statement that the current release anchor was witnessed, and never a statement of engineering validity, physical safety, regulatory compliance or publisher trust.",
+  "circular_dependency_rule": "The witnessed publication snapshot is fixed first and the external witness records are appended afterwards as independent evidence. The witness digests are read from the witness records and are never derived from the release anchor being checked, so attaching a witness cannot change the object it describes.",
+  "objects": {
+    "external_anchor": {
+      "role": "the fixed publication snapshot that the external witnesses commit to",
+      "schema": "OV-EXTERNAL-ANCHOR-2",
+      "sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
+      "size_bytes": 1210
+    },
+    "release_integrity_anchor": {
+      "anchor_sha256": "33458b236371807ec4ba63a81dedd174bf189de23bc8a57ae586673bf4b42fb4",
+      "role": "the internal digest of the release chain rebuilt in round 26; its digest changed again and it still has no witness of its own",
+      "schema": "OV-RELEASE-ANCHOR-1"
+    }
+  },
+  "referenced_fields_check": {
+    "conformance_payload_sha256": "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29",
+    "release_manifest_sha256": "8c8a0fba68ee67f9169229d613b7eb108df287657bfccc783c95b97f139be462",
+    "replay_report_sha256": "c7a69cfbc7b2dd83e8c1bce2df90976fe2f8f96f737276cd3024022b75ef1cea",
+    "source_archive_sha256": "ef77d090cc23421537e7e41391bef2d9091dca0290a687402aa91a220fc373b4",
+    "source_tree_manifest_sha256": "077a0a85078aadc493412ffc9c1b283217bf9fbd503ddf31c7ba2e81b70adedd",
+    "tool_integrity_sha256": "ab104935aeb0e4728caaeab6bee6e5853206b6e2f36413b50294bea1672b75d5"
+  },
+  "referenced_fields_note": "These six digests are the fields the external anchor references. They are recomputed from the current files and are all MATCH against the external anchor, which means the fixed snapshot still describes the current published files. This does not give the rebuilt release anchor a witness.",
+  "witness_sources": {
+    "bundle_manifest": "reports/release/anchor-publication/bundle-manifest.json:anchor.sha256",
+    "long_term_mirror": "reports/release/preservation-mirrors.json:subject.sha256",
+    "rekor_and_signature": "reports/release/anchor-publication.json:anchor.sha256",
+    "rfc3161_timestamp": "reports/release/anchor-publication/timestamp-proof.json:imprint"
+  }
+}

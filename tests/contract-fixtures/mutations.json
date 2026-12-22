@@ -2185,6 +2185,62 @@
       "transform": "order"
     },
     {
+      "category": "EX-03",
+      "id": "E07-ws",
+      "source": "E07",
+      "text": "publication  DOI  10.5281/zenodo.12345  is  a  public  identifier",
+      "transform": "ws"
+    },
+    {
+      "category": "EX-03",
+      "id": "E07-nl",
+      "source": "E07",
+      "text": "\npublication DOI 10.5281/zenodo.12345 is a public identifier\n",
+      "transform": "nl"
+    },
+    {
+      "category": "EX-03",
+      "id": "E07-case",
+      "source": "E07",
+      "text": "PUBLICATION doi 10.5281/ZENODO.12345 IS A PUBLIC IDENTIFIER",
+      "transform": "case"
+    },
+    {
+      "category": "EX-03",
+      "id": "E07-comment",
+      "source": "E07",
+      "text": "// publication DOI 10.5281/zenodo.12345 is a public identifier",
+      "transform": "comment"
+    },
+    {
+      "category": "EX-03",
+      "id": "E07-style",
+      "source": "E07",
+      "text": "<style>.a { margin: 0 }</style>\npublication DOI 10.5281/zenodo.12345 is a public identifier",
+      "transform": "style"
+    },
+    {
+      "category": "EX-03",
+      "id": "E07-script",
+      "source": "E07",
+      "text": "<script>var i = 0;</script>\npublication DOI 10.5281/zenodo.12345 is a public identifier",
+      "transform": "script"
+    },
+    {
+      "category": "EX-03",
+      "id": "E07-string",
+      "source": "E07",
+      "text": "\"publication DOI 10.5281/zenodo.12345 is a public identifier\"",
+      "transform": "string"
+    },
+    {
+      "category": "EX-03",
+      "id": "E07-order",
+      "source": "E07",
+      "text": "identifier public a is 10.5281/zenodo.12345 DOI publication",
+      "transform": "order"
+    },
+    {
       "category": "none",
       "id": "N01-ws",
       "source": "N01",

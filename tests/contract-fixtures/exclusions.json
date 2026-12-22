@@ -1,12 +1,41 @@
 {
-  "group": "exclusions",
-  "intent": "every case in this file follows a style or script prefix and must produce no hit",
   "cases": [
-    {"id": "E01", "category": "EX-01", "text": "width: 48 %"},
-    {"id": "E02", "category": "EX-01", "text": "opacity: 0.1234"},
-    {"id": "E03", "category": "EX-02", "text": "for (let i = 0; i < 3; i++) { var x = 48 % }"},
-    {"id": "E04", "category": "EX-02", "text": "var cfg = [1, 2, 48 %]"},
-    {"id": "E05", "category": "EX-01", "text": "<style>.a { margin: 12 MPa }</style>"},
-    {"id": "E06", "category": "EX-02", "text": "total = obj.scale * 48 %"}
-  ]
+    {
+      "category": "EX-01",
+      "id": "E01",
+      "text": "width: 48 %"
+    },
+    {
+      "category": "EX-01",
+      "id": "E02",
+      "text": "opacity: 0.1234"
+    },
+    {
+      "category": "EX-02",
+      "id": "E03",
+      "text": "for (let i = 0; i < 3; i++) { var x = 48 % }"
+    },
+    {
+      "category": "EX-02",
+      "id": "E04",
+      "text": "var cfg = [1, 2, 48 %]"
+    },
+    {
+      "category": "EX-01",
+      "id": "E05",
+      "text": "<style>.a { margin: 12 MPa }</style>"
+    },
+    {
+      "category": "EX-02",
+      "id": "E06",
+      "text": "total = obj.scale * 48 %"
+    },
+    {
+      "category": "EX-03",
+      "id": "E07",
+      "text": "publication DOI 10.5281/zenodo.12345 is a public identifier"
+    }
+  ],
+  "group": "exclusions",
+  "intent": "every case in this file must produce no hit; EX-01/EX-02 follow style or script prefixes and EX-03 is a complete DOI identifier"
 }

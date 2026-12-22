@@ -1,15 +1,15 @@
 {
-  "canonical_sha256": "274c2aad2f07092b0ef6b3e022d28288ef3841fe721ee0c93028af979f1f2743",
-  "contract_version": "3.0.0",
-  "expected_results_sha256": "d43cc45f388a3f50ca45ec6af0227e75c4a575ddcedcadc8836613db12b36b2e",
+  "canonical_sha256": "e2cc2f620dddd45cf487bec65a25d81bafb507cdd4c4b5465c5949086bd21126",
+  "contract_version": "4.0.0",
+  "expected_results_sha256": "c5eb807e7116cf1e96fada1a589d9300f5040333d7c947355d06848f865e8fdb",
   "fixture_set_id": "oceanverify-contract-fixtures",
-  "fixture_set_sha256": "1aa91567a3785632a6604bc3e648f082ab2fd372798c54b05d3e4e879a775e9e",
+  "fixture_set_sha256": "338afe7f6d0e2820b545ba9253f8fa7af87cf02f8f774716ca663e26ab6343ba",
   "fixture_version": "1.1.0",
   "generator_version": "1.0.0",
   "history": [
     "1.0.0"
   ],
-  "mutation_expected_sha256": "43eeb3c693a1f8c6393a8933f2b97916b9f252d4be7800130dcb4b3b81e13a22",
-  "mutation_set_sha256": "c189a6fbdf14606dd3c30aa6ae3d8e8eedb58badfaa6dd8452caf680e4278c4c",
+  "mutation_expected_sha256": "e09b604686602194bb05d2c1720676b6ebb3119476e25888a445e53787cc9591",
+  "mutation_set_sha256": "8df06299cd9222f1e10bc11f1260da738d6bdb826e529eb3499034b91c4f2c53",
   "release_commit": "ccb675305808e2df124573527a2fe2377ce7dee3"
 }

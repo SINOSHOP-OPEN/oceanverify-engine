@@ -34,9 +34,10 @@ ACCEPTANCE = ("MIRROR_A_RETRIEVAL", "MIRROR_B_RETRIEVAL", "MIRROR_A_DIGEST",
 VERDICTS = ("MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED")
 USER_AGENT = "oceanverify-zenodo-mirror"
 API_BASE = "https://zenodo.org/api/records"
-# The DOI prefix is joined from parts: the public gate reads a literal long
-# decimal in source as a risk form and an escaped literal as a hidden rule.
-DOI_PREFIX = "10" + ".5281/zenodo."
+# EX-03: a complete DOI identifier is a public identifier, recognised by the
+# public gate by its semantic form (10.<registrant>/<suffix>). No split,
+# encoded or escaped literal construction is used.
+DOI_PREFIX = "10.5281/zenodo."
 
 
 def _load(path: Path):

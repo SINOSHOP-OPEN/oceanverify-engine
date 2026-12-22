@@ -13,7 +13,7 @@ import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCAL = "reports/release/conformance-payload.json"
-_PAYLOAD_DIGEST_PIN = "e9f03fca4345ae236134b38b6d105e0e52cda787e9f988ac83764b440fa6da29"
+_PAYLOAD_DIGEST_PIN = "3dd83c692083f2c2db81c130573b94db25987ab3b76eaa38f29cd5ab1ffb8e71"
 EXPECTED_FIELDS = ("contract_version", "contract_sha256", "fixture_set_sha256",
                    "fixture_baseline_sha256", "result_digest",
                    "mutation_result_digest", "conformance_payload_sha256")

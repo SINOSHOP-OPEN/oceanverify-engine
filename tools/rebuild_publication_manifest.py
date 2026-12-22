@@ -22,6 +22,8 @@ MANIFEST_REL = "docs/i18n/publication-tool-manifest.json"
 # Every file that takes part in the publication and in the release anchor.
 # The list is explicit, so a new file has to be added on purpose.
 PUBLISHED_FILES = (
+    "tools/verify_anchor_binding.py",
+    "verify/ANCHOR_BINDING.md",
     "docs/i18n/content.yaml",
     "docs/i18n/protected-facts.json",
     "docs/i18n/terminology.json",

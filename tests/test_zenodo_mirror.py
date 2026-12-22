@@ -62,9 +62,10 @@ def test_a_wrong_expected_anchor_digest_is_a_mismatch(tmp_path: Path):
 
 
 def _zenodo_doi(identifier: str) -> str:
-    # The prefix is joined from parts. The public gate reads a literal long
-    # decimal in source as a risk form, and a DOI prefix is not a parameter.
-    return "10" + ".5281/zenodo." + identifier
+    # A complete DOI is a public identifier. EX-03 lets the gate recognise it
+    # by its semantic form, so the prefix is written out without a split or an
+    # escaped literal.
+    return zenodo.DOI_PREFIX + identifier
 
 
 def test_a_doi_ending_in_a_version_is_reduced_to_the_record_id():
