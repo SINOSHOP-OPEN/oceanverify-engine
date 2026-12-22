@@ -3,9 +3,9 @@
   "carrier": {
     "kind": "public-https-object",
     "name": "paste.rs",
-    "url": "https://paste.rs/rigoK"
+    "url": "https://paste.rs/nNV99"
   },
   "note": "The bytes of the anchor are not part of this bundle. They live in the archive that the anchor describes, and a reader supplies them and checks their digest against this file.",
-  "sha256": "7da14cd17b999ad67b823eff2c0370cf27b035d0076497d85478847df8955c2c",
-  "size_bytes": 1724
+  "sha256": "63b6546d43a06e4f6c96debf9c1b7fffa1d4bab891cd3ee6793ca486214d77d6",
+  "size_bytes": 1910
 }
