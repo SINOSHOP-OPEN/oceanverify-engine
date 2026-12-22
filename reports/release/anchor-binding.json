@@ -5,7 +5,7 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "924ff8156fea46415a7773caf38535f5abe43ec026fa197d64a0aefcb573a431",
+    "current_release_anchor_sha256": "ca03a9f0e5a51645888d2a551b2b89ce027315a99fec0c0827a298c379aeb549",
     "preserved_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
     "timestamped_object_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
     "witnessed_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0"
@@ -22,25 +22,25 @@
     },
     "current_release_anchor_sha256": {
       "evidence_file": "reports/release/release-anchor.json",
-      "evidence_source_sha256": "1a9cb6b4474cd86ac1c3b937e84ccc2a74b9d443e3f3695f8c49646c07526830",
+      "evidence_source_sha256": "5e04edc5dbc12075eeb3767c8a74991d026d8eef9312106a2cbc820fa143cf17",
       "field_in_evidence": "anchor_sha256",
       "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
     },
     "preserved_anchor_sha256": {
       "evidence_file": "reports/release/preservation-mirrors.json",
-      "evidence_source_sha256": "acb5f9a763616b0286373370784cbf1ecd403e077a203b2444baa5059639491c",
+      "evidence_source_sha256": "2b6f87e3ce20d3c367f0f23f11e62a209c62c7a316e526dce0a933976e38238a",
       "field_in_evidence": "subject.sha256",
       "read_method": "Read the mirror snapshot as raw bytes and record subject.sha256."
     },
     "timestamped_object_sha256": {
       "evidence_file": "reports/release/anchor-publication/timestamp-proof.json",
-      "evidence_source_sha256": "3d61416d67cf25537c9bcd3b7dfe7d146202c9d2af157f820c99b80f60aeae5c",
+      "evidence_source_sha256": "f18b5d4c6f2779f8601cdd2ab112279a6f707d88b75276bb5d2d9255d1645b1b",
       "field_in_evidence": "imprint",
       "read_method": "Verify the RFC 3161 token message imprint recorded as imprint."
     },
     "witnessed_anchor_sha256": {
       "evidence_file": "reports/release/anchor-publication.json",
-      "evidence_source_sha256": "40409dc6d6ee6b9197676c23aa6b5bb12f28e228d81d02eddacbccd79402677d",
+      "evidence_source_sha256": "27a0bbd28f0c2b644a2b530b44b3c0e741d10374a94157c8d473aac47b2b3d4e",
       "field_in_evidence": "anchor.sha256",
       "read_method": "Re-parse the Rekor entry and publisher signature record and read anchor.sha256."
     }
@@ -53,7 +53,7 @@
       "size_bytes": 1910
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "924ff8156fea46415a7773caf38535f5abe43ec026fa197d64a0aefcb573a431",
+      "anchor_sha256": "ca03a9f0e5a51645888d2a551b2b89ce027315a99fec0c0827a298c379aeb549",
       "role": "the internal digest of the release chain rebuilt in round 34; it binds the publication manifest, and the publication manifest names the join manifest and the OVC-14 stability evidence, so the chain from the anchor to the entry point of a remote participant is closed inside this repository. It still has no witness of its own: the witness is the external anchor",
       "schema": "OV-RELEASE-ANCHOR-1"
     }
