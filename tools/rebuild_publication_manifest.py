@@ -26,6 +26,11 @@ MANIFEST_REL = "docs/i18n/publication-tool-manifest.json"
 # The list is explicit, so a new file has to be added on purpose.
 PUBLISHED_FILES = (
     "verify/EXTERNAL_AVAILABILITY.md",
+    "docs/simulation-public-interface-study.md",
+    "standards/replay-contract.md",
+    "reports/release/replay-status-layers.json",
+    "reports/release/preservation-status-mapping.json",
+    "reports/release/key-continuity-observation.json",
     "tools/verify_generation_run.py",
     "tools/record_generation_run.py",
     "verify/ATOMIC_GENERATION.md",
@@ -115,6 +120,8 @@ PUBLISHED_FILES = (
 # an entry point, and an entry point that nothing binds is not
 # an entry point anyone can trust.
     "registry/agent-executions/AGENT_JOIN.md",
+    "registry/agent-executions/OVC11C_ACCEPTANCE.md",
+    "registry/agent-executions/P4_INVITATION.md",
     "registry/agent-executions/COLD_START_PROMPT.md",
     "registry/agent-executions/MATERIALS.csv",
     "registry/agent-executions/PROTOCOL.md",

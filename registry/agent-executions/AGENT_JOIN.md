@@ -129,12 +129,15 @@ recorded what it saw.
 
 Reaching **P4** needs a person outside this project, on their own
 infrastructure, who reproduces the release and records the observation under
-their own name. The level gates are stated in `standards/level-gates.md` of
-the counter-repository.
+their own name. The open invitation and the nine-item minimum evidence set are
+in `P4_INVITATION.md`; the five traceable external-evidence conditions that
+close the adoption loop are in `OVC11C_ACCEPTANCE.md`. The level gates are
+stated in `standards/level-gates.md` of the counter-repository.
 
 An AI agent may assist a human engineer through the whole procedure, and its
 record is still P3. **A record of an AI execution is never a human
-adoption.**
+adoption.** Different AI sessions, models, accounts and automated runs are not
+different independent engineers.
 
 The isolation conditions in a record are a declaration, not a proof. They are
 read as a declaration, and they are never treated as more than that.

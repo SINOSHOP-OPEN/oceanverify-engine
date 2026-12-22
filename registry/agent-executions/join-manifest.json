@@ -43,8 +43,8 @@
     "assertion_rule_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/117db1db649f77de389cd3911c465f6833fdc849/registry/agent-executions/protocols/public-documentation-assertion-rule.md",
     "claims_registry_sha256": "d1a5f5198a058c008c565912e8437308f47b1c7fe871ab07bd9fed76dc7ced05",
     "claims_registry_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/117db1db649f77de389cd3911c465f6833fdc849/registry/agent-executions/claims/public-documentation-claims.json",
-    "guide_sha256": "bf96847fe96d4310b4a376c8d2632f8b5e03d0c2d3f298a5db1903c102392137",
-    "guide_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/117db1db649f77de389cd3911c465f6833fdc849/registry/agent-executions/AGENT_JOIN.md",
+    "guide_sha256": "c82411968fc5bc70ead6387296ed0cd8ee98ce4850ab0a8586ab0c0dbd327b5c",
+    "guide_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/44d519ab9e0f18217854f2a62e883e869037e765/registry/agent-executions/AGENT_JOIN.md",
     "index_sha256": "1ff5d7bffde21ada83c3aa242d5b72b78ff5cc0c2600406aa103d3c03acaba36",
     "index_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/117db1db649f77de389cd3911c465f6833fdc849/registry/agent-executions/index.json",
     "issue_template_sha256": "38da21dbb5cd28900c474c7312945e6c70897caedaacd05d4c3b51ee29c466c9",
@@ -60,7 +60,11 @@
     "record_schema_v2_sha256": "5f6a8b7ad44fdab2261a5e7dc0d44e9dabae6f64499fed8f08da7a4376451dbb",
     "record_schema_v2_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/117db1db649f77de389cd3911c465f6833fdc849/registry/agent-executions/schema/observation-v2.schema.json",
     "submission_protocol_sha256": "edfda1fa0d54ab2a91d4e4acdace9ca0d61281126ad67162cc8d9a9628fbd98b",
-    "submission_protocol_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/117db1db649f77de389cd3911c465f6833fdc849/registry/agent-executions/protocols/submission-protocol.md"
+    "submission_protocol_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/117db1db649f77de389cd3911c465f6833fdc849/registry/agent-executions/protocols/submission-protocol.md",
+    "p4_invitation_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/44d519ab9e0f18217854f2a62e883e869037e765/registry/agent-executions/P4_INVITATION.md",
+    "p4_invitation_sha256": "b0aa94c9ec0c9818cf10bf0a010563ce6aa365e8da8ca6e239f80fa3ea0e864e",
+    "ovc11c_acceptance_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/44d519ab9e0f18217854f2a62e883e869037e765/registry/agent-executions/OVC11C_ACCEPTANCE.md",
+    "ovc11c_acceptance_sha256": "fa4f7c6146dc0a1bc6d4de018644d6c09490651c0319d59f2bf9b97778cd3af1"
   },
   "purpose": "One file that lets a remote agent or engineer take part in the third-party verification over the network: no clone, no credential, no internal environment, no internal material. The file is an address and a statement of what the participant may claim, not a source of trust.",
   "submission": {

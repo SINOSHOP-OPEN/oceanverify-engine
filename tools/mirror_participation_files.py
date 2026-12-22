@@ -32,6 +32,8 @@ MIRRORED = (
     "AGENT_JOIN.md",
     "COLD_START_PROMPT.md",
     "MATERIALS.csv",
+    "OVC11C_ACCEPTANCE.md",
+    "P4_INVITATION.md",
     "PROTOCOL.md",
     "join-manifest.json",
     "join.py",

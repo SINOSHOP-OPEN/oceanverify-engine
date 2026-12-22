@@ -1,0 +1,50 @@
+{
+  "boundary": "Long-term preservation status mapping only. Publication of source code, verification tools and the release anchor is not blocked by an indeterminate mirror. An intact preservation completeness claim and a claim of multiple independent preservation domains are blocked. This is not a statement of engineering validity or publisher trust.",
+  "current_instance": {
+    "MIRROR_PUBLICATION_STATUS": "MATCH",
+    "MIRROR_PUBLICATION_NOTE": "The publication record names the carrier and the digest of the current anchor; this describes publication, not retention.",
+    "MIRROR_RETRIEVAL_STATUS": "INDETERMINATE",
+    "MIRROR_BYTE_VERIFICATION_STATUS": "INDETERMINATE",
+    "PRESERVATION_COMPLETENESS": "INDETERMINATE",
+    "subject_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
+    "carrier_url": "https://paste.rs/aMY6W"
+  },
+  "field_sources": {
+    "MIRROR_PUBLICATION_STATUS": {
+      "source": "reports/release/anchor-publication.json",
+      "source_sha256": "40409dc6d6ee6b9197676c23aa6b5bb12f28e228d81d02eddacbccd79402677d",
+      "meaning": "The anchor was published to a carrier and witnessed by the append-only log."
+    },
+    "MIRROR_RETRIEVAL_STATUS": {
+      "source": "reports/release/preservation-mirrors.json",
+      "field": "acceptance_states.MIRROR_A_RETRIEVAL / MIRROR_B_RETRIEVAL",
+      "meaning": "Whether a mirror answered with the subject bytes on a real attempt."
+    },
+    "MIRROR_BYTE_VERIFICATION_STATUS": {
+      "source": "reports/release/preservation-mirrors.json",
+      "field": "acceptance_states.MIRROR_A_DIGEST / MIRROR_B_DIGEST",
+      "meaning": "Whether bytes actually retrieved from a mirror matched the subject digest."
+    },
+    "PRESERVATION_COMPLETENESS": {
+      "source": "reports/release/preservation-mirrors.json",
+      "field": "preservation_completeness",
+      "meaning": "Whether preservation across independent domains is complete."
+    }
+  },
+  "observed_states": {
+    "CROSS_MIRROR_CONTENT_MATCH": "INDETERMINATE",
+    "MIRROR_A_DIGEST": "INDETERMINATE",
+    "MIRROR_A_RETRIEVAL": "INDETERMINATE",
+    "MIRROR_B_DIGEST": "INDETERMINATE",
+    "MIRROR_B_RETRIEVAL": "INDETERMINATE",
+    "RETENTION_POLICY_AVAILABLE": "MATCH"
+  },
+  "rules": [
+    "Every successful retrieval records its actual timestamp, byte count and digest.",
+    "Every failed attempt records its error category and increments the failure counter.",
+    "A historical successful timestamp is never copied forward as a current success.",
+    "A retention policy that answers today is not a guarantee of future retrieval."
+  ],
+  "schema": "OV-PRESERVATION-STATUS-MAPPING-1",
+  "witness_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0"
+}

@@ -1,0 +1,28 @@
+{
+  "boundary": "Observation of publisher-key continuity evidence only. A record of the publisher's own key and signature is not independent authentication. No new digest layer is introduced.",
+  "current_state": {
+    "publisher_key_registry_status": "NOT_JUDGED",
+    "trust_root_bootstrap_status": "INDETERMINATE",
+    "publisher_trust": "NOT_JUDGED",
+    "identity_independence": "NOT_ESTABLISHED"
+  },
+  "held_evidence": [
+    "publisher key fingerprint in the join manifest and in the anchor publication record",
+    "historical publisher signatures on released anchors",
+    "Rekor transparency-log entries for released anchors",
+    "published release anchors"
+  ],
+  "needed_for_independent_continuity": [
+    "history of publisher key fingerprints across releases",
+    "key rotation record",
+    "signature linkage between an old key and a new key",
+    "independent observation of key changes"
+  ],
+  "rule": "Keep the existing status indeterminate until independent evidence is obtained. Do not add a third digest layer and do not self-certify publisher identity.",
+  "schema": "OV-KEY-CONTINUITY-OBSERVATION-1",
+  "source_files": [
+    "reports/release/publisher-key-registry.json",
+    "reports/release/trust-root-bootstrap.json",
+    "registry/agent-executions/join-manifest.json"
+  ]
+}
