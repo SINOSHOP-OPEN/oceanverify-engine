@@ -5,7 +5,7 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "5c8ac97ed2043e55b7155a659ed8e92a72e65e38dccafb707ecdca021885b7b3",
+    "current_release_anchor_sha256": "538d0aabfa4f973d641c3e981573e2c33a3d5bb0fddb0335a9721aba2ec42072",
     "preserved_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "timestamped_object_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "witnessed_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde"
@@ -13,6 +13,38 @@
   "binding_schema": "OV-ANCHOR-BINDING-1",
   "boundary": "Software and evidence layer only. This record says which object each external witness commits to. A MATCH of the witness chain is not a statement that the current release anchor was witnessed, and never a statement of engineering validity, physical safety, regulatory compliance or publisher trust.",
   "circular_dependency_rule": "The witnessed publication snapshot is fixed first and the external witness records are appended afterwards as independent evidence. The witness digests are read from the witness records and are never derived from the release anchor being checked, so attaching a witness cannot change the object it describes.",
+  "evidence_sources": {
+    "anchor_binding_status": {
+      "evidence_file": null,
+      "evidence_source_sha256": null,
+      "field_in_evidence": null,
+      "read_method": "Derived from the four digest fields and the binding claim by tools/verify_anchor_binding.py. It is not read from any single evidence file and is never decided by a declared field."
+    },
+    "current_release_anchor_sha256": {
+      "evidence_file": "reports/release/release-anchor.json",
+      "evidence_source_sha256": "94fcfd3f9b3393ef7012fd96e39afc9241b15c127ec4db237189a3550cf07732",
+      "field_in_evidence": "anchor_sha256",
+      "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
+    },
+    "preserved_anchor_sha256": {
+      "evidence_file": "reports/release/preservation-mirrors.json",
+      "evidence_source_sha256": "32a4dec93c728770b4957d9ff246e255853fd9b7cc788475579e5c3168f92d85",
+      "field_in_evidence": "subject.sha256",
+      "read_method": "Read the mirror snapshot as raw bytes and record subject.sha256."
+    },
+    "timestamped_object_sha256": {
+      "evidence_file": "reports/release/anchor-publication/timestamp-proof.json",
+      "evidence_source_sha256": "85251eee5844da4fc8c959bc3504e50f9b3739f6b7f67b716665f9bb4798a187",
+      "field_in_evidence": "imprint",
+      "read_method": "Verify the RFC 3161 token message imprint recorded as imprint."
+    },
+    "witnessed_anchor_sha256": {
+      "evidence_file": "reports/release/anchor-publication.json",
+      "evidence_source_sha256": "be5f9371e44576f4b483e3b193cafa58ad5ba7a11d2398bc88053387467bd7de",
+      "field_in_evidence": "anchor.sha256",
+      "read_method": "Re-parse the Rekor entry and publisher signature record and read anchor.sha256."
+    }
+  },
   "objects": {
     "external_anchor": {
       "role": "the fixed publication snapshot that the external witnesses commit to",
@@ -21,8 +53,8 @@
       "size_bytes": 1210
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "5c8ac97ed2043e55b7155a659ed8e92a72e65e38dccafb707ecdca021885b7b3",
-      "role": "the internal digest of the release chain rebuilt in round 26 stage 2; its digest changed again and it still has no witness of its own",
+      "anchor_sha256": "538d0aabfa4f973d641c3e981573e2c33a3d5bb0fddb0335a9721aba2ec42072",
+      "role": "the internal digest of the release chain rebuilt in round 27; its digest changed again and it still has no witness of its own",
       "schema": "OV-RELEASE-ANCHOR-1"
     }
   },

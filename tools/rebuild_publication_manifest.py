@@ -22,6 +22,11 @@ MANIFEST_REL = "docs/i18n/publication-tool-manifest.json"
 # Every file that takes part in the publication and in the release anchor.
 # The list is explicit, so a new file has to be added on purpose.
 PUBLISHED_FILES = (
+    "verify/external-reference/vecgen-main.go",
+    "verify/external-reference/REGENERATE.md",
+    "verify/COMMIT_SOURCE.md",
+    "tools/refresh_anchor_binding_sources.py",
+    "tools/verify_commit_source.py",
     "tools/verify_anchor_binding.py",
     "verify/ANCHOR_BINDING.md",
     "docs/i18n/content.yaml",

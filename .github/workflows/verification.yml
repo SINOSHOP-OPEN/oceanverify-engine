@@ -85,6 +85,10 @@ jobs:
         run: python tools/verify_trust_root_bootstrap.py
       - name: Anchor and external proof binding (OVC-11 round 26)
         run: python tools/verify_anchor_binding.py
+      - name: Anchor binding evidence source map (OVC-11 round 27)
+        run: python tools/refresh_anchor_binding_sources.py --check
+      - name: Contract and release commit sources (OVC-11 round 27)
+        run: python tools/verify_commit_source.py
       - name: Zenodo second preservation domain (OVC-11 round 25)
         run: python tools/verify_zenodo_mirror.py
       - name: Publication tool manifest integrity

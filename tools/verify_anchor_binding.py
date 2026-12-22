@@ -58,6 +58,17 @@ RELEASE_ANCHOR_REL = "reports/release/release-anchor.json"
 
 BINDING_SCHEMA = "OV-ANCHOR-BINDING-1"
 VERDICTS = ("MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED")
+
+# R27-01: every digest field must name the raw evidence file it is read from
+# and that file's byte SHA-256. These paths are fixed here so a report cannot
+# point a reader at a different file and still look reasonable. The map is
+# checked against the record, not trusted from it.
+EVIDENCE_SOURCE_FIELDS = {
+    "current_release_anchor_sha256": "reports/release/release-anchor.json",
+    "witnessed_anchor_sha256": "reports/release/anchor-publication.json",
+    "timestamped_object_sha256": "reports/release/anchor-publication/timestamp-proof.json",
+    "preserved_anchor_sha256": "reports/release/preservation-mirrors.json",
+}
 BINDING_FIELDS = (
     "current_release_anchor_sha256",
     "witnessed_anchor_sha256",
@@ -140,6 +151,30 @@ def check(base: Path, anchor_bytes_path: Path | None = None) -> tuple:
         return "BLOCKED", ["ANCHOR_BINDING_UNREADABLE:" + err], {}, {}
     if binding.get("binding_schema") != BINDING_SCHEMA:
         return "BLOCKED", ["ANCHOR_BINDING_SCHEMA_UNEXPECTED"], {}, {}
+
+    # R27-01: the source map must be present, must name the exact raw evidence
+    # file for each digest field, and must restate that file's byte digest.
+    # A changed source pointer or a stale evidence digest is a mismatch: it
+    # means the binding report no longer names the object it claims to name.
+    sources = binding.get("evidence_sources") or {}
+    if not sources:
+        findings.append("EVIDENCE_SOURCE_MAP_MISSING")
+    else:
+        for name, expected_rel in EVIDENCE_SOURCE_FIELDS.items():
+            entry = sources.get(name) or {}
+            declared_rel = str(entry.get("evidence_file") or "")
+            declared_sha = str(entry.get("evidence_source_sha256") or "")
+            if declared_rel != expected_rel:
+                findings.append("EVIDENCE_SOURCE_PATH_MISMATCH:" + name)
+            actual_sha = _digest(base / expected_rel)
+            if not actual_sha:
+                findings.append("EVIDENCE_SOURCE_FILE_UNREADABLE:" + name)
+            elif declared_sha != actual_sha:
+                findings.append("EVIDENCE_SOURCE_DIGEST_STALE:" + name)
+        derived = sources.get("anchor_binding_status") or {}
+        if derived.get("evidence_source_sha256") is not None \
+                or derived.get("evidence_file") is not None:
+            findings.append("DERIVED_FIELD_MUST_NOT_POINT_AT_A_FILE")
 
     release, err = _load(base / RELEASE_ANCHOR_REL)
     if release is None:
@@ -242,6 +277,10 @@ def check(base: Path, anchor_bytes_path: Path | None = None) -> tuple:
            or item.startswith("BINDING_CLAIM_KIND_UNKNOWN")
            or item in ("BINDING_STATUS_OVERCLAIMED",
                        "CURRENT_RELEASE_ANCHOR_DIGEST_MISSING")
+           for item in findings):
+        fields["anchor_binding_status"] = "MISMATCH"
+    if any(item.startswith("EVIDENCE_SOURCE_")
+           or item == "DERIVED_FIELD_MUST_NOT_POINT_AT_A_FILE"
            for item in findings):
         fields["anchor_binding_status"] = "MISMATCH"
     return fields["anchor_binding_status"], findings, fields, detail

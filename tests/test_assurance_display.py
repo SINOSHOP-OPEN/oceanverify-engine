@@ -94,3 +94,34 @@ def test_the_monitoring_tool_prints_the_six_assurance_lines():
     assert result.returncode == 0
     for name in ASSURANCE:
         assert ("ASSURANCE %-38s" % name) in result.stdout, name
+
+
+def test_the_phase_declarations_are_descriptive_and_do_not_replace_unjudged(report):
+    phase = report["phase_status"]
+    assert phase["SOFTWARE_AND_EVIDENCE_IMPLEMENTATION"] == \
+        "ENGINEERING_IMPLEMENTATION_COMPLETE"
+    assert phase["EXTERNAL_ADOPTION"] == "AWAITING_EXTERNAL_INPUT"
+    assert "does not replace engineering_validity" in phase["note"]
+    # The two descriptive phase values must not leak into the fields that are
+    # never judged or into the four-state total verdict.
+    assert report["engineering_validity"] == "NOT_JUDGED"
+    assert report["trust_verification_status"] == "NOT_JUDGED"
+    assert report["publisher_trust"] == "NOT_JUDGED"
+    assert report["review_status"] == "NOT_REVIEWED"
+    assert report["status"] in ("MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED")
+
+
+def test_mirror_maintenance_fields_are_present_and_not_copied_forward(tmp_path: Path):
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    for mirror in record["mirrors"]:
+        for field in ("last_successful_retrieval", "last_verified_at",
+                      "last_attempt_at", "consecutive_failures",
+                      "error_category", "verification_scope", "source_commit"):
+            assert field in mirror, (mirror["name"], field)
+    # A second mirror with no successful retrieval must keep its time fields
+    # empty even though it has an attempt time and a failure counter.
+    second = [m for m in record["mirrors"]
+              if m["name"] == "second-independent-mirror"][0]
+    assert second["last_successful_retrieval"] is None
+    assert second["last_verified_at"] is None
+    assert second["consecutive_failures"] > 0

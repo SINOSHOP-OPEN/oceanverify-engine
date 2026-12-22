@@ -712,6 +712,18 @@ def _finish(report: Report) -> dict:
         "dimensions": report.dimensions,
         "assurance": _assurance(report),
         "assurance_note": _assurance_note(),
+        "phase_status": {
+            "SOFTWARE_AND_EVIDENCE_IMPLEMENTATION": "ENGINEERING_IMPLEMENTATION_COMPLETE",
+            "EXTERNAL_ADOPTION": "AWAITING_EXTERNAL_INPUT",
+            "note": (
+                "These two values are descriptive of scope, not verdicts. "
+                "ENGINEERING_IMPLEMENTATION_COMPLETE says only that the public "
+                "software and evidence tools are finished within their declared "
+                "scope; it does not replace engineering_validity, which stays "
+                "NOT_JUDGED. AWAITING_EXTERNAL_INPUT says that no independent "
+                "third party result has been received and that the publisher "
+                "does not write such a result on behalf of one."),
+        },
         "log_verification_substatus": _log_substatus(report),
         "implementation_scope": layers["implementation_scope"],
         "preservation_status": layers["preservation_status"],

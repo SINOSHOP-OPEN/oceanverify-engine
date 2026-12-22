@@ -1,7 +1,17 @@
 {
   "acquisition": {
     "acquired_at": "2026-12-21T22:27:55+00:00",
-    "method": "The module archive was fetched from the Go module proxy and unpacked. A one-off generator, kept outside the published repository, imported the rfc6962, testonly and proof packages of that module and wrote the vectors. The generator asked the implementation to verify its own proof for every pair of sizes before accepting it.",
+    "method": "The module archive was fetched from the Go module proxy and unpacked. A generator that imported the rfc6962, testonly and proof packages of that module wrote the vectors. The generator asked the implementation to verify its own proof for every pair of sizes before accepting it. As of round 27 the generator source is published in this directory as vecgen-main.go, so the vectors can be rebuilt from source; see REGENERATE.md.",
+    "generator_source_published": "verify/external-reference/vecgen-main.go",
+    "generator_source_sha256": "83ce3bd60584a587f8d6ab3b390accbfcdf45a37349e2a09a16345650698a3a5",
+    "rebuild_guide": "verify/external-reference/REGENERATE.md",
+    "rebuild_verified": {
+      "checked_at": "2026-12-22T01:09:56+00:00",
+      "result": "MATCH",
+      "method": "The published generator source was rebuilt locally with the recorded module archive; all 21 proof pairs and the equal-size case agree with reference-vectors.json on first_size, last_size, old_root, new_root and proof.",
+      "vectors_compared": 21,
+      "note": "MATCH here means the published source reproduces the published vectors. It is not an audit and not a statement about any log, publisher or identity."
+    },
     "network_used_for_acquisition": true,
     "note": "The acquisition needed a network. The published vectors do not: a reader of this repository checks them offline and installs nothing."
   },
@@ -9,7 +19,7 @@
   "external_reference_schema": "OV-EXTERNAL-REFERENCE-1",
   "implementation": {
     "copyright": "Copyright 2016 and 2022 Google LLC. All Rights Reserved.",
-    "generator_location": "A one-off program kept outside the published repository. Only its output is published here.",
+    "generator_location": "Published in this repository as verify/external-reference/vecgen-main.go since round 27. Earlier rounds kept it outside the repository and published only its output.",
     "go_toolchain": "go1.27.5 windows/amd64",
     "license": "Apache-2.0",
     "module_archive_sha256": "bff8072eb052d166df4f8f3d144451ca83b98f1c0382995167008c44abc383fd",
@@ -26,6 +36,40 @@
     "source_commit": "036047b5d2f7faf3b1ee643d391e60fe5b1defcf",
     "source_ref": "refs/tags/v0.0.2",
     "version": "v0.0.2"
+  },
+  "provenance_items": {
+    "external_implementation_identity": {
+      "status": "MATCH",
+      "source": "implementation.repository, implementation.source_commit, implementation.license and implementation.version"
+    },
+    "source_integrity": {
+      "status": "MATCH",
+      "source": "implementation.module_archive_sha256",
+      "value": "bff8072eb052d166df4f8f3d144451ca83b98f1c0382995167008c44abc383fd"
+    },
+    "input_definition": {
+      "status": "MATCH",
+      "leaf_preimage_template": "oceanverify-rfc6962-vector/leaf/<index>",
+      "index_range": "0..63",
+      "tree_sizes": "1..64",
+      "proof_pairs": "the 21 pairs listed in vecgen-main.go plus the equal-size case at 16",
+      "encoding": "ASCII bytes of the rendered template, passed to AppendData"
+    },
+    "generation_process": {
+      "status": "MATCH",
+      "steps": [
+        "append each leaf through testonly.Tree using rfc6962.DefaultHasher",
+        "for each pair take ConsistencyProof(first, last) and HashAt(first), HashAt(last)",
+        "require proof.VerifyConsistency to accept the proof with the roots before writing it",
+        "encode each node and root as lowercase hex"
+      ],
+      "source": "verify/external-reference/vecgen-main.go"
+    },
+    "output_integrity": {
+      "status": "MATCH",
+      "value": "8a3a0ae72a3945acf4735606237fe4f2d3eaf8708d561aa989a483ae3db35e70",
+      "source": "vectors_file_sha256"
+    }
   },
   "independence": {
     "code_independent": true,

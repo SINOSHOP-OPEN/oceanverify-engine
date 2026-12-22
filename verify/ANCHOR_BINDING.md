@@ -13,7 +13,7 @@ Two anchors are named on purpose. They are not interchangeable.
 | object | schema | digest | role |
 | --- | --- | --- | --- |
 | external anchor | OV-EXTERNAL-ANCHOR-2 | `a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde` | the fixed publication snapshot; the bytes live outside the archive they describe |
-| release integrity anchor | OV-RELEASE-ANCHOR-1 | `4cc1e9c8eee641da1d8a6de97e42db0410dffc2bb34adfab4973b2fac870a539` | the internal digest of the release chain, rebuilt in round 25 |
+| release integrity anchor | OV-RELEASE-ANCHOR-1 | `5c8ac97ed2043e55b7155a659ed8e92a72e65e38dccafb707ecdca021885b7b3` | the internal digest of the release chain, rebuilt in round 26 |
 
 The external anchor is the object that the outside world witnessed. Its bytes
 were published at a public address, committed to a Rekor entry that carries the
@@ -41,7 +41,7 @@ The tool reads, independently, the digest that each witness commits to:
 ## What the tool reports
 
 ```
-current_release_anchor_sha256   4cc1e9c8...
+current_release_anchor_sha256   5c8ac97e...
 witnessed_anchor_sha256         a73cd4a2b...
 timestamped_object_sha256       a73cd4a2b...
 preserved_anchor_sha256         a73cd4a2b...
@@ -89,17 +89,46 @@ it is asked to check. Attaching a witness to a snapshot therefore does not
 change the bytes of the snapshot it describes. A report that renamed the
 witnessed digest to the release anchor digest is rejected.
 
+## Per-field source map (round 27)
+
+A digest field is only useful if a reader can tell which file it came from.
+Each of the four digest fields therefore names the exact raw evidence file it
+is read from and that file's byte SHA-256:
+
+| digest field | raw evidence file | how it is read |
+| --- | --- | --- |
+| `current_release_anchor_sha256` | `reports/release/release-anchor.json` | raw-byte SHA-256 of the release record, value read from `anchor_sha256` |
+| `witnessed_anchor_sha256` | `reports/release/anchor-publication.json` | re-parse the Rekor entry and signature record, read `anchor.sha256` |
+| `timestamped_object_sha256` | `reports/release/anchor-publication/timestamp-proof.json` | verify the RFC 3161 message imprint |
+| `preserved_anchor_sha256` | `reports/release/preservation-mirrors.json` | read the mirror snapshot as raw bytes, record `subject.sha256` |
+
+The derived field `anchor_binding_status` points at no file on purpose: it is
+computed from the four digests and the claim by the checker, and must never be
+decided by a declared field. The checker rejects a missing source map, a
+rewritten source path, a stale evidence digest, or a derived field made to
+point at a file. In each case the status becomes MISMATCH, because the report
+then names a different object than it claims to name.
+
+The binding record is intentionally not part of the published-file manifest.
+That keeps this a one-way dependency: refreshing the source map after a
+release rebuild changes the binding record, but cannot change the publication
+manifest or the release anchor that the map describes.
+
 ## How to run
 
 ```
 python tools/verify_anchor_binding.py
 python tools/verify_anchor_binding.py --anchor-bytes /path/to/external-anchor.json
 python tools/verify_anchor_binding.py --json
+python tools/refresh_anchor_binding_sources.py --check
 ```
 
 The second form confirms that the bytes a reader holds are the bytes the
-witnesses committed to. The tool reaches no network, installs nothing, reads
-no credential and sends no credential.
+witnesses committed to. The fourth form checks, without writing anything,
+that the source map still matches the evidence files on disk; after a release
+rebuild a publisher runs `python tools/refresh_anchor_binding_sources.py` once
+to restore that match. Both tools reach no network, install nothing, read no
+credential and send no credential.
 
 ## What to do next
 

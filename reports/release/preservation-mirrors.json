@@ -1,12 +1,4 @@
 {
-  "acceptance_states": {
-    "CROSS_MIRROR_CONTENT_MATCH": "INDETERMINATE",
-    "MIRROR_A_DIGEST": "MATCH",
-    "MIRROR_A_RETRIEVAL": "MATCH",
-    "MIRROR_B_DIGEST": "INDETERMINATE",
-    "MIRROR_B_RETRIEVAL": "INDETERMINATE",
-    "RETENTION_POLICY_AVAILABLE": "MATCH"
-  },
   "acceptance_definitions": {
     "CROSS_MIRROR_CONTENT_MATCH": "The two mirrors hold the same bytes as one another and the same bytes as the subject. Two addresses of one operator are one source and not two, so this state needs two operator domains.",
     "MIRROR_A_DIGEST": "The digest of the bytes that the first mirror returns is the digest of the subject.",
@@ -15,22 +7,34 @@
     "MIRROR_B_RETRIEVAL": "The second mirror answers and hands back the bytes it holds.",
     "RETENTION_POLICY_AVAILABLE": "The operator of a mirror publishes the terms under which the material is kept, at an address that answers."
   },
+  "acceptance_states": {
+    "CROSS_MIRROR_CONTENT_MATCH": "INDETERMINATE",
+    "MIRROR_A_DIGEST": "MATCH",
+    "MIRROR_A_RETRIEVAL": "MATCH",
+    "MIRROR_B_DIGEST": "INDETERMINATE",
+    "MIRROR_B_RETRIEVAL": "INDETERMINATE",
+    "RETENTION_POLICY_AVAILABLE": "MATCH"
+  },
   "boundary": "Software and evidence layer only. This record says which bytes a mirror holds and where they can be fetched. It says nothing about engineering validity, physical safety, regulatory compliance, and never states that the publisher is trustworthy.",
   "corrections": [
     {
       "corrected_at": "2026-12-21T15:39:07+00:00",
-      "previous_claim": "The Internet Archive was said to store the anchor with the line endings normalised, which made the snapshot seventeen bytes shorter than the anchor.",
-      "subject": "the archive service loses the line endings of the anchor",
-      "true_cause": "The retrieval on our side decoded the body as text and read it with the line endings of the platform normalised. The stored bytes were the whole time identical to the bytes of the anchor.",
       "evidence": "The snapshot of the Internet Archive returns 1210 bytes with the digest a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde, which is the digest of the anchor. The shorter body of 1193 bytes is the anchor with the carriage returns removed, and it is what our own retrieval produced.",
-      "rule_now": "A mirror is read as bytes. The bytes are never decoded as text and never written back, because a text decoding of the body changes the bytes that are compared."
+      "previous_claim": "The Internet Archive was said to store the anchor with the line endings normalised, which made the snapshot seventeen bytes shorter than the anchor.",
+      "rule_now": "A mirror is read as bytes. The bytes are never decoded as text and never written back, because a text decoding of the body changes the bytes that are compared.",
+      "subject": "the archive service loses the line endings of the anchor",
+      "true_cause": "The retrieval on our side decoded the body as text and read it with the line endings of the platform normalised. The stored bytes were the whole time identical to the bytes of the anchor."
     }
   ],
+  "maintenance_note": "Each mirror keeps the time of its last successful retrieval, its last verification and its last attempt, a failure counter and an error category. These are refreshed only by a real retrieval; they are never copied forward as a claim of freshness. verification_scope names what was checked and source_commit names the tree the check belonged to.",
   "mirrors": [
     {
       "attempts": [],
+      "consecutive_failures": 0,
       "digest_status": "MATCH",
+      "error_category": null,
       "independence_from_publisher": true,
+      "last_attempt_at": "2026-12-21T15:39:07+00:00",
       "last_successful_retrieval": "2026-12-21T15:39:07+00:00",
       "last_verified_at": "2026-12-21T15:39:07+00:00",
       "measured_at": "2026-12-21T15:39:07+00:00",
@@ -39,11 +43,13 @@
       "observed_size_bytes": 1210,
       "operator": "Internet Archive",
       "operator_domain": "internet-archive",
-      "retention_policy_url": "https://archive.org/about/terms.php",
       "retention_policy_status": "MATCH",
+      "retention_policy_url": "https://archive.org/about/terms.php",
       "retrieval_status": "MATCH",
       "retrieval_url": "https://web.archive.org/web/2026id_/https://paste.rs/53OVT",
-      "retrieval_url_note": "The id_ form hands back the stored bytes without the toolbar that the service otherwise adds to a page."
+      "retrieval_url_note": "The id_ form hands back the stored bytes without the toolbar that the service otherwise adds to a page.",
+      "source_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+      "verification_scope": "The raw bytes returned by the mirror at the retrieval URL are compared with the subject SHA-256. One operator domain only."
     },
     {
       "attempts": [
@@ -78,8 +84,11 @@
           "url": "https://zenodo.org/records/"
         }
       ],
+      "consecutive_failures": 5,
       "digest_status": "INDETERMINATE",
+      "error_category": "CHALLENGE_PAGE_OR_RESTRICTED_RETRIEVAL_OR_ACCOUNT_REQUIRED",
       "independence_from_publisher": null,
+      "last_attempt_at": "2026-12-21T15:39:07+00:00",
       "last_successful_retrieval": null,
       "last_verified_at": null,
       "measured_at": null,
@@ -88,10 +97,12 @@
       "observed_size_bytes": null,
       "operator": null,
       "operator_domain": null,
-      "retention_policy_url": null,
       "retention_policy_status": "INDETERMINATE",
+      "retention_policy_url": null,
       "retrieval_status": "INDETERMINATE",
-      "retrieval_url": null
+      "retrieval_url": null,
+      "source_commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+      "verification_scope": "No second operator domain has answered with subject bytes; each attempt is recorded in attempts with its own outcome."
     }
   ],
   "note": "The bytes of the anchor live outside the archive that the anchor describes, so that the archive does not vouch for itself. A mirror is a second place where the same bytes can be fetched. One mirror is a path of retrieval and not yet a preservation: the state that is missing is a second operator domain, and the record says so instead of counting two addresses of one operator as two sources.",
@@ -99,23 +110,23 @@
   "preservation_schema": "OV-PRESERVATION-MIRRORS-1",
   "preservation_status": "ONE_MIRROR_ONLY",
   "preservation_status_note": "MIRROR_A_RETRIEVAL and MIRROR_A_DIGEST say that the first mirror answered with the expected bytes when it was last asked. They do not say that the bytes will be there later. A retention policy that answers today is not a guarantee of future retrieval. The time of the last successful retrieval and the time of the last verification are kept for each mirror, and both have to be refreshed by a new retrieval rather than copied forward.",
-  "zenodo_candidate": {
-    "operator": "CERN",
-    "operator_domain": "zenodo",
-    "publication_status": "AWAITING_PUBLISHER_ACCOUNT_AUTHORIZATION",
-    "record_doi": null,
-    "record_id": null,
-    "retention_policy_url": "https://about.zenodo.org/policies/",
-    "retention_policy_status": "MATCH",
-    "role": "A second preservation operator domain for the anchor bytes and the offline proof package. It is not an independent witness of the transparency log.",
-    "submission_guide": "verify/ZENODO_PUBLICATION.md",
-    "verification_tool": "tools/verify_zenodo_mirror.py"
-  },
   "subject": {
     "carrier_url": "https://paste.rs/53OVT",
     "kind": "external-anchor-bytes",
     "note": "The bytes of the anchor are held outside the archive that the anchor describes.",
     "sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "size_bytes": 1210
+  },
+  "zenodo_candidate": {
+    "operator": "CERN",
+    "operator_domain": "zenodo",
+    "publication_status": "AWAITING_PUBLISHER_ACCOUNT_AUTHORIZATION",
+    "record_doi": null,
+    "record_id": null,
+    "retention_policy_status": "MATCH",
+    "retention_policy_url": "https://about.zenodo.org/policies/",
+    "role": "A second preservation operator domain for the anchor bytes and the offline proof package. It is not an independent witness of the transparency log.",
+    "submission_guide": "verify/ZENODO_PUBLICATION.md",
+    "verification_tool": "tools/verify_zenodo_mirror.py"
   }
 }

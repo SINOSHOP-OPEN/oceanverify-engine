@@ -1,0 +1,32 @@
+{
+  "boundary": "Software and evidence layer only. This record fixes the meaning of two commit fields so that evidence of one is not attributed to the other. It is not a statement of engineering validity, physical safety, regulatory compliance, publisher trust or identity. The commits name code objects; they do not vouch for a person.",
+  "commit_source_schema": "OV-COMMIT-SOURCE-1",
+  "contract_source_commit": {
+    "commit": "553ab082f2e5cf3e5f79d62040278c3436b6f7eb",
+    "declared_in": "standards/public-risk-rule-contract.lock.json:canonical_commit",
+    "meaning": "The commit whose tree holds the canonical rule contract. Contract version governance (the online check) fetches the contract from this commit.",
+    "proves": "which tree the rule contract content came from",
+    "does_not_prove": "which tree the published release package was built from"
+  },
+  "release_source_commit": {
+    "commit": "eea8846afc0b09b749a1d93a808eece26e7f1845",
+    "declared_in": [
+      "reports/release/release-manifest.json:release_commit",
+      "reports/release/source-tree-manifest.json:source_commit",
+      "reports/release/replay-result.json:release_commit"
+    ],
+    "meaning": "The complete source-tree commit that the published release package and the remote replay correspond to. The source-tree manifest binds the final source tree at this commit.",
+    "proves": "which complete source tree the published archive and the replay were built from",
+    "does_not_prove": "which tree the rule contract content was read from"
+  },
+  "distinctness": {
+    "the_two_fields_are_different": true,
+    "note": "In this release the contract source commit and the release source commit are different commits. They are recorded separately on purpose. The release evidence that belongs to the release source commit is NOT attributed to the contract source commit, and the contract version evidence is NOT presented as evidence about the release package.",
+    "two_stage_rule": "When a contract is published before a pointer update, the commit that first contains the contract is the contract source. The later commit that updates pointers and from which the final package is built is the release source. A proof of one is not a proof of the other."
+  },
+  "no_digest_cycle": "This record reads commit fields from the records above and is not itself listed in the publication manifest, the artifact list or the source-tree manifest. It is an appended map, not an input to the digests it names, so it cannot enter a circular dependency.",
+  "status": {
+    "commit_source_mapping_status": "MATCH",
+    "note": "MATCH here means only that the two commit fields are present, are recorded in the named files, and agree across the records that restate the release source. It is not a verdict on any log, publisher or engineering property."
+  }
+}
