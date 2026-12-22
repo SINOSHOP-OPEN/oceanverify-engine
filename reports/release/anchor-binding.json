@@ -5,7 +5,7 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "ca03a9f0e5a51645888d2a551b2b89ce027315a99fec0c0827a298c379aeb549",
+    "current_release_anchor_sha256": "2b5662ab016235d1d8513c817f9499e2d4bd3c8f134df826b50d4609ce239d1c",
     "preserved_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
     "timestamped_object_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
     "witnessed_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0"
@@ -22,7 +22,7 @@
     },
     "current_release_anchor_sha256": {
       "evidence_file": "reports/release/release-anchor.json",
-      "evidence_source_sha256": "5e04edc5dbc12075eeb3767c8a74991d026d8eef9312106a2cbc820fa143cf17",
+      "evidence_source_sha256": "c919d8dbf84e609e6533f28d84dd413d8ff8e7797c5126ae38483800cd6945b6",
       "field_in_evidence": "anchor_sha256",
       "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
     },
@@ -53,7 +53,7 @@
       "size_bytes": 1910
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "ca03a9f0e5a51645888d2a551b2b89ce027315a99fec0c0827a298c379aeb549",
+      "anchor_sha256": "2b5662ab016235d1d8513c817f9499e2d4bd3c8f134df826b50d4609ce239d1c",
       "role": "the internal digest of the release chain rebuilt in round 34; it binds the publication manifest, and the publication manifest names the join manifest and the OVC-14 stability evidence, so the chain from the anchor to the entry point of a remote participant is closed inside this repository. It still has no witness of its own: the witness is the external anchor",
       "schema": "OV-RELEASE-ANCHOR-1"
     }

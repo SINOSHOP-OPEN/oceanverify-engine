@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "35037cde5a81bf3bdd53929f50be5569fffa22bae6aca8ff8151a258fc0a6bd7",
+  "canonical_sha256": "ce284043bd21a7390ea4b862e21c8a037bdeec60e98b2cc3779de98934224fcf",
   "files": {
     "docs/i18n/content.yaml": "1f4010353f1937bb6af8180315c57dd1b6f71d5b08e461c3ef91164c814d5cd0",
     "docs/i18n/protected-facts.json": "ad68520b0c250ae9c36931605fdecd6f1876d27af0b2eefcc4598b2fbfe5b348",
@@ -44,7 +44,7 @@
     "reports/release/preservation-status-mapping.json": "398120959938052ab7a369f29880b7e34e575348e99478b141ab6baae8c06c8d",
     "reports/release/publisher-key-registry.json": "99e18e170c2286d0cb543200ab1c3445cc0c3a70774a9b688ce7daad531cccbf",
     "reports/release/replay-status-layers.json": "87470820064e0a87ac755d01215c4b6a5959e2bd9863eb1720862b42447ef2d2",
-    "reports/release/source-tree-manifest.json": "f15c720c952a114455b232e5c15f819a0263b9f9d12fd6674e54ddfe975d520d",
+    "reports/release/source-tree-manifest.json": "c09ee9cb06f2419e6b37507f709826e33045d2995c8d7f976ce34789d883bb17",
     "reports/release/transparency-monitoring.json": "c1df4119910a5c68c4571862ed6a7c76e000faf92286b036843fd01023566944",
     "reports/release/trust-root-bootstrap.json": "7272c5b7438cf4da96899d38fdd5ce4eaef91204e3bd29ec9b887540157ea605",
     "reports/release/trust-roots.json": "bbf821bf76f0814741fdbf29d5fd188f5e61b3c34683eb36795660d87a6b48e0",

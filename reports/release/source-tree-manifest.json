@@ -1,5 +1,5 @@
 {
-  "file_count": 251,
+  "file_count": 245,
   "files": [
     {
       "path": ".github/workflows/link-check.yml",
@@ -43,7 +43,7 @@
     },
     {
       "path": "docs/i18n/publication-tool-manifest.json",
-      "sha256": "e076cc99dd9298ebd993f9f981c0802f10ae9244bfea790adb0e071838b06adf"
+      "sha256": "b79e32db1bb5fc70e68f6717e173f2a856350af62dd26d9a5ac78f1e38f76b7b"
     },
     {
       "path": "docs/i18n/terminology.json",
@@ -56,10 +56,6 @@
     {
       "path": "docs/publication-verification.md",
       "sha256": "704fbd033896aacdfbbe10c80953fef35b4b9efb4f41b2e182f5cab546bd78a1"
-    },
-    {
-      "path": "docs/simulation-public-interface-study.md",
-      "sha256": "edd10336ec7c89c33e8befc94f0b95e5967f570eb9383eb1e1b570902edbf868"
     },
     {
       "path": "examples/demo/evidence/demo-test-log.txt",
@@ -231,7 +227,7 @@
     },
     {
       "path": "registry/agent-executions/AGENT_JOIN.md",
-      "sha256": "c82411968fc5bc70ead6387296ed0cd8ee98ce4850ab0a8586ab0c0dbd327b5c"
+      "sha256": "40423b751f9849e5aeae2f2a177154bae0e9b93c25c7bc614f921c4ea71f083e"
     },
     {
       "path": "registry/agent-executions/COLD_START_PROMPT.md",
@@ -239,15 +235,7 @@
     },
     {
       "path": "registry/agent-executions/MATERIALS.csv",
-      "sha256": "26d3767e6f134e3af206f27798b95a53b0e71c53f2b1c9c2650512cffea7ab84"
-    },
-    {
-      "path": "registry/agent-executions/OVC11C_ACCEPTANCE.md",
-      "sha256": "fa4f7c6146dc0a1bc6d4de018644d6c09490651c0319d59f2bf9b97778cd3af1"
-    },
-    {
-      "path": "registry/agent-executions/P4_INVITATION.md",
-      "sha256": "b0aa94c9ec0c9818cf10bf0a010563ce6aa365e8da8ca6e239f80fa3ea0e864e"
+      "sha256": "54c3edf6db7be4f1d5328e7f671f1cdda2fb07cb862457ad5147f6f0df7d0920"
     },
     {
       "path": "registry/agent-executions/PROTOCOL.md",
@@ -259,11 +247,11 @@
     },
     {
       "path": "registry/agent-executions/join-manifest.json",
-      "sha256": "223a0e6010528dcf9c256a4320e57c55459e36d3e21b4a80701ef0c4d0dab132"
+      "sha256": "1cf9e0dbc3763759148e7896ce9874049b3434294104b591946ba2b53d45d50a"
     },
     {
       "path": "registry/agent-executions/join.py",
-      "sha256": "00fc207df26eb31a7bf8918e6278338ec991d7011840261a7484b4e65ed0d213"
+      "sha256": "43b32945dc6625ca154150688f7032ec6b3ef45714347c986e96841787815ed9"
     },
     {
       "path": "registry/agent-executions/protocols/public-documentation-assertion-rule.md",
@@ -315,7 +303,7 @@
     },
     {
       "path": "reports/generation/generation-run.json",
-      "sha256": "e8fe84503afaa86690c99f79fbd5ef6743e24653ee6695464d039bdd2fb659d5"
+      "sha256": "2da992754925721f4f697860595b9153aca6851a80d3fd420715dfbe7ccfabb0"
     },
     {
       "path": "reports/public_audit_v1.2.8.json",
@@ -331,19 +319,19 @@
     },
     {
       "path": "reports/release/anchor-binding.json",
-      "sha256": "0ba17440067031f5bdeeafcd0d648ea0db1bf868cce7ceb2268c34f11d1d7584"
+      "sha256": "d7a2d0c5806f3c31a6ffc2eba8a4d99ac6253e9ab6f19714c5c5d5dfd24b7635"
     },
     {
       "path": "reports/release/anchor-publication.json",
-      "sha256": "40409dc6d6ee6b9197676c23aa6b5bb12f28e228d81d02eddacbccd79402677d"
+      "sha256": "f27dc02da81b57fae17f77f872ec1b4285c3a8518b70efb966c4391b407aa2d4"
     },
     {
       "path": "reports/release/anchor-publication/anchor-digest.json",
-      "sha256": "b7119240d08735952518e34f0ac0c7c101bc706b6d2f45d592b10401495ef93c"
+      "sha256": "ca0ea1721214e2df281c7dc08e0553706a17ebf3739cc204b380f5ba43f876c4"
     },
     {
       "path": "reports/release/anchor-publication/bundle-manifest.json",
-      "sha256": "ae10868c592fa8464ab0cb9f5bff0f634db1be487c696a279ca5c4dca4d0adb9"
+      "sha256": "c5a1ced812a34cfaab80ba170ff6c8bb16fd967c6edffd6739ca3805ce5bf99e"
     },
     {
       "path": "reports/release/anchor-publication/checkpoint-public-key",
@@ -351,19 +339,19 @@
     },
     {
       "path": "reports/release/anchor-publication/checkpoint.txt",
-      "sha256": "9e690f9dd22c28796fc6b172433e36ef46ba9c1a2f802f7cbac0cc2324a50bd9"
+      "sha256": "ef778eea97a75d5abb255a5de78ff90c1d8cf227799e7d05cd58c2f0e5d35bbe"
     },
     {
       "path": "reports/release/anchor-publication/consistency-proof.json",
-      "sha256": "2ef1cf662767c4681552096c0a8444c75ae7dd3c5ecfc4fa01115d4ecb10e396"
+      "sha256": "cb7b42f842daa3f6fb4c18b432690ecc0f93e397df12d316323005fb69e08ed4"
     },
     {
       "path": "reports/release/anchor-publication/inclusion-proof.json",
-      "sha256": "846ee3acbfdc834153a49d3f28ba9eeabaf4566f9e86602b22fe66b0e2d0ee1b"
+      "sha256": "9f09aab56206ca53c87523db455c6d86a2f3703853d5ebc755a3100263438f01"
     },
     {
       "path": "reports/release/anchor-publication/published-tree-head.json",
-      "sha256": "e3a550a13960ee64f1ce11f1d8f708bebbc8969d715d005a4908f5912470ea73"
+      "sha256": "102c730be7a9d76a40d678d0ff2ac7cae7fdad62bb089252ba6296f2adab57fa"
     },
     {
       "path": "reports/release/anchor-publication/publisher-certificate.pem",
@@ -371,15 +359,15 @@
     },
     {
       "path": "reports/release/anchor-publication/publisher-key-timestamp.json",
-      "sha256": "e8b6004a89e43a131b56119f6a7ba1aca228ba098b4ac12cb7ac5f9963ba5676"
+      "sha256": "c543ae90fb73b86769f8b8af995bb865e09f9fcc5a4eb213fd980ab3284614bf"
     },
     {
       "path": "reports/release/anchor-publication/publisher-signature",
-      "sha256": "1d4d9922b0a9c1377c63331200034fd85ae791c970400b2dc3705102235616fd"
+      "sha256": "81003f73af128e83ea18b1faa72cfc511eae0e8dd305938ace45811634e9c3bc"
     },
     {
       "path": "reports/release/anchor-publication/rekor-entry.json",
-      "sha256": "f7c4f04528784bbb18e5a85fd183840618c54850875c46805365bfe5a2064e87"
+      "sha256": "34446697e8af7fce301b78a322f08d1c3eaea928273455a2ab3367c62ada9f0a"
     },
     {
       "path": "reports/release/anchor-publication/timestamp-authority-certificate.pem",
@@ -391,7 +379,7 @@
     },
     {
       "path": "reports/release/anchor-publication/timestamp-proof.json",
-      "sha256": "3d61416d67cf25537c9bcd3b7dfe7d146202c9d2af157f820c99b80f60aeae5c"
+      "sha256": "d2a6bb464e29e04a9a3aa2c73a0d8033ec20bcda346fbd8c79b2ea594b92928d"
     },
     {
       "path": "reports/release/anchor-publisher-public.pem",
@@ -403,7 +391,7 @@
     },
     {
       "path": "reports/release/commit-source.json",
-      "sha256": "cc53546ab447c791522b32c4a1699a1883a16319aa217d38ed9fd6dec791d9d7"
+      "sha256": "a86008fa830953dda34932106493993c408c75151df5f2246cd45839a4f0a118"
     },
     {
       "path": "reports/release/conformance-payload.json",
@@ -422,16 +410,8 @@
       "sha256": "ac371752efe247cae70a2dafbb9cde23dc0271ff4f949224eddb03a2e4611748"
     },
     {
-      "path": "reports/release/key-continuity-observation.json",
-      "sha256": "3758d39187e5934f798b6a13110266ac740a838edbb1a8c7816011c8c7548605"
-    },
-    {
       "path": "reports/release/preservation-mirrors.json",
-      "sha256": "acb5f9a763616b0286373370784cbf1ecd403e077a203b2444baa5059639491c"
-    },
-    {
-      "path": "reports/release/preservation-status-mapping.json",
-      "sha256": "398120959938052ab7a369f29880b7e34e575348e99478b141ab6baae8c06c8d"
+      "sha256": "32a4dec93c728770b4957d9ff246e255853fd9b7cc788475579e5c3168f92d85"
     },
     {
       "path": "reports/release/publisher-key-registry.json",
@@ -439,23 +419,19 @@
     },
     {
       "path": "reports/release/release-anchor.json",
-      "sha256": "4509de575f36fa084858a7d02ff5f4d1c3e488b04f4d35c092ff4544c7646aa8"
+      "sha256": "504f2b57a37633575347d619abdabe07024b8bff2b647584999ce30532567297"
     },
     {
       "path": "reports/release/release-manifest.json",
-      "sha256": "9863323579e02d8f1c3c38f3fee634d1a50446f4ab8f7dbb4cb3e2ec0c46477b"
+      "sha256": "69d5425731654610b59569de8552c94b31b2a175980116af0d41e5fd19eee165"
     },
     {
       "path": "reports/release/replay-result.json",
-      "sha256": "9796271f818923f8ddee224c0a688985460d368d550448bdb0390cc9fa95eb3e"
-    },
-    {
-      "path": "reports/release/replay-status-layers.json",
-      "sha256": "87470820064e0a87ac755d01215c4b6a5959e2bd9863eb1720862b42447ef2d2"
+      "sha256": "18b48ab14ab99b23d60286614773b55f3401d08ca14bd41e7e4ea3a5265e753d"
     },
     {
       "path": "reports/release/source-tree-manifest.json",
-      "sha256": "c09ee9cb06f2419e6b37507f709826e33045d2995c8d7f976ce34789d883bb17"
+      "sha256": "d19a63f709c6eee2646d31af7f58dae9da5a59e3ea91c5c037cce22bf2a0bb18"
     },
     {
       "path": "reports/release/transparency-monitoring.json",
@@ -535,7 +511,7 @@
     },
     {
       "path": "standards/replay-contract.md",
-      "sha256": "df57c4f21ed41cc8e8a4e0c3a8386b73acc9ea712309909cdfbfd4cd851d953e"
+      "sha256": "cf9f58da92e9cc17ee5832db8b0404c991d077ef1d70cb63c7c219f5e80cbd6c"
     },
     {
       "path": "standards/signature-envelope.md",
@@ -631,7 +607,7 @@
     },
     {
       "path": "tests/test_assurance_display.py",
-      "sha256": "b77d6f2ed4425bd650d971096e481a3695fcded1724d76fd0996bedb64b69fc2"
+      "sha256": "ab94ad848ac415e26a0b9d5c82075ab1c494d8252e04bb30df0b718154a9e463"
     },
     {
       "path": "tests/test_atomic_write.py",
@@ -663,7 +639,7 @@
     },
     {
       "path": "tests/test_join.py",
-      "sha256": "6c75e2829bdba26c269902975e4cc89840567daf856e2e01dcd96ce51e734242"
+      "sha256": "27c55c33f3c3857595f9047d31b1d69e75a21ad15722057022ddc3e2587d9de8"
     },
     {
       "path": "tests/test_merkle_external_reference.py",
@@ -735,7 +711,7 @@
     },
     {
       "path": "tools/mirror_participation_files.py",
-      "sha256": "41d129fe07895f7366dd31bde248b951b2c3d845354d7ca123d7c9090a5613d4"
+      "sha256": "e320144023e89d877d235e06608d7838776f43dacacd97ece7f09882f6b4b178"
     },
     {
       "path": "tools/publish_anchor.py",
@@ -747,7 +723,7 @@
     },
     {
       "path": "tools/rebuild_publication_manifest.py",
-      "sha256": "fd37528cc23f007b5b44056bc7de0222b86de41875bdc55147b2a914597a4c18"
+      "sha256": "8169e9e7a2bb03d0ac1708ea8406d0d9270b4192e9a915ac7ff46e69022bcc11"
     },
     {
       "path": "tools/rebuild_reproduce_manifest.py",
@@ -943,7 +919,7 @@
     },
     {
       "path": "verify/anchor-publication-manifest.json",
-      "sha256": "099fdcbbdd67db994ef38469900d6553a30ffe5873a936591095f8ee08c615bf"
+      "sha256": "5c6a03a44ace1d0ec483508b19558e49c1f4d7ac4f25c4bdcb66775e81d26b89"
     },
     {
       "path": "verify/anchor-publication.schema.json",
@@ -1006,8 +982,8 @@
       "sha256": "3ff0d729c903e620cc783466c6d62609601826ef6a1acc5e6e1eb88b20cd84c8"
     }
   ],
-  "source_commit": "06688a9a4072762b9e43bb1f7e0004111b997740",
+  "source_commit": "a13b5f57fcfd00fa416bbb57784c28cd55276da7",
   "source_repository": "SINOSHOP-OPEN/oceanverify-engine",
   "tree_schema": "OV-TREE-MANIFEST-1",
-  "tree_sha256": "4001ea5b0f366b8dd4957cfd6681f2bafa1540a20a0c36b6f33b4b498134ef53"
+  "tree_sha256": "e5e75151529bcd21bcf98c3520d9925d74e5e537b7aa341d84229ecf5c17d952"
 }
