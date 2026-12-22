@@ -6,9 +6,9 @@
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
     "current_release_anchor_sha256": "3370d05c8ec1d7edba9a49da8ef794dc9a4beb160614171c44789569f37133ce",
-    "preserved_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
-    "timestamped_object_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
-    "witnessed_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0"
+    "preserved_anchor_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
+    "timestamped_object_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
+    "witnessed_anchor_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3"
   },
   "binding_schema": "OV-ANCHOR-BINDING-1",
   "boundary": "Software and evidence layer only. This record says which object each external witness commits to. A MATCH of the witness chain is not a statement that the current release anchor was witnessed, and never a statement of engineering validity, physical safety, regulatory compliance or publisher trust.",
@@ -49,7 +49,7 @@
     "external_anchor": {
       "role": "the fixed publication snapshot that the external witnesses commit to",
       "schema": "OV-EXTERNAL-ANCHOR-2",
-      "sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
+      "sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
       "size_bytes": 1910
     },
     "release_integrity_anchor": {
