@@ -1,7 +1,7 @@
 {
-  "checkpoint_sha256": "53f5f18b738f3d242c8df6cd1db5c72965f191b4e97c7f6813d9fe124fa0d6f3",
+  "checkpoint_sha256": "2cd1e8e5427c8fe231dfc76263f62e3c1a3485644b130b45e6e06d3870ee412c",
   "note": "The state of the log at the moment of the publication. The consistency proof of the bundle connects this state to the state of the checkpoint that the bundle carries, so a reader can recompute it and see whether the log only grew. The signed checkpoint of that moment is not part of the bundle: a transparency log publishes the state it holds at the moment of the request and keeps the earlier states behind a consistency proof rather than as signed text.",
-  "published_at": "2026-12-22T14:25:01+00:00",
-  "root_hash": "1f0584b723b95ee07886723d151415221f94d90d457bbbf153167b879a0695ff",
-  "tree_size": 201004217
+  "published_at": "2026-12-22T18:24:06+00:00",
+  "root_hash": "57e2f36846a624cce231829a76ebb935a3e9a7b715505a731eadcf0ff17335ae",
+  "tree_size": 202241820
 }

@@ -5,10 +5,10 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "3e718ef6e3ad0a1e857b77e9b8884f77e2b4b7979e900c72a526eec1aed23410",
-    "preserved_anchor_sha256": "63b6546d43a06e4f6c96debf9c1b7fffa1d4bab891cd3ee6793ca486214d77d6",
-    "timestamped_object_sha256": "63b6546d43a06e4f6c96debf9c1b7fffa1d4bab891cd3ee6793ca486214d77d6",
-    "witnessed_anchor_sha256": "63b6546d43a06e4f6c96debf9c1b7fffa1d4bab891cd3ee6793ca486214d77d6"
+    "current_release_anchor_sha256": "54069afb61830fd777c5bcc4fefa0856ab2d6d693e11261ef71d59be0685e491",
+    "preserved_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
+    "timestamped_object_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
+    "witnessed_anchor_sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0"
   },
   "binding_schema": "OV-ANCHOR-BINDING-1",
   "boundary": "Software and evidence layer only. This record says which object each external witness commits to. A MATCH of the witness chain is not a statement that the current release anchor was witnessed, and never a statement of engineering validity, physical safety, regulatory compliance or publisher trust.",
@@ -22,25 +22,25 @@
     },
     "current_release_anchor_sha256": {
       "evidence_file": "reports/release/release-anchor.json",
-      "evidence_source_sha256": "6ee19536ff0e695731ef3380dcf707caae3bc29ab78c4dd682a19f2dfde3b6b6",
+      "evidence_source_sha256": "4509de575f36fa084858a7d02ff5f4d1c3e488b04f4d35c092ff4544c7646aa8",
       "field_in_evidence": "anchor_sha256",
       "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
     },
     "preserved_anchor_sha256": {
       "evidence_file": "reports/release/preservation-mirrors.json",
-      "evidence_source_sha256": "37fd12d6e88a6e261f7c4e179bc90010c79875811f6ba3f406d4feaa65ab411a",
+      "evidence_source_sha256": "acb5f9a763616b0286373370784cbf1ecd403e077a203b2444baa5059639491c",
       "field_in_evidence": "subject.sha256",
       "read_method": "Read the mirror snapshot as raw bytes and record subject.sha256."
     },
     "timestamped_object_sha256": {
       "evidence_file": "reports/release/anchor-publication/timestamp-proof.json",
-      "evidence_source_sha256": "fc1c027dcf024814c29bb88b19fcc6d7a99c2162df4ae79a65c60222bc10b737",
+      "evidence_source_sha256": "3d61416d67cf25537c9bcd3b7dfe7d146202c9d2af157f820c99b80f60aeae5c",
       "field_in_evidence": "imprint",
       "read_method": "Verify the RFC 3161 token message imprint recorded as imprint."
     },
     "witnessed_anchor_sha256": {
       "evidence_file": "reports/release/anchor-publication.json",
-      "evidence_source_sha256": "b024e2d8c7d16594784edb1095775cb19ddf4bbadf063b871316f7c4cd7bbfa8",
+      "evidence_source_sha256": "40409dc6d6ee6b9197676c23aa6b5bb12f28e228d81d02eddacbccd79402677d",
       "field_in_evidence": "anchor.sha256",
       "read_method": "Re-parse the Rekor entry and publisher signature record and read anchor.sha256."
     }
@@ -49,11 +49,11 @@
     "external_anchor": {
       "role": "the fixed publication snapshot that the external witnesses commit to",
       "schema": "OV-EXTERNAL-ANCHOR-2",
-      "sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
-      "size_bytes": 1210
+      "sha256": "7c08e77bb1768c4b8192d58742447d927cde314b4537856f9fe389f48924f7f0",
+      "size_bytes": 1910
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "3e718ef6e3ad0a1e857b77e9b8884f77e2b4b7979e900c72a526eec1aed23410",
+      "anchor_sha256": "54069afb61830fd777c5bcc4fefa0856ab2d6d693e11261ef71d59be0685e491",
       "role": "the internal digest of the release chain rebuilt in round 33; it binds the publication manifest, and the publication manifest names the join manifest, so the chain from the anchor to the entry point of a remote participant is closed inside this repository. It still has no witness of its own: the witness is the external anchor",
       "schema": "OV-RELEASE-ANCHOR-1"
     }
