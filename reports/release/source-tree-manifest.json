@@ -43,7 +43,7 @@
     },
     {
       "path": "docs/i18n/publication-tool-manifest.json",
-      "sha256": "6262f397d121c92101465add5c32143d0fe98fb98a36978d048cf6e1df5646b0"
+      "sha256": "b79e32db1bb5fc70e68f6717e173f2a856350af62dd26d9a5ac78f1e38f76b7b"
     },
     {
       "path": "docs/i18n/terminology.json",
@@ -247,7 +247,7 @@
     },
     {
       "path": "registry/agent-executions/join-manifest.json",
-      "sha256": "bb7f8ee4fa269f46ad6f086a0acb8e092e10bed5be12ffe5869b6b3aa1f460cf"
+      "sha256": "1cf9e0dbc3763759148e7896ce9874049b3434294104b591946ba2b53d45d50a"
     },
     {
       "path": "registry/agent-executions/join.py",
@@ -303,7 +303,7 @@
     },
     {
       "path": "reports/generation/generation-run.json",
-      "sha256": "8305b5a0e9d2666010f373a2908563850fe1fd763d9e188d22a05198dd18b924"
+      "sha256": "2da992754925721f4f697860595b9153aca6851a80d3fd420715dfbe7ccfabb0"
     },
     {
       "path": "reports/public_audit_v1.2.8.json",
@@ -319,19 +319,19 @@
     },
     {
       "path": "reports/release/anchor-binding.json",
-      "sha256": "372f8b6af88a1b7f2516aa89903864e2efc6bb7564844605b18c919fcbd62065"
+      "sha256": "d7a2d0c5806f3c31a6ffc2eba8a4d99ac6253e9ab6f19714c5c5d5dfd24b7635"
     },
     {
       "path": "reports/release/anchor-publication.json",
-      "sha256": "be5f9371e44576f4b483e3b193cafa58ad5ba7a11d2398bc88053387467bd7de"
+      "sha256": "f27dc02da81b57fae17f77f872ec1b4285c3a8518b70efb966c4391b407aa2d4"
     },
     {
       "path": "reports/release/anchor-publication/anchor-digest.json",
-      "sha256": "5bb6433d75c80f77d08e1a97f322e166235fc3b5e10a1ebb14414825f087a14a"
+      "sha256": "ca0ea1721214e2df281c7dc08e0553706a17ebf3739cc204b380f5ba43f876c4"
     },
     {
       "path": "reports/release/anchor-publication/bundle-manifest.json",
-      "sha256": "254da3519922f71cb8513e0946fde1746c235f2e0b65baf715b1182190ee2301"
+      "sha256": "c5a1ced812a34cfaab80ba170ff6c8bb16fd967c6edffd6739ca3805ce5bf99e"
     },
     {
       "path": "reports/release/anchor-publication/checkpoint-public-key",
@@ -339,19 +339,19 @@
     },
     {
       "path": "reports/release/anchor-publication/checkpoint.txt",
-      "sha256": "03f58ed1e8530701cb61763585ca0e82b5fcf59ac71da3795c08189cb7106d5a"
+      "sha256": "ef778eea97a75d5abb255a5de78ff90c1d8cf227799e7d05cd58c2f0e5d35bbe"
     },
     {
       "path": "reports/release/anchor-publication/consistency-proof.json",
-      "sha256": "83de965a7c884fd019292e9bca67d257be3a4f02e090027c74579cc75b8f72f8"
+      "sha256": "cb7b42f842daa3f6fb4c18b432690ecc0f93e397df12d316323005fb69e08ed4"
     },
     {
       "path": "reports/release/anchor-publication/inclusion-proof.json",
-      "sha256": "11917109f7b7563ffe81ecfa3943c1e43896491f1e1db1abe7a8827d1a8a1d71"
+      "sha256": "9f09aab56206ca53c87523db455c6d86a2f3703853d5ebc755a3100263438f01"
     },
     {
       "path": "reports/release/anchor-publication/published-tree-head.json",
-      "sha256": "dc4c82185aa9449a99cc50538ec43fec26c7b1a70da998a35f249f54be1952fc"
+      "sha256": "102c730be7a9d76a40d678d0ff2ac7cae7fdad62bb089252ba6296f2adab57fa"
     },
     {
       "path": "reports/release/anchor-publication/publisher-certificate.pem",
@@ -359,15 +359,15 @@
     },
     {
       "path": "reports/release/anchor-publication/publisher-key-timestamp.json",
-      "sha256": "fc7dc613a3e2b4474c18e38b08777f962b5b531a3da0637abb9072241724a176"
+      "sha256": "c543ae90fb73b86769f8b8af995bb865e09f9fcc5a4eb213fd980ab3284614bf"
     },
     {
       "path": "reports/release/anchor-publication/publisher-signature",
-      "sha256": "332282458b15a9265ac485be866c9832dc331f1420714b6f9dc2bfcdfdb871a1"
+      "sha256": "81003f73af128e83ea18b1faa72cfc511eae0e8dd305938ace45811634e9c3bc"
     },
     {
       "path": "reports/release/anchor-publication/rekor-entry.json",
-      "sha256": "8cf60a3c2b62eb755ee08eda683ac4a5355739ffcca5c3d83542e15882cd6a02"
+      "sha256": "34446697e8af7fce301b78a322f08d1c3eaea928273455a2ab3367c62ada9f0a"
     },
     {
       "path": "reports/release/anchor-publication/timestamp-authority-certificate.pem",
@@ -379,7 +379,7 @@
     },
     {
       "path": "reports/release/anchor-publication/timestamp-proof.json",
-      "sha256": "85251eee5844da4fc8c959bc3504e50f9b3739f6b7f67b716665f9bb4798a187"
+      "sha256": "d2a6bb464e29e04a9a3aa2c73a0d8033ec20bcda346fbd8c79b2ea594b92928d"
     },
     {
       "path": "reports/release/anchor-publisher-public.pem",
@@ -419,11 +419,11 @@
     },
     {
       "path": "reports/release/release-anchor.json",
-      "sha256": "af7eaefa22ecf53305bc8147c1e14d6d46b2dc5a16372a1ed7342d1ef5a78202"
+      "sha256": "504f2b57a37633575347d619abdabe07024b8bff2b647584999ce30532567297"
     },
     {
       "path": "reports/release/release-manifest.json",
-      "sha256": "464da1e51f0dc15ac6445accba10438005400b2b7fd5db3798b050a4f0e166f5"
+      "sha256": "69d5425731654610b59569de8552c94b31b2a175980116af0d41e5fd19eee165"
     },
     {
       "path": "reports/release/replay-result.json",
@@ -431,7 +431,7 @@
     },
     {
       "path": "reports/release/source-tree-manifest.json",
-      "sha256": "077a0a85078aadc493412ffc9c1b283217bf9fbd503ddf31c7ba2e81b70adedd"
+      "sha256": "d19a63f709c6eee2646d31af7f58dae9da5a59e3ea91c5c037cce22bf2a0bb18"
     },
     {
       "path": "reports/release/transparency-monitoring.json",
@@ -919,7 +919,7 @@
     },
     {
       "path": "verify/anchor-publication-manifest.json",
-      "sha256": "48c2447e89782831e5fe10c8dd9db0b9abf91d75126c4972a9e20b8a59432948"
+      "sha256": "5c6a03a44ace1d0ec483508b19558e49c1f4d7ac4f25c4bdcb66775e81d26b89"
     },
     {
       "path": "verify/anchor-publication.schema.json",
@@ -982,8 +982,8 @@
       "sha256": "3ff0d729c903e620cc783466c6d62609601826ef6a1acc5e6e1eb88b20cd84c8"
     }
   ],
-  "source_commit": "67853c0b7edcbf10aeebd3d24d4cf11afb87edfa",
+  "source_commit": "a13b5f57fcfd00fa416bbb57784c28cd55276da7",
   "source_repository": "SINOSHOP-OPEN/oceanverify-engine",
   "tree_schema": "OV-TREE-MANIFEST-1",
-  "tree_sha256": "eaab5c53b3404d6d47e7345b00d8f9d4e4e1f643b805c401a34f40f7ded5d74a"
+  "tree_sha256": "e5e75151529bcd21bcf98c3520d9925d74e5e537b7aa341d84229ecf5c17d952"
 }
