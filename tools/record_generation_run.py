@@ -1,11 +1,21 @@
 # -*- coding: utf-8 -*-
-"""OVC-11 round 30 (R30-02): record one release-chain generation run.
+"""OVC-11 round 31 (R31-01): record one release-chain generation run.
 
 This is a lightweight, observable execution record. It fixes what was read,
 what was written and when, so a third party can compare the recorded facts with
 the public files. It is deliberately NOT in PUBLISHED_FILES: a record that
 contains digests of the publication manifest cannot be an input to that same
 manifest without forming a digest cycle.
+
+R31-01: the two commit roles are separate fields, so the commit-role confusion
+resolved in rounds 28/29 cannot reappear here. `contract_source_commit` is the
+tree the rule contract came from; `release_source_commit` is the complete source
+tree the published package was built from. They may be equal, but only when one
+commit really carries both roles and that fact is stated, never by collapsing
+the fields into one.
+
+Time fields are executor-supplied observations in UTC ISO 8601 with a Z suffix.
+They are not RFC 3161 time stamps and are not trusted time evidence.
 
 BOUNDARY (see verify/ATOMIC_GENERATION.md): the record proves only the recorded
 execution facts and their internal consistency. It cannot, by itself, prove
@@ -33,9 +43,10 @@ from atomic_write import atomic_write_bytes  # noqa: E402
 BASE = Path(__file__).resolve().parent.parent
 RUN_REL = "reports/generation/generation-run.json"
 MANIFEST_REL = "docs/i18n/publication-tool-manifest.json"
-SCHEMA = "OV-GENERATION-RUN-1"
+SCHEMA = "OV-GENERATION-RUN-2"
 STATES = ("MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
+SHA1 = re.compile(r"^[0-9a-f]{40}$")
 
 
 def _sha(rel: str, base: Path = BASE) -> str:
@@ -76,13 +87,20 @@ def evaluate(base: Path = BASE, rec: dict | None = None) -> tuple[str, list[str]
     if rec.get("schema") != SCHEMA:
         return "BLOCKED", ["GENERATION_RUN_SCHEMA_UNSUPPORTED"]
 
-    required = ("run_id", "source_commit", "source_commit_role",
+    required = ("run_id", "contract_source_commit", "release_source_commit",
                 "input_manifest_sha256", "generation_started_at",
                 "generation_completed_at", "output_manifest_sha256",
                 "verification_status", "concurrency_observation")
     for key in required:
         if key not in rec:
             findings.append("GENERATION_RUN_FIELD_MISSING:" + key)
+
+    for key in ("contract_source_commit", "release_source_commit"):
+        value = rec.get(key)
+        if value is not None and not (isinstance(value, str) and SHA1.match(value)):
+            findings.append("GENERATION_RUN_BAD_COMMIT:" + key)
+    if "source_commit" in rec or "source_commit_role" in rec:
+        findings.append("GENERATION_RUN_LEGACY_SINGLE_COMMIT_FIELDS")
 
     for key in ("input_manifest_sha256", "output_manifest_sha256"):
         value = rec.get(key)
@@ -121,12 +139,20 @@ def evaluate(base: Path = BASE, rec: dict | None = None) -> tuple[str, list[str]
     return "MATCH", findings
 
 
-def begin(run_id: str, source_commit: str, role: str, base: Path = BASE) -> dict:
+def begin(run_id: str, contract_commit: str, release_commit: str,
+          base: Path = BASE) -> dict:
     rec = {
         "schema": SCHEMA,
         "run_id": run_id,
-        "source_commit": source_commit,
-        "source_commit_role": role,
+        "contract_source_commit": contract_commit,
+        "release_source_commit": release_commit,
+        "commit_role_note": (
+            "The two roles are separate fields. They may hold the same commit "
+            "only when one commit genuinely carries both roles; equality is "
+            "never used to collapse or infer a role."),
+        "time_record_nature": (
+            "Executor-supplied UTC ISO 8601 observations, not RFC 3161 time "
+            "stamps and not trusted time evidence."),
         "input_manifest_sha256": _sha(MANIFEST_REL, base),
         "generation_started_at": _now(),
         "generation_completed_at": None,
@@ -159,16 +185,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=("begin", "finish", "check"))
     ap.add_argument("--run-id")
-    ap.add_argument("--source-commit")
-    ap.add_argument("--source-commit-role", default="contract_source_commit")
+    ap.add_argument("--contract-source-commit")
+    ap.add_argument("--release-source-commit")
     args = ap.parse_args()
 
     if args.action == "begin":
-        if not args.run_id or not args.source_commit:
-            ap.error("begin requires --run-id and --source-commit")
-        rec = begin(args.run_id, args.source_commit, args.source_commit_role)
+        if not args.run_id or not args.contract_source_commit or not args.release_source_commit:
+            ap.error("begin requires --run-id, --contract-source-commit and --release-source-commit")
+        rec = begin(args.run_id, args.contract_source_commit, args.release_source_commit)
         print("GENERATION_RUN=INDETERMINATE")
         print("  run_id=%s" % rec["run_id"])
+        print("  contract_source_commit=%s" % rec["contract_source_commit"])
+        print("  release_source_commit=%s" % rec["release_source_commit"])
         print("  input_manifest_sha256=%s" % rec["input_manifest_sha256"])
         return 0
     if args.action == "finish":

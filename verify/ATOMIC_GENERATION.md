@@ -61,7 +61,8 @@ cannot change the digests they describe.
 | Field | Meaning |
 | --- | --- |
 | `run_id` | identifies this generation |
-| `source_commit`, `source_commit_role` | fixes the input source (the contract source commit, not the round commit hash, which can be rewritten by a rebase) |
+| `contract_source_commit` | the tree the rule contract came from |
+| `release_source_commit` | the complete source tree the published package was built from |
 | `input_manifest_sha256` | digest of the publication manifest before the rebuild |
 | `generation_started_at`, `generation_completed_at` | real UTC start and completion times |
 | `output_manifest_sha256` | digest of the publication manifest after the rebuild |
@@ -72,6 +73,20 @@ cannot change the digests they describe.
 atomic-replacement helper; `tools/verify_generation_run.py` is read-only and
 checks field completeness, the four-state rule, time order, digest format, and
 that the recorded output digest still matches the public bytes on disk.
+
+Round 31 keeps the two commit roles as separate fields so the role confusion
+resolved in rounds 28/29 cannot reappear here. The values may be equal, but
+only when one commit genuinely carries both roles; equality never collapses
+the roles and never infers one. Neither field is the round commit hash, which
+a rebase can rewrite.
+
+Three constraints apply to the time fields:
+
+1. Times are UTC ISO 8601 with a `Z` suffix, so there is one normalization.
+2. `generation_completed_at` must not precede `generation_started_at`.
+3. Times are executor-supplied observations, **not** RFC 3161 time stamps and
+   not trusted time evidence. A time field on a record does not turn it into a
+   time-stamp proof.
 
 **Boundary.** The record proves the recorded execution facts and their
 internal consistency. It does not prove that no other writer existed: without

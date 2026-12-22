@@ -1,0 +1,87 @@
+{
+  "boundary": "Evidence-layer maintenance observation only. Confirms the entry is reachable; does not constitute external adoption, an independent reproduction, an audit, or any engineering-validity / publisher-trust claim.",
+  "checked_at": "2026-12-22T04:25:00Z",
+  "existing_verifier_runs": [
+    {
+      "command": "python tools/verify_reproduce_integrity.py",
+      "exit": 0,
+      "last_line": "BUNDLE_FILES=4"
+    },
+    {
+      "command": "python tools/verify_reproduce_mirror.py",
+      "exit": 1,
+      "last_line": "SELF_REPOSITORY_UNKNOWN"
+    },
+    {
+      "command": "python verify/reproduce.py --help",
+      "exit": 0,
+      "last_line": "  --json                emit the full JSON report"
+    }
+  ],
+  "items": [
+    {
+      "exists": true,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only availability of a published entry file",
+      "path": "verify/REPRODUCE.md",
+      "readable": true,
+      "size_bytes": 10963
+    },
+    {
+      "exists": true,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only availability of a published entry file",
+      "path": "verify/reproduce.py",
+      "readable": true,
+      "size_bytes": 36527
+    },
+    {
+      "exists": true,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only availability of a published entry file",
+      "path": "verify/reproduce-manifest.json",
+      "readable": true,
+      "size_bytes": 1638
+    },
+    {
+      "exists": true,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only availability of a published entry file",
+      "path": "tools/verify_reproduce_integrity.py",
+      "readable": true,
+      "size_bytes": 1883
+    },
+    {
+      "exists": true,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only availability of a published entry file",
+      "path": "tools/verify_reproduce_mirror.py",
+      "readable": true,
+      "size_bytes": 3913
+    },
+    {
+      "exists": true,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only availability of a published entry file",
+      "path": "tools/rebuild_reproduce_manifest.py",
+      "readable": true,
+      "size_bytes": 1896
+    },
+    {
+      "exists": true,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only availability of a published entry file",
+      "path": "tests/test_reproduce.py",
+      "readable": true,
+      "size_bytes": 25318
+    }
+  ],
+  "local_environment_note": "verify_reproduce_mirror prints SELF_REPOSITORY_UNKNOWN locally because GITHUB_REPOSITORY is not set in this shell; the CI chain sets it and the same check passes there. This is an environment observation, not a mirror failure.",
+  "method": "Read-only availability check of the published third-party reproduction entry: file presence, byte readability, and execution of the existing read-only verifiers. No new tool, no network submission, no credentials.",
+  "schema": "OV-ADOPTION-ENTRY-REVIEW-1",
+  "third_party_records": {
+    "count": 0,
+    "note": "No record has been filled in, simulated or produced on behalf of a third party. MATCH/MISMATCH/INDETERMINATE/BLOCKED are all accepted as real outcomes when an external executor submits one.",
+    "status": "AWAITING_EXTERNAL_INPUT"
+  }
+}
