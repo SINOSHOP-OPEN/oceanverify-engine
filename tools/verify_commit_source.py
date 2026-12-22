@@ -1,16 +1,29 @@
 # -*- coding: utf-8 -*-
-"""OVC-11 round 27 (R27-02): keep the two commit sources distinct.
+"""OVC-11 round 28 (R28-01): separate the two commit ROLES, not their hashes.
 
 A contract source commit is the commit whose tree holds the canonical rule
 contract. A release source commit is the complete source-tree commit the
-published package and the remote replay were built from. They are different
-objects. Evidence of one must not be attributed to the other.
+published package and the remote replay were built from. They are two roles.
+The roles are distinct by definition, but the two roles MAY be carried by one
+and the same commit: a single later release can contain the contract, the full
+source tree and the publication manifest together. Round 27 wrongly required
+the two hashes to differ, which would reject a legitimate one-commit release.
 
-This check reads the commit fields from the records that declare them, and
-confirms that the commit-source map restates them exactly. It refuses a map
-that merges the two sources, drops one, or claims the release source evidence
-belongs to the contract source. It adds no algorithm and creates no digest
-cycle: the map is an appended record, not an input to the digests it names.
+This check reads the commit fields from the records that declare them and
+confirms that the commit-source map restates them exactly. It applies the
+four-state verdict to the role separation:
+
+  * two different commits, each source correctly attributed   -> MATCH
+  * one commit carrying both roles, explicitly declared and
+    confirmed by the lock and by all three release records     -> MATCH
+  * the two fields swapped, or evidence attributed across them -> MISMATCH
+  * a declaring record cannot be obtained or verified          -> INDETERMINATE
+  * a commit value is not a supported 40-hex object name       -> BLOCKED
+
+It adds no algorithm and creates no digest cycle: the map is an appended
+record, not an input to the digests it names. This tool is offline: it reads
+commit fields from records and never fetches git objects, so object-level
+obtainability stays INDETERMINATE and is never promoted by a record MATCH.
 
 Status: MATCH / MISMATCH / INDETERMINATE / BLOCKED. Never PASS.
 Software and evidence layer only. No network, no credentials, standard library.
@@ -29,9 +42,15 @@ RELEASE_MANIFEST_REL = "reports/release/release-manifest.json"
 SOURCE_TREE_REL = "reports/release/source-tree-manifest.json"
 REPLAY_REL = "reports/release/replay-result.json"
 
-SCHEMA = "OV-COMMIT-SOURCE-1"
+SCHEMA = "OV-COMMIT-SOURCE-2"
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 STATUS_ALLOWED = {"MATCH", "MISMATCH", "INDETERMINATE", "BLOCKED"}
+
+# Findings that mean the declaring evidence cannot be obtained or verified.
+UNVERIFIABLE_PREFIXES = (
+    "CONTRACT_LOCK_UNREADABLE",
+    "RELEASE_RECORD_UNREADABLE",
+)
 
 
 def _load(base: Path, rel: str):
@@ -39,15 +58,6 @@ def _load(base: Path, rel: str):
         return json.loads((base / rel).read_text(encoding="utf-8")), ""
     except Exception as exc:  # noqa: BLE001
         return None, type(exc).__name__
-
-
-def _field(obj: dict, dotted: str):
-    cur = obj
-    for part in dotted.split(":"):
-        cur = cur.get(part) if isinstance(cur, dict) else None
-        if cur is None:
-            return None
-    return cur
 
 
 def check(base: Path) -> tuple:
@@ -64,9 +74,29 @@ def check(base: Path) -> tuple:
     for name, value in (("contract_source_commit", declared_contract),
                         ("release_source_commit", declared_release)):
         if not HEX40.match(value):
-            findings.append("COMMIT_NOT_A_FULL_SHA256:" + name)
+            # A value that is not a 40-hex object name is an unsupported
+            # commit format, not a disagreement between two valid records.
+            findings.append("COMMIT_FORMAT_UNSUPPORTED:" + name)
 
-    # Contract source: the lock file must agree with the map.
+    # R28-01: the two ROLES are distinct by definition; the two HASHES may be
+    # equal. What must be declared is the role separation, and when the hashes
+    # are equal the record must state that the one commit carries both roles.
+    role = source.get("role_separation") or {}
+    if role.get("the_two_fields_have_distinct_roles") is not True:
+        findings.append("ROLE_SEPARATION_NOT_DECLARED")
+    equal_commits = bool(HEX40.match(declared_contract)
+                         and HEX40.match(declared_release)
+                         and declared_contract == declared_release)
+    if equal_commits:
+        if role.get("same_commit_carries_both_roles") is not True:
+            findings.append("EQUAL_COMMITS_WITHOUT_DUAL_ROLE_DECLARATION")
+    elif HEX40.match(declared_contract) and HEX40.match(declared_release):
+        if role.get("same_commit_carries_both_roles") is True:
+            findings.append("DIFFERENT_COMMITS_WITH_DUAL_ROLE_DECLARATION")
+
+    # Contract source: the lock file must agree with the map. When the two
+    # commits are equal this is what confirms that the same object is the
+    # contract source as well as the release source.
     lock, err = _load(base, CONTRACT_LOCK_REL)
     if lock is None:
         findings.append("CONTRACT_LOCK_UNREADABLE:" + err)
@@ -95,16 +125,7 @@ def check(base: Path) -> tuple:
     if observed_release and len({v for _, v in observed_release}) > 1:
         findings.append("RELEASE_SOURCE_RECORDS_DISAGREE")
 
-    # The two sources must be recorded as distinct, and the release evidence
-    # must not be attributed to the contract source.
-    distinct = source.get("distinctness") or {}
-    if distinct.get("the_two_fields_are_different") is not True:
-        findings.append("DISTINCTNESS_NOT_DECLARED")
-    if HEX40.match(declared_contract) and HEX40.match(declared_release) \
-            and declared_contract == declared_release:
-        if distinct.get("the_two_fields_are_different") is True:
-            findings.append("DISTINCTNESS_CLAIM_CONTRADICTED_BY_EQUAL_COMMITS")
-
+    # Evidence must never be attributed across the two roles.
     contract_src = source.get("contract_source_commit") or {}
     release_src = source.get("release_source_commit") or {}
     if "release package" in str(contract_src.get("proves") or ""):
@@ -117,20 +138,42 @@ def check(base: Path) -> tuple:
     if declared_status not in STATUS_ALLOWED:
         findings.append("COMMIT_SOURCE_STATUS_UNKNOWN")
 
+    # The role separation verdict is reported next to the overall status. It
+    # uses the same four states and never becomes a new total status.
+    if any(item.startswith("COMMIT_FORMAT_UNSUPPORTED") for item in findings):
+        role_status = "BLOCKED"
+    elif any(item.startswith(UNVERIFIABLE_PREFIXES) for item in findings):
+        role_status = "INDETERMINATE"
+    elif findings:
+        role_status = "MISMATCH"
+    else:
+        role_status = "MATCH"
+
     fields = {
         "contract_source_commit": declared_contract,
         "release_source_commit": declared_release,
+        "commits_are_equal": "true" if equal_commits else "false",
+        "commit_source_role_separation_status": role_status,
+        "commit_object_retrieval_status": "INDETERMINATE",
         "commit_source_mapping_status": declared_status or "INDETERMINATE",
     }
 
     status = "MATCH"
     if findings:
         status = "MISMATCH"
-    if any(item.startswith("COMMIT_SOURCE_UNREADABLE")
+    if any(item.startswith("COMMIT_FORMAT_UNSUPPORTED")
+           or item.startswith("COMMIT_SOURCE_UNREADABLE")
            or item.startswith("COMMIT_SOURCE_SCHEMA")
            or item == "COMMIT_SOURCE_STATUS_UNKNOWN"
            for item in findings):
         status = "BLOCKED"
+    if status == "MISMATCH" and any(
+            item.startswith(UNVERIFIABLE_PREFIXES) for item in findings) \
+            and not any(not item.startswith(UNVERIFIABLE_PREFIXES)
+                        for item in findings):
+        # Only the declaring records could not be obtained; there is no
+        # contradiction between records, so the honest state is undecided.
+        status = "INDETERMINATE"
     if status == "MATCH" and declared_status != "MATCH":
         status = "INDETERMINATE"
     fields["commit_source_mapping_status"] = status
@@ -150,6 +193,10 @@ def main() -> int:
         "status": status,
         "fields": fields,
         "findings": findings,
+        "object_scope_note": (
+            "This offline verifier reads commit fields from records and never "
+            "fetches git objects. commit_object_retrieval_status is therefore "
+            "INDETERMINATE and is not promoted by a record-level MATCH."),
         "review_status": "NOT_REVIEWED",
         "engineering_validity": "NOT_JUDGED",
         "trust_verification_status": "NOT_JUDGED",
@@ -162,7 +209,7 @@ def main() -> int:
         return code
     print("COMMIT_SOURCE=%s" % status)
     for name in sorted(fields):
-        print("  %-32s %s" % (name, fields[name]))
+        print("  %-40s %s" % (name, fields[name]))
     for finding in findings:
         print("  FINDING=%s" % finding)
     print("VERIFICATION_STATUS=%s" % status)

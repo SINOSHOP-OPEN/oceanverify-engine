@@ -28,6 +28,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n_common as common
+from atomic_write import atomic_write_bytes  # noqa: E402 - R28-03 atomic replace
 
 ANCHOR_REL = "reports/release/release-anchor.json"
 MANIFEST_REL = "reports/release/release-manifest.json"
@@ -102,8 +103,11 @@ def main():
         parent = os.path.dirname(path)
         if parent and not os.path.isdir(parent):
             os.makedirs(parent, exist_ok=True)
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+        # R28-03: atomic replacement so a concurrent reader never sees a
+        # half-written release anchor.
+        atomic_write_bytes(
+            path,
+            (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8"))
         print("ANCHOR_WRITTEN=" + ANCHOR_REL)
         print("ANCHOR_DIGEST=" + obj["anchor_sha256"])
         return 0

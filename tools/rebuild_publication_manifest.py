@@ -16,12 +16,16 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atomic_write import atomic_write_bytes  # noqa: E402 - R28-03 atomic replace
+
 BASE = Path(__file__).resolve().parent.parent
 MANIFEST_REL = "docs/i18n/publication-tool-manifest.json"
 
 # Every file that takes part in the publication and in the release anchor.
 # The list is explicit, so a new file has to be added on purpose.
 PUBLISHED_FILES = (
+    "tools/atomic_write.py",
     "verify/external-reference/vecgen-main.go",
     "verify/external-reference/REGENERATE.md",
     "verify/COMMIT_SOURCE.md",
@@ -137,8 +141,9 @@ def main() -> int:
         print("PUBLISHED_FILES=%d" % len(manifest["files"]))
         return 0
     # Write bytes, not text, so that the same tree gives the same file on
-    # every platform and therefore the same canonical digest.
-    path.write_bytes(rendered.encode("utf-8"))
+    # every platform and therefore the same canonical digest. R28-03: atomic
+    # replacement so a concurrent reader never sees a partial file.
+    atomic_write_bytes(path, rendered.encode("utf-8"))
     print("PUBLICATION_MANIFEST_WRITTEN=" + MANIFEST_REL)
     print("CANONICAL_SHA256=" + manifest["canonical_sha256"])
     print("PUBLISHED_FILES=%d" % len(manifest["files"]))

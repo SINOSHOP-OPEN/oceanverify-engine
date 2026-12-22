@@ -113,3 +113,54 @@ def test_an_unreadable_evidence_file_is_a_mismatch(tmp_path):
     assert status == "MISMATCH"
     assert any(item.startswith("EVIDENCE_SOURCE_FILE_UNREADABLE")
                for item in findings)
+
+
+def test_currency_and_authenticity_are_separate_fields():
+    status, _findings, fields, _detail = binding.check(ROOT)
+    assert fields["source_map_status"] == "CURRENT"
+    assert fields["source_map_authenticity"] == "NOT_JUDGED"
+
+
+def test_claiming_authenticated_source_map_is_a_mismatch(tmp_path):
+    base = _sandbox(tmp_path)
+    record = _read(base, binding.BINDING_REL)
+    record["source_map_authenticity"] = "AUTHENTICATED"
+    _write(base, binding.BINDING_REL, record)
+    status, findings, fields, _detail = binding.check(base)
+    assert status == "MISMATCH"
+    assert "SOURCE_MAP_AUTHENTICITY_OVERCLAIMED" in findings
+    # The tool never adopts the claim even when it is asserted in the record.
+    assert fields["source_map_authenticity"] == "NOT_JUDGED"
+
+
+def test_replacing_source_and_digest_together_keeps_authenticity_undecided(tmp_path):
+    """R28-02: a self-consistent rewrite must not become authenticity.
+
+    Replace a raw evidence file and rewrite its recorded digest to match, so a
+    local recomputation still sees a CURRENT map. The witnesses committed to
+    the earlier object, so the witness chain disagrees; authenticity must stay
+    NOT_JUDGED because no independent historical witness was obtained.
+    """
+    base = _sandbox(tmp_path)
+    # Rewrite the timestamp evidence file with different content and a
+    # different imprint, then update BOTH the source-map digest and the
+    # restated binding field so the local self-consistency checks still pass.
+    stamp = _read(base, binding.TIMESTAMP_REL)
+    stamp["imprint"] = "f" * 64
+    _write(base, binding.TIMESTAMP_REL, stamp)
+    record = _read(base, binding.BINDING_REL)
+    new_digest = hashlib.sha256((base / binding.TIMESTAMP_REL).read_bytes()).hexdigest()
+    record["evidence_sources"]["timestamped_object_sha256"][
+        "evidence_source_sha256"] = new_digest
+    record["binding_fields"]["timestamped_object_sha256"] = "f" * 64
+    _write(base, binding.BINDING_REL, record)
+
+    status, findings, fields, _detail = binding.check(base)
+    # No EVIDENCE_SOURCE_* finding: the map is self-consistent with the files.
+    assert not any(item.startswith("EVIDENCE_SOURCE_") for item in findings)
+    # But the witness chain commits to the earlier object and now disagrees.
+    assert "WITNESSES_COMMIT_TO_DIFFERENT_DIGESTS" in findings
+    assert status == "MISMATCH"
+    # Authenticity is never raised by a self-consistent rewrite.
+    assert fields["source_map_authenticity"] == "NOT_JUDGED"
+    assert fields["source_map_status"] == "CURRENT"

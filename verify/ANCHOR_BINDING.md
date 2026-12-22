@@ -114,6 +114,33 @@ That keeps this a one-way dependency: refreshing the source map after a
 release rebuild changes the binding record, but cannot change the publication
 manifest or the release anchor that the map describes.
 
+## Currency is not authenticity (round 28)
+
+`source_map_status` and `source_map_authenticity` are two independent fields.
+
+| field | allowed values | meaning |
+| --- | --- | --- |
+| `source_map_status` | CURRENT / STALE / INVALID | whether the recorded per-field digests match the files on disk now |
+| `source_map_authenticity` | NOT_JUDGED (only) | whether those files are the ones historically witnessed |
+
+`CURRENT` does **not** mean `AUTHENTICATED`. If one party replaced a source
+file and also rewrote its `evidence_source_sha256` and the field declarations,
+a local recomputation could still agree with itself and report CURRENT. That
+single party can make a self-consistent story. What it cannot do is produce an
+independent historical witness: the external anchor and the timestamps were
+fixed before the change and still commit to the earlier object. This tool
+recomputes digests but never judges authenticity, so it always reports
+`source_map_authenticity=NOT_JUDGED` and rejects any attempt to declare it
+`AUTHENTICATED`. A negative test covers this case: replacing both a source
+file and its recorded digest leaves the map self-consistent, but the witness
+chain disagrees and authenticity stays undecided.
+
+`anchor-binding.json` is a supplementary evidence map added **after**
+publication. It is not content the original release anchor committed to, is
+not in the published-file manifest, and is not covered by the historical
+timestamp or the external witnesses. Readers must not treat it as part of the
+original published snapshot.
+
 ## How to run
 
 ```

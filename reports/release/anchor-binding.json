@@ -5,7 +5,7 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "538d0aabfa4f973d641c3e981573e2c33a3d5bb0fddb0335a9721aba2ec42072",
+    "current_release_anchor_sha256": "d53019948523a86b0de77aeb5adf0864ffa18d5ae60d97a995778321feee979d",
     "preserved_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "timestamped_object_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "witnessed_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde"
@@ -22,7 +22,7 @@
     },
     "current_release_anchor_sha256": {
       "evidence_file": "reports/release/release-anchor.json",
-      "evidence_source_sha256": "94fcfd3f9b3393ef7012fd96e39afc9241b15c127ec4db237189a3550cf07732",
+      "evidence_source_sha256": "f9f0938308aae5957929cdd04189809a66f5f0ae9a3cb076cafc7f3a9d4eabc5",
       "field_in_evidence": "anchor_sha256",
       "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
     },
@@ -53,8 +53,8 @@
       "size_bytes": 1210
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "538d0aabfa4f973d641c3e981573e2c33a3d5bb0fddb0335a9721aba2ec42072",
-      "role": "the internal digest of the release chain rebuilt in round 27; its digest changed again and it still has no witness of its own",
+      "anchor_sha256": "d53019948523a86b0de77aeb5adf0864ffa18d5ae60d97a995778321feee979d",
+      "role": "the internal digest of the release chain rebuilt in round 28; its digest changed again and it still has no witness of its own",
       "schema": "OV-RELEASE-ANCHOR-1"
     }
   },
@@ -67,6 +67,10 @@
     "tool_integrity_sha256": "ab104935aeb0e4728caaeab6bee6e5853206b6e2f36413b50294bea1672b75d5"
   },
   "referenced_fields_note": "These six digests are the fields the external anchor references. They are recomputed from the current files and are all MATCH against the external anchor, which means the fixed snapshot still describes the current published files. This does not give the rebuilt release anchor a witness.",
+  "source_map_authenticity": "NOT_JUDGED",
+  "source_map_boundary": "source_map_status=CURRENT means only that the recorded per-field evidence digests match the files on disk now. It does NOT mean the files were never replaced and is never an authenticity verdict. Recomputing a digest from a file cannot establish that the file is the one historically witnessed, so source_map_authenticity stays NOT_JUDGED. Only an independent historical witness could change that, and this record never claims one.",
+  "source_map_status": "CURRENT",
+  "supplementary_mapping_note": "anchor-binding.json is a supplementary evidence map added after publication. It is not content the original release anchor committed to, is not in the published-file manifest, and is not covered by the historical timestamp or the external witnesses.",
   "witness_sources": {
     "bundle_manifest": "reports/release/anchor-publication/bundle-manifest.json:anchor.sha256",
     "long_term_mirror": "reports/release/preservation-mirrors.json:subject.sha256",

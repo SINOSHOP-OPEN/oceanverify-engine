@@ -17,6 +17,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atomic_write import atomic_write_bytes  # noqa: E402 - R28-03 atomic replace
+
 BASE = Path(__file__).resolve().parent.parent
 MANIFEST_REL = "verify/anchor-publication-manifest.json"
 
@@ -91,8 +94,8 @@ def main() -> int:
         return 0
     # Write bytes so that the digest of this public file does not depend on
     # which platform built it. A text mode write would give it the line
-    # endings of the machine that wrote it.
-    path.write_bytes(rendered.encode("utf-8"))
+    # endings of the machine that wrote it. R28-03: atomic replacement.
+    atomic_write_bytes(path, rendered.encode("utf-8"))
     print("ANCHOR_PUBLICATION_MANIFEST_WRITTEN=" + MANIFEST_REL)
     for rel, digest in sorted(manifest["entry_points"].items()):
         print("  %s %s" % (digest[:16], rel))

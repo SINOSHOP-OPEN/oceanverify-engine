@@ -114,15 +114,23 @@ def main() -> int:
         "current_release_anchor_sha256") or "")
     if declared_current != release_digest:
         problems.append("CURRENT_RELEASE_ANCHOR_STALE")
+    # R28-02: a refreshed currency map must never be presented as an
+    # authenticity verdict. The declared field must stay NOT_JUDGED.
+    if str(binding.get("source_map_authenticity") or "") != "NOT_JUDGED":
+        problems.append("SOURCE_MAP_AUTHENTICITY_OVERCLAIMED")
 
     if args.check:
         for problem in problems:
             print(problem)
         print("SOURCE_MAP_STATUS=%s" % ("STALE" if problems else "CURRENT"))
+        print("SOURCE_MAP_AUTHENTICITY=NOT_JUDGED")
         return 2 if problems else 0
 
     if problems:
         binding["evidence_sources"] = wanted
+        # Currency is refreshed; authenticity is never raised by this tool.
+        binding["source_map_status"] = "CURRENT"
+        binding["source_map_authenticity"] = "NOT_JUDGED"
         fields = binding.setdefault("binding_fields", {})
         fields["current_release_anchor_sha256"] = release_digest
         objects = binding.setdefault("objects", {})
