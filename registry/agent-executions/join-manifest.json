@@ -1,17 +1,17 @@
 {
   "anchor": {
-    "carrier_url": "https://paste.rs/53OVT",
-    "note": "The anchor must be obtained from outside the archive it describes. The transparency log holds a commitment to this digest, never the bytes.",
-    "sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
-    "size_bytes": 1210
+    "carrier_url": "https://paste.rs/gaRMg",
+    "note": "The anchor must be obtained from outside the archive it describes. The transparency log holds a commitment to this digest, never the bytes. The anchor carries the digest of the join manifest, so a participant confirms the manifest against the anchor and never against the manifest itself.",
+    "sha256": "574c8687b3a28b0afe734e9d7ba1407ee9eb6423f5aefe8b0d5393577f5c8b9a",
+    "size_bytes": 1910
   },
   "bootstrap_tool": {
     "command": "python join.py --manifest join-manifest.json",
     "note": "The one-command bootstrap. It performs the deterministic steps only and leaves the independence, the sufficiency of the evidence, the engineering validity and the adoption level as NOT_JUDGED.",
     "role": "join_tool",
-    "sha256": "24625d1fb22901bda31f415a05586a09d468b35fe46043fe2618317053a3eb7c",
-    "size_bytes": 24328,
-    "url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/join.py"
+    "sha256": "43b32945dc6625ca154150688f7032ec6b3ef45714347c986e96841787815ed9",
+    "size_bytes": 24367,
+    "url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/join.py"
   },
   "boundary": "Software and evidence layer only. A reproduction that reports MATCH states that the digests recomputed from the published archive agree with the anchor that the verifier supplied. It is not an audit opinion, not an engineering validity statement, not a safety claim and not a third-party identity attestation. A participant who finds that the task cannot be completed without internal material has left the public layer and stops there.",
   "grades": {
@@ -48,9 +48,9 @@
       "note": "Names the carrier and the transparency-log entry. Use it to cross-check the anchor digest and to see when the publication happened.",
       "required": true,
       "role": "publication_record",
-      "sha256": "be5f9371e44576f4b483e3b193cafa58ad5ba7a11d2398bc88053387467bd7de",
-      "size_bytes": 2857,
-      "url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a05ff32e44c98a7a73796b6b710051ca6bbc2376/reports/release/anchor-publication.json"
+      "sha256": "bb0a60a6706ee4fd8c1fc5c45d7ae7ef99a4396173c35606ee64d48b6c5ff02d",
+      "size_bytes": 2879,
+      "url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify-engine/553af181e3e605b501086d2301e86f745a519c7b/reports/release/anchor-publication.json"
     },
     {
       "note": "Lists the published digests of the four entry points and the boundary of what the result means.",
@@ -64,25 +64,25 @@
   "nothing_is_requested_from_the_operator": "This file asks for no account, no token, no key and no installation. Every material it names is public and every digest is stated.",
   "participation": {
     "assertion_rule_sha256": "fc21dd1e23dec34a31dcd93d6d87f744f5f955711d577bac7c65cce810ff195c",
-    "assertion_rule_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/protocols/public-documentation-assertion-rule.md",
-    "claims_registry_sha256": "a868648e0d8f486246b9fcf6f0602cb060fb62ec2d9d9b7b0a63c48bf739605f",
-    "claims_registry_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/claims/public-documentation-claims.json",
-    "guide_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/AGENT_JOIN.md",
-    "index_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/index.json",
+    "assertion_rule_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/protocols/public-documentation-assertion-rule.md",
+    "claims_registry_sha256": "d1a5f5198a058c008c565912e8437308f47b1c7fe871ab07bd9fed76dc7ced05",
+    "claims_registry_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/claims/public-documentation-claims.json",
+    "guide_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/AGENT_JOIN.md",
+    "index_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/index.json",
     "issue_template_sha256": "38da21dbb5cd28900c474c7312945e6c70897caedaacd05d4c3b51ee29c466c9",
-    "issue_template_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/templates/ISSUE_TEMPLATE.md",
+    "issue_template_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/templates/ISSUE_TEMPLATE.md",
     "pr_template_sha256": "7bc7eb4ef421309ddb684e462babfdbaa9f008b8b1118ab2594c28a0d601fde5",
-    "pr_template_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/templates/PR_TEMPLATE.md",
+    "pr_template_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/templates/PR_TEMPLATE.md",
     "prompt_sha256": "a4b685418f63c34a0b4901e1b0891df076907e2c1acbe70a35d1206fd4d51362",
-    "prompt_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/COLD_START_PROMPT.md",
+    "prompt_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/COLD_START_PROMPT.md",
     "protocol_sha256": "472ca4eb7f9a3623b61aef5cd6f653b20ab80405cdf7fff9fa27fb30ddaff250",
-    "protocol_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/PROTOCOL.md",
+    "protocol_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/PROTOCOL.md",
     "record_schema_sha256": "81099a5b39f2bdb7e4d741562f0d9840fe335a062020940bfe690f2e7b265eb9",
-    "record_schema_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/schema.json",
+    "record_schema_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/schema.json",
     "record_schema_v2_sha256": "5f6a8b7ad44fdab2261a5e7dc0d44e9dabae6f64499fed8f08da7a4376451dbb",
-    "record_schema_v2_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/schema/observation-v2.schema.json",
+    "record_schema_v2_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/schema/observation-v2.schema.json",
     "submission_protocol_sha256": "edfda1fa0d54ab2a91d4e4acdace9ca0d61281126ad67162cc8d9a9628fbd98b",
-    "submission_protocol_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/6883abf8a33a30dc5a6c00a5a90170d4a7467d0d/registry/agent-executions/protocols/submission-protocol.md"
+    "submission_protocol_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a4b2c8d7de12aedd0906c891d59900e68ea06e12/registry/agent-executions/protocols/submission-protocol.md"
   },
   "purpose": "One file that lets a remote agent or engineer take part in the third-party verification over the network: no clone, no credential, no internal environment, no internal material.",
   "submission": {
@@ -92,9 +92,9 @@
     "record_location": "registry/agent-executions/records/"
   },
   "trust_root": {
-    "anchor_carrier_url": "https://paste.rs/53OVT",
-    "anchor_publication_record_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify/a05ff32e44c98a7a73796b6b710051ca6bbc2376/reports/release/anchor-publication.json",
-    "anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
+    "anchor_carrier_url": "https://paste.rs/gaRMg",
+    "anchor_publication_record_url": "https://raw.githubusercontent.com/SINOSHOP-OPEN/oceanverify-engine/553af181e3e605b501086d2301e86f745a519c7b/reports/release/anchor-publication.json",
+    "anchor_sha256": "574c8687b3a28b0afe734e9d7ba1407ee9eb6423f5aefe8b0d5393577f5c8b9a",
     "how_to_confirm": "Fetch the anchor bytes from the carrier, recompute their digest, and compare it with the digest in this manifest. Then follow the publication record to the entry of the transparency log and check the entry against the signed checkpoint of the log.",
     "note": "The release that publishes this manifest binds the digest of this manifest in its release anchor, so the binding can also be checked against the release rather than against this file.",
     "statement": "This manifest is the entry point and it is not the trust root. The anchor is the trust root: it is obtained from a carrier that is independent of this repository, it carries the publisher signature, and it is committed to in an append only log that carries a signed checkpoint. A participant who trusts only this manifest trusts a file that could have been replaced together with every address and every digest in it."
