@@ -1,12 +1,12 @@
 {
-  "schema": "OV-VERDICT-VOCABULARY-1",
-  "boundary": "Software and evidence layer vocabulary. Separates three concept domains that must never be restated as one another. This is a semantic rule, not an engineering-validity, physical-safety, regulatory or publisher-trust claim.",
-  "purpose": "Prevent a test count, a CI platform status or a tool-local OK string from being reported as a project evidence verdict, and prevent the four-state evidence verdict from being written as PASS.",
+  "schema": "OV-VERDICT-VOCABULARY-2",
+  "boundary": "Software and evidence layer vocabulary. Separates concept domains that must never be restated as one another. This is a semantic rule, not an engineering-validity, physical-safety, regulatory or publisher-trust claim.",
+  "purpose": "Prevent a test count, a CI platform status or a tool-local OK string from being reported as a project evidence verdict; prevent the four-state evidence verdict from being written as PASS; and prevent mixed check sets from being compressed into one verdict.",
   "domains": {
     "TEST_COUNT": {
       "kind": "count of executed test cases",
       "canonical_form": "<n> passed",
-      "example": "281 passed",
+      "example": "287 passed",
       "is_project_verdict": false,
       "note": "A test framework result. It is not a project evidence verdict and must not be written as MATCH."
     },
@@ -39,17 +39,41 @@
     "reason": "Combines a check count with a PASS token that belongs to the test/CI domains, and presents it as an overall verdict.",
     "replacement": {
       "count_line": "CHECKS_COMPLETED=<n>/<n>",
-      "verdict_line": "CHECK_RESULT=<state>"
+      "verdict_line": "CHECK_RESULT=<state>",
+      "run_status_line": "CHECK_RUN_STATUS=COMPLETED"
     },
     "verdict_condition": "CHECK_RESULT may be MATCH only when every checked object's digest, contract and expected result agree. Otherwise use MISMATCH, INDETERMINATE or BLOCKED under the four-state rule.",
-    "example": "CHECKS_COMPLETED=28/28\nCHECK_RESULT=MATCH"
+    "check_result_scope": {
+      "rule": "CHECK_RESULT is permitted only when the check set is a complete and valid set of EVIDENCE_VERDICT items. Each item must retain its own verdict field and domain.",
+      "homogeneous_only": true,
+      "mixed_check_set_rule": "If the check set also contains file-existence checks, tool-internal checks, test execution, digest comparisons or any non-evidence-verdict item, do NOT emit CHECK_RESULT. Emit CHECK_RUN_STATUS=COMPLETED plus CHECKS_COMPLETED=<n>/<n> and RUN_FAILURES=<n> instead.",
+      "reason": "A single CHECK_RESULT=MATCH over a heterogeneous check set compresses different kinds of results into one apparent evidence verdict, which is exactly the confusion R29-02 was meant to remove."
+    },
+    "local_chain_check_set": {
+      "kind": "mixed",
+      "contains": ["file existence", "tool internal check", "test execution", "digest comparison", "evidence verdict"],
+      "emitted_lines": ["CHECKS_COMPLETED=<n>/<n>", "CHECK_RUN_STATUS=COMPLETED", "RUN_FAILURES=<n>"],
+      "forbidden_for_this_set": ["CHECK_RESULT=<state>"]
+    },
+    "example_homogeneous": "CHECKS_COMPLETED=4/4\nCHECK_RESULT=MATCH",
+    "example_mixed": "CHECKS_COMPLETED=28/28\nCHECK_RUN_STATUS=COMPLETED\nRUN_FAILURES=0"
+  },
+  "no_aggregation": {
+    "rule": "Domains must not be combined by a simple logical AND to derive a higher-level assurance. TEST_COUNT, CI_PLATFORM_STATUS and TOOL_LOCAL_RESULT all holding good does not imply ENGINEERING_VALIDITY=MATCH.",
+    "reason": "They examine different objects and prove different scopes. A conjunction of green results is not an independent certification and must not be reported as one.",
+    "counterexample_premises": ["TEST_COUNT=287 passed", "CI_PLATFORM_STATUS=success", "TOOL_LOCAL_RESULT=OK"],
+    "counterexample_forbidden_conclusion": "ENGINEERING_VALIDITY=MATCH",
+    "allowed": "Each item keeps its own domain and result field. A higher-level field changes only through its own evidence, never through aggregation."
   },
   "never_promoted": [
     "TEST_COUNT must not become EVIDENCE_VERDICT",
     "CI_PLATFORM_STATUS must not become EVIDENCE_VERDICT",
     "TOOL_LOCAL_RESULT must not become EVIDENCE_VERDICT",
+    "A conjunction of different green domains must not become a higher-level assurance",
+    "CHECK_RUN_STATUS=COMPLETED must not become CHECK_RESULT=MATCH",
     "source_map_status=CURRENT must not promote anchor_binding_status, trust_verification_status or publisher_trust",
-    "A record-level MATCH must not promote commit_object_retrieval_status or commit_role_content_status"
+    "A record-level MATCH must not promote commit_object_retrieval_status or commit_role_content_status",
+    "A publication-manifest digest MATCH must not promote engineering_validity"
   ],
   "unjudged_fields": ["engineering_validity", "trust_verification_status", "publisher_trust"],
   "unjudged_value": "NOT_JUDGED",

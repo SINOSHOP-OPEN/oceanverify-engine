@@ -1,0 +1,113 @@
+{
+  "boundary": "A reachability observation, not an independent audit, not a mirror acceptance verdict, not an engineering-validity or publisher-trust claim. Existing acceptance states in preservation-mirrors.json and trust-roots.json are NOT promoted by this record.",
+  "interpretation": "Two archive.org addresses were unreachable from this observation environment (proxy tunnel 502). This is a reachability observation only: it does not change the existing acceptance states in preservation-mirrors.json, does not declare the mirror lost, and does not promote or demote any evidence verdict. A later successful retrieval would be recorded as a new observation, not copied forward as freshness.",
+  "items": [
+    {
+      "error_category": "URLError",
+      "error_detail": "URLError: Tunnel connection failed: 502 Bad Gateway",
+      "kind": "mirror bytes",
+      "name": "mirror_anchor_bytes",
+      "outcome": "INDETERMINATE",
+      "second_read_only_attempt": true,
+      "url": "https://web.archive.org/web/2026id_/https://paste.rs/53OVT"
+    },
+    {
+      "error_category": "URLError",
+      "error_detail": "URLError: Tunnel connection failed: 502 Bad Gateway",
+      "kind": "retention policy",
+      "name": "mirror_retention_policy",
+      "outcome": "INDETERMINATE",
+      "second_read_only_attempt": true,
+      "url": "https://archive.org/about/terms.php"
+    },
+    {
+      "http_status": 200,
+      "kind": "retention policy",
+      "name": "zenodo_retention_policy",
+      "observed_sha256": "18e0a54451152803056b2e65383b767164d09914676586c49efd49ddcf82499b",
+      "observed_size_bytes": 16650,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only retrieval succeeded; not an evidence-verdict promotion",
+      "url": "https://about.zenodo.org/policies/"
+    },
+    {
+      "http_status": 200,
+      "kind": "timestamp authority certificate",
+      "name": "tsa_cacert",
+      "observed_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+      "observed_size_bytes": 2833,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only retrieval succeeded; not an evidence-verdict promotion",
+      "url": "https://freetsa.org/files/cacert.pem"
+    },
+    {
+      "http_status": 200,
+      "kind": "timestamp authority certificate",
+      "name": "tsa_tsa_crt",
+      "observed_sha256": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467",
+      "observed_size_bytes": 2273,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only retrieval succeeded; not an evidence-verdict promotion",
+      "url": "https://freetsa.org/files/tsa.crt"
+    },
+    {
+      "http_status": 200,
+      "kind": "transparency log public key",
+      "name": "rekor_public_key",
+      "observed_sha256": "dce5ef715502ec9f3cdfd11f8cc384b31a6141023d3e7595e9908a81cb6241bd",
+      "observed_size_bytes": 178,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only retrieval succeeded; not an evidence-verdict promotion",
+      "url": "https://rekor.sigstore.dev/api/v1/log/publicKey"
+    },
+    {
+      "http_status": 200,
+      "kind": "transparency log proof",
+      "name": "rekor_log_entry",
+      "observed_sha256": "773105aa36bf12f34bf596b2284c009be7ec932970d07a249132ee05de4af517",
+      "observed_size_bytes": 4250,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only retrieval succeeded; not an evidence-verdict promotion",
+      "url": "https://rekor.sigstore.dev/api/v1/log/entries/3f28651b144fe93c65a26edf14baa34edd0c3edd47f64e9a784d7d76445d51f25308e4d85e043c52"
+    },
+    {
+      "http_status": 200,
+      "kind": "trust root distribution",
+      "name": "sigstore_tuf_root",
+      "observed_sha256": "0b5f87e75df9d5142188622f106eaccd9d851dc4663453cd3dbbbf6c6e9c1e4a",
+      "observed_size_bytes": 2311,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only retrieval succeeded; not an evidence-verdict promotion",
+      "url": "https://tuf-repo-cdn.sigstore.dev/"
+    },
+    {
+      "http_status": 200,
+      "kind": "external index",
+      "name": "common_crawl_index",
+      "observed_sha256": "a893ee6fe880d6597d5b2d4617ce8412a86264a4e0d8df510769ce618f70ad2d",
+      "observed_size_bytes": 36053,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only retrieval succeeded; not an evidence-verdict promotion",
+      "url": "https://index.commoncrawl.org/collinfo.json"
+    },
+    {
+      "http_status": 200,
+      "kind": "preservation service",
+      "name": "software_heritage",
+      "observed_sha256": "6212dd024949acd431ae9f1c60866eb841e6852a86335e52e63b9fdefeffd741",
+      "observed_size_bytes": 502282,
+      "outcome": "MATCH",
+      "outcome_scope": "read-only retrieval succeeded; not an evidence-verdict promotion",
+      "url": "https://archive.softwareheritage.org/"
+    }
+  ],
+  "method": "Single read-only HTTP GET per named public URL, standard library only. No credentials, no submissions, no writes to external services. Two archive.org addresses were retried once with a browser user agent; the outcome is still recorded as observed.",
+  "observed_at": "2026-12-22T03:55:52Z",
+  "schema": "OV-EXTERNAL-AVAILABILITY-1",
+  "summary": {
+    "attempted": 10,
+    "blocked": 0,
+    "indeterminate": 2,
+    "retrieved": 8
+  }
+}

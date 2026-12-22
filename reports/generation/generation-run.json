@@ -1,0 +1,13 @@
+{
+  "boundary": "Record-layer evidence only. Proves the recorded execution facts and their internal consistency; does not prove physical single writer, engineering validity, publisher trust or independent audit.",
+  "concurrency_observation": "NOT_OBSERVED",
+  "generation_completed_at": "2026-12-22T03:57:31Z",
+  "generation_started_at": "2026-12-22T03:57:24Z",
+  "input_manifest_sha256": "a35a160ea4f56600bb87d146c50723801308474e4cab880cd4eeb9ae83dde34f",
+  "output_manifest_sha256": "4a95d48892b38322d8706ab5a69c0efc148f29389dddda24b9da1df167184241",
+  "run_id": "ovc11-r30-generation",
+  "schema": "OV-GENERATION-RUN-1",
+  "source_commit": "553ab082f2e5cf3e5f79d62040278c3436b6f7eb",
+  "source_commit_role": "contract_source_commit",
+  "verification_status": "MATCH"
+}
