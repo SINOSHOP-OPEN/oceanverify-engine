@@ -5,7 +5,7 @@
   "entry_point": "verify/reproduce.py",
   "entry_points": {
     "verify/REPRODUCE.md": "b80e46d5ca8dbbf49cdf5c4e8fb9bf3cc485d057729f4e3eccf6150075b1c33f",
-    "verify/anchor.schema.json": "27c4c4d20127e97133ef118cd80cd5f5d318aeae0d693fd6df35cac2337cd0cf",
+    "verify/anchor.schema.json": "95f9dd317c8899ee5ca9399df1a7a4ac03d69c4539dc25250b9c8452278942cd",
     "verify/reproduce.py": "6dad3939778f7aee7beb436e75b671db346996ba8ec06b9e38dce38be240ad44",
     "verify/tree-manifest.schema.json": "12cbc18fe85c95e913cfeeb11618cab5236c1399ac0d3acb0d4dca55c71190ce"
   },
