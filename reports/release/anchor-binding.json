@@ -5,7 +5,7 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "33458b236371807ec4ba63a81dedd174bf189de23bc8a57ae586673bf4b42fb4",
+    "current_release_anchor_sha256": "5c8ac97ed2043e55b7155a659ed8e92a72e65e38dccafb707ecdca021885b7b3",
     "preserved_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "timestamped_object_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde",
     "witnessed_anchor_sha256": "a73cd4a2b7ca77003bc496768e4fc73ace6d3a06377ae9cc316da99dcee94cde"
@@ -21,8 +21,8 @@
       "size_bytes": 1210
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "33458b236371807ec4ba63a81dedd174bf189de23bc8a57ae586673bf4b42fb4",
-      "role": "the internal digest of the release chain rebuilt in round 26; its digest changed again and it still has no witness of its own",
+      "anchor_sha256": "5c8ac97ed2043e55b7155a659ed8e92a72e65e38dccafb707ecdca021885b7b3",
+      "role": "the internal digest of the release chain rebuilt in round 26 stage 2; its digest changed again and it still has no witness of its own",
       "schema": "OV-RELEASE-ANCHOR-1"
     }
   },

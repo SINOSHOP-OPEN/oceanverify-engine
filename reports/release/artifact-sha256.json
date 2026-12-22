@@ -6,7 +6,7 @@
     "standards/ci-required-checks.json": "f69a7c556e89c9d4d9ad775dbb21a4b208603e2f7c060cc29ad6c2a572b055b0",
     "standards/contract-baseline.lock.json": "fc1a58545bce5d2c9e4bf910f7d8014adc7e2836fc7b049392a55dfb86a6f8e5",
     "standards/public-risk-rule-contract.json": "a0cd6573281c9881b4676d433a6c5f06b0b660eea002bc25338ed4f71ee40ffd",
-    "standards/public-risk-rule-contract.lock.json": "6163f03dc1b3d77f46780874d8fbce49eaa93d55e9b382a0e3fa8e75960b437d",
+    "standards/public-risk-rule-contract.lock.json": "861c916e64641befae06a47a250b055a3e0999bba6f2fea2045ad2ea2ef02dca",
     "standards/verification-tool-manifest.json": "2e70f98590d9a4b18b68489e63baa942cc465f4f7cb7a36ff0b96a66c5de0b6d",
     "tests/contract-fixtures/boundary.json": "80f6af5990180653eb82d0a4b9b0be6ce9387b4b607b5ff9e1ba0facd06e19cd",
     "tests/contract-fixtures/coverage.json": "4f5ee9ab6b65f0e09c659f845c7e964744ac626bb43d2c0d051aebfa49c69432",

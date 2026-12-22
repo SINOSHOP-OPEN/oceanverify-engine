@@ -1,7 +1,7 @@
 {
   "anchor_schema": "OV-RELEASE-ANCHOR-1",
-  "anchor_sha256": "33458b236371807ec4ba63a81dedd174bf189de23bc8a57ae586673bf4b42fb4",
-  "artifact_list_sha256": "2f71c7d02ce244cff1ca54e386545c86f5deee73844ec672a7d7f51c2784309e",
+  "anchor_sha256": "5c8ac97ed2043e55b7155a659ed8e92a72e65e38dccafb707ecdca021885b7b3",
+  "artifact_list_sha256": "aca1afabbd4ab49cf0beda1a3ca1f2ec68a660d8be22cf8eb824608efc6fbf95",
   "conformance_payload_sha256": "3dd83c692083f2c2db81c130573b94db25987ab3b76eaa38f29cd5ab1ffb8e71",
   "contract_sha256": "6b91a3badd78ff4a387b005f70b204f35b14eb38cae5a7132626497ddc907e11",
   "declared_runtime": {
