@@ -1,5 +1,34 @@
 {
-  "boundary": "Evidence and replay-process layer only. This record separates content integrity, execution outcome and expectation conformance. It does not claim engineering validity, physical safety, regulatory compliance or publisher trust, and it never overrides a historical record.",
+  "schema": "OV-REPLAY-STATUS-LAYERS-2",
+  "boundary": "Evidence and replay-process layer only. This record separates content integrity, execution procedure and expectation conformance. It is a layered interpretation of the historical record and never overrides it. It does not claim engineering validity, physical safety, regulatory compliance or publisher trust.",
+  "historical_record": {
+    "path": "reports/release/replay-result.json",
+    "field": "status",
+    "value": "MISMATCH",
+    "sha256": "9796271f818923f8ddee224c0a688985460d368d550448bdb0390cc9fa95eb3e",
+    "preservation_rule": "Retained verbatim. The historical MISMATCH is never silently changed to MATCH, and the layered interpretation is displayed beside it.",
+    "pytest_exit_code": 1
+  },
+  "semantic_matrix": {
+    "ARTIFACT_INTEGRITY_STATUS": {
+      "MATCH": "published bytes agree with the anchored digests",
+      "MISMATCH": "published file digest disagrees",
+      "INDETERMINATE": "no comparison baseline can be obtained",
+      "BLOCKED": "verification format is unsupported"
+    },
+    "REPLAY_EXECUTION_STATUS": {
+      "MATCH": "the replay procedure completed as prescribed",
+      "MISMATCH": "a confirmable error in the execution protocol or procedure",
+      "INDETERMINATE": "insufficient execution record to judge the procedure",
+      "BLOCKED": "environment or dependency prevented the procedure from running"
+    },
+    "REPLAY_EXPECTATION_STATUS": {
+      "MATCH": "the executed outcome conforms to the declared expectation",
+      "MISMATCH": "the executed outcome clearly fails the declared expectation",
+      "INDETERMINATE": "the outcome cannot be judged",
+      "BLOCKED": "a necessary precondition cannot be satisfied"
+    }
+  },
   "current_instance": {
     "ARTIFACT_INTEGRITY_STATUS": "MATCH",
     "ARTIFACT_INTEGRITY_EVIDENCE": [
@@ -7,70 +36,73 @@
       "PUBLICATION_MANIFEST=OK",
       "EXTERNAL_ANCHOR_STATUS=MATCH"
     ],
-    "REPLAY_EXECUTION_STATUS": "MISMATCH",
-    "REPLAY_EXECUTION_DETAIL": "The archived replay record retains an executed pytest step with exit code 1 and its recorded tail digest. An executed command that returns a failure is not classified as BLOCKED; the exit code and failure classification stay in the historical record.",
-    "REPLAY_EXPECTATION_STATUS": "INDETERMINATE",
-    "REPLAY_EXPECTATION_DETAIL": "Because the archived execution did not complete successfully, conformance of that archived execution to its expected outcome cannot be judged.",
+    "REPLAY_EXECUTION_STATUS": "MATCH",
+    "REPLAY_EXECUTION_DETAIL": "All 7 recorded replay commands started and returned integer exit codes; none was blocked by the environment. Under the revised semantics, an executed pytest step with exit code 1 means the procedure ran as prescribed while its outcome failed the declared expectation.",
+    "REPLAY_EXPECTATION_STATUS": "MISMATCH",
+    "REPLAY_EXPECTATION_DETAIL": "The archived pytest step returned exit code 1 against the expected 0, so the archived execution clearly fails the expectation. MATCH of the execution procedure does not mean the tests passed.",
+    "raw_execution_evidence": {
+      "exit_codes": {
+        "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe gate_public.py": 0,
+        "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/contract_conformance.py --check-report": 0,
+        "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_contract_version.py --offline": 0,
+        "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_fixture_baseline.py": 0,
+        "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_tool_integrity.py": 0,
+        "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe tools/verify_conformance.py": 0,
+        "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe -m pytest -q": 1
+      },
+      "executed_command": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe -m pytest -q",
+      "pytest_exit_code": 1,
+      "pytest_tail_sha256": "9de17e8bb1d5f83cdf5a1679e6cff0b6f05b62e34d1b009d8ca2f93472b01168",
+      "checks_started": 7,
+      "checks_total": 7,
+      "checks_failed": 1,
+      "tests_collected": null,
+      "tests_failed": null,
+      "failure_classification": "NONZERO_EXIT_RECORDED_DETAIL_NOT_RETAINED",
+      "environment_block_reason": "NONE_OBSERVED",
+      "executed_at": "2026-12-22T14:13:34+00:00",
+      "release_commit": "a13b5f57fcfd00fa416bbb57784c28cd55276da7",
+      "retention_note": "The public replay record retains each command, integer exit code and the SHA-256 of the last 500 characters of stdout. It does not retain the full pytest stdout, so test totals and named failure classes are recorded as null rather than inferred."
+    },
     "separate_observation": "A later full test run on the working tree (309 passed) and the workflow checks are current-tree observations. They are not substituted for the archived replay result and do not rewrite it."
   },
-  "historical_record": {
-    "field": "status",
-    "path": "reports/release/replay-result.json",
-    "preservation_rule": "Retained verbatim. The historical MISMATCH is never silently changed to MATCH.",
-    "sha256": "9796271f818923f8ddee224c0a688985460d368d550448bdb0390cc9fa95eb3e",
-    "value": "MISMATCH",
-    "pytest_exit_code": 1
-  },
-  "layer_definitions": {
-    "ARTIFACT_INTEGRITY_STATUS": {
-      "allowed": [
-        "MATCH",
-        "MISMATCH",
-        "INDETERMINATE",
-        "BLOCKED"
-      ],
-      "checks": "Whether the published bytes agree with the anchored digests."
-    },
-    "REPLAY_EXECUTION_STATUS": {
-      "allowed": [
-        "MATCH",
-        "MISMATCH",
-        "INDETERMINATE",
-        "BLOCKED"
-      ],
-      "checks": "Whether the replay steps executed; an executed step that returned a failure keeps its exit code and failure class, and only a demonstrated environmental block is classified as BLOCKED."
-    },
-    "REPLAY_EXPECTATION_STATUS": {
-      "allowed": [
-        "MATCH",
-        "MISMATCH",
-        "INDETERMINATE",
-        "BLOCKED"
-      ],
-      "checks": "Whether the executed replay outcome conforms to the declared expectation."
-    }
-  },
-  "no_cross_inference": [
-    "ARTIFACT_INTEGRITY_STATUS=MATCH does not imply REPLAY_EXECUTION_STATUS=MATCH or REPLAY_EXPECTATION_STATUS=MATCH.",
-    "REPLAY_EXECUTION_STATUS=BLOCKED does not imply ARTIFACT_INTEGRITY_STATUS=MISMATCH.",
-    "REPLAY_EXECUTION_STATUS=MISMATCH is an execution outcome and is not evidence of content tampering."
-  ],
-  "schema": "OV-REPLAY-STATUS-LAYERS-1",
   "scenarios": {
-    "A_content_intact_execution_blocked": {
+    "A_intact_executed_test_failed": {
+      "ARTIFACT_INTEGRITY_STATUS": "MATCH",
+      "REPLAY_EXECUTION_STATUS": "MATCH",
+      "REPLAY_EXPECTATION_STATUS": "MISMATCH"
+    },
+    "B_content_intact_execution_blocked": {
       "ARTIFACT_INTEGRITY_STATUS": "MATCH",
       "REPLAY_EXECUTION_STATUS": "BLOCKED",
       "REPLAY_EXPECTATION_STATUS": "INDETERMINATE"
     },
-    "B_digest_disagrees": {
+    "C_digest_disagrees": {
       "ARTIFACT_INTEGRITY_STATUS": "MISMATCH",
       "REPLAY_EXECUTION_STATUS": "INDETERMINATE",
       "REPLAY_EXPECTATION_STATUS": "INDETERMINATE"
     },
-    "C_intact_executed_conforms": {
+    "D_intact_executed_conforms": {
       "ARTIFACT_INTEGRITY_STATUS": "MATCH",
       "REPLAY_EXECUTION_STATUS": "MATCH",
       "REPLAY_EXPECTATION_STATUS": "MATCH"
+    },
+    "E_executed_incomplete_result": {
+      "ARTIFACT_INTEGRITY_STATUS": "MATCH",
+      "REPLAY_EXECUTION_STATUS": "MATCH",
+      "REPLAY_EXPECTATION_STATUS": "INDETERMINATE"
     }
-  }
+  },
+  "no_cross_inference": [
+    "ARTIFACT_INTEGRITY_STATUS=MATCH does not imply REPLAY_EXPECTATION_STATUS=MATCH.",
+    "REPLAY_EXECUTION_STATUS=MATCH means only that the procedure ran as prescribed; it does not mean tests passed.",
+    "REPLAY_EXECUTION_STATUS=BLOCKED does not imply ARTIFACT_INTEGRITY_STATUS=MISMATCH.",
+    "REPLAY_EXPECTATION_STATUS=MISMATCH is an execution outcome and is not evidence of content tampering."
+  ],
+  "presentation_surfaces": [
+    "docs/publication-verification.md",
+    "verify/ANCHOR_PUBLICATION.md",
+    "verify/REPRODUCE.md"
+  ],
+  "presentation_rule": "Historical REPLAY_STATUS=MISMATCH and the current layered interpretation are displayed side by side. The historical status is a historical fact; the layer record is a subsequent interpretation."
 }

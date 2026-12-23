@@ -131,13 +131,30 @@ Reaching **P4** needs a person outside this project, on their own
 infrastructure, who reproduces the release and records the observation under
 their own name. The open invitation and the nine-item minimum evidence set are
 in `P4_INVITATION.md`; the five traceable external-evidence conditions that
-close the adoption loop are in `OVC11C_ACCEPTANCE.md`. The level gates are
-stated in `standards/level-gates.md` of the counter-repository.
+close the adoption loop are in `OVC11C_ACCEPTANCE.md`; the main record and the
+non-overwriting incremental evidence flow are in `OVC11C_ACCEPTANCE.md` as
+well. The level gates are stated in `standards/level-gates.md` of the
+counter-repository.
+
+Identity is recorded in three layers: a stable public identifier and a project
+relationship statement are required, while sensitive personal identity
+material is not requested. Conflict of interest uses a standard
+self-declaration, and every record carries `identity_verification_scope`
+(`SELF_DECLARED`, `PUBLIC_PROFILE_CORROBORATED`, `ORGANIZATION_CONFIRMED` or
+`NOT_INDEPENDENTLY_VERIFIED`). A self-declaration is never promoted into
+identity verification.
+
+The maintainer reviews six independence items before filing a P4 record:
+`R1` human responsible principal, `R2` project relationship, `R3` interest
+relationship, `R4` execution environment, `R5` independent material
+acquisition and `R6` result attribution. Public profile corroboration is not
+legal identity authentication, and private identity material is not collected.
 
 An AI agent may assist a human engineer through the whole procedure, and its
 record is still P3. **A record of an AI execution is never a human
 adoption.** Different AI sessions, models, accounts and automated runs are not
-different independent engineers.
+different independent engineers. A real engineer who develops or maintains
+OceanVerify does not automatically qualify as an independent external adopter.
 
 The isolation conditions in a record are a declaration, not a proof. They are
 read as a declaration, and they are never treated as more than that.

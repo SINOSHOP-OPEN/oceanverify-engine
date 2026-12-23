@@ -340,3 +340,44 @@ The release anchor is published byte-identically in both repositories. If you
 have read access to the counter-repository, compare the anchor you obtained
 with the one published there: an identical digest in two independently
 published locations is a stronger statement than either location alone.
+
+## Historical replay status and current layered interpretation (OVC-15)
+
+The release replay record is displayed in two parts. Neither part replaces the
+other.
+
+**Historical record** (`reports/release/replay-result.json`, SHA-256
+`9796271f818923f8ddee224c0a688985460d368d550448bdb0390cc9fa95eb3e`, checked at `2026-12-22T14:13:34+00:00`):
+
+```
+REPLAY_STATUS=MISMATCH
+```
+
+The archived pytest step returned exit code `1` and its tail digest is
+`9de17e8bb1d5f83cdf5a1679e6cff0b6f05b62e34d1b009d8ca2f93472b01168`. The historical record is retained verbatim and is not changed to
+`MATCH`.
+
+**Current layered interpretation**
+(`reports/release/replay-status-layers.json`, `OV-REPLAY-STATUS-LAYERS-2`):
+
+| Layer | Status | Meaning |
+|---|---|---|
+| `ARTIFACT_INTEGRITY_STATUS` | `MATCH` | published bytes agree with the anchored digests |
+| `REPLAY_EXECUTION_STATUS` | `MATCH` | every recorded replay command started and returned an integer exit; none was blocked by the environment |
+| `REPLAY_EXPECTATION_STATUS` | `MISMATCH` | the archived pytest step failed its declared expectation (exit `1` instead of 0) |
+
+`REPLAY_EXECUTION_STATUS=MATCH` states only that the execution procedure ran
+as prescribed; it does not mean that tests passed. The raw execution evidence
+(command, exit codes, tail digest, started/failed check counts, absence of an
+environment block and execution time) is kept in the layered record. The public
+replay record does not retain the full pytest stdout, so test totals and named
+failure classes are recorded as `null` rather than inferred. A later full test
+run on the working tree is a separate current-tree observation and is never
+substituted for the archived result.
+
+**Interpretation boundary.** File integrity, execution procedure and
+expectation conformance are three different objects of judgement. The
+historical status is a historical fact; the layered status is a subsequent
+interpretation. Interpretation never overwrites the original record, and none
+of these states establishes engineering validity, physical safety,
+regulatory compliance or publisher trust.

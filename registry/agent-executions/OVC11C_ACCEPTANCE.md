@@ -1,8 +1,8 @@
 # OVC-11C acceptance checklist (external adoption and independent reproduction)
 
 OVC-11C concerns the external adoption entry and the independent reproduction
-loop. It is closed only by external facts, never by records produced inside the
-project. The five conditions below are necessary, and they must form a
+loop. It is closed only by external facts, never by records produced inside
+the project. The five conditions below are necessary, and they must form a
 traceable chain.
 
 | ID | Acceptance condition | Evidence source |
@@ -12,6 +12,40 @@ traceable chain.
 | C3 | The external participant independently obtains and verifies the reproduction package | The participant's own environment |
 | C4 | A reproduction is actually completed and the raw execution record is retained | Execution log of the participant |
 | C5 | The real external record is formally filed | Issue + pull request, with the index updated |
+
+## One master record, multiple non-overwriting supplements (OVC-15 / A5)
+
+A participant is not required to gather every piece of evidence in one
+submission. The record structure is **one master record plus multiple
+non-overwriting evidence supplements**:
+
+- The **master record** identifies the participant, the reproduction target,
+  the source anchor, the project relationship and the execution environment.
+- Each **supplement** carries one or more of C1–C5, cites the master record
+  identifier, and carries its own digest and submission time.
+- The **final external adoption record** summarizes references, digests,
+  submission times and the resulting four-state judgement for each condition.
+
+Example staged sequence: first C1 and C2, then C3, then C4, then C5. Every
+supplement must reference the original master record. If an error is found,
+the old record is retained and a new correction record is added that cites
+it. Nothing is overwritten in place.
+
+The master record carries these logical fields (templates in `templates/`):
+
+| Field | Meaning |
+|---|---|
+| `reproduction_record_id` | Identifier of the master record |
+| `reproduction_target_anchor` | Digest of the external anchor being reproduced |
+| `participant_identity_reference` | Stable public identifier of the responsible human participant |
+| `identity_verification_scope` | `SELF_DECLARED`, `PUBLIC_PROFILE_CORROBORATED`, `ORGANIZATION_CONFIRMED` or `NOT_INDEPENDENTLY_VERIFIED` |
+| `evidence_references` | List of supplement identifiers and digests (empty at start) |
+| `source_commit` | Complete source commit of the published archive |
+| `record_status` | `OPEN`, `SUPPLEMENTED`, `CLOSED` or `CORRECTED`, never an endorsement |
+
+These are declared public logical fields, not an implementation of a new
+engine feature. The maintainer's six independence review items R1–R6 are
+recorded separately from the participant's self-declaration.
 
 ## Traceability
 

@@ -70,18 +70,31 @@ record. Replay agreement shows reproducibility of declared public outputs in
 the stated environment only; it does not establish physical validity,
 structural safety or regulatory compliance.
 
-## Status layering for release replay (OVC-14)
+## Status layering for release replay (OVC-14, semantics revised in OVC-15)
 
 A single `REPLAY_STATUS` cannot distinguish intact content from a failed
 execution. Release replay therefore reports three independent four-state
-fields, defined in `reports/release/replay-status-layers.json`:
-`ARTIFACT_INTEGRITY_STATUS` (bytes against anchored digests),
-`REPLAY_EXECUTION_STATUS` (whether the replay steps executed) and
-`REPLAY_EXPECTATION_STATUS` (whether the executed outcome met expectations).
+fields, defined in `reports/release/replay-status-layers.json`
+(`OV-REPLAY-STATUS-LAYERS-2`):
 
-An executed command that returned a failure keeps its exit code and failure
-classification; only a demonstrated environmental block is classified as
-`BLOCKED`. Content integrity never implies execution success, and an execution
-failure is never evidence of content tampering. The historical
-`reports/release/replay-result.json` is retained verbatim; a layered
-interpretation is appended and never silently rewrites the historical verdict.
+| Field | MATCH | MISMATCH | INDETERMINATE | BLOCKED |
+|---|---|---|---|---|
+| `ARTIFACT_INTEGRITY_STATUS` | published bytes agree with the anchored digests | published file digest disagrees | no comparison baseline can be obtained | verification format is unsupported |
+| `REPLAY_EXECUTION_STATUS` | the replay procedure completed as prescribed | a confirmable error in the execution protocol or procedure | insufficient execution record to judge the procedure | environment or dependency prevented the procedure from running |
+| `REPLAY_EXPECTATION_STATUS` | the executed outcome conforms to the declared expectation | the executed outcome clearly fails the declared expectation | the outcome cannot be judged | a necessary precondition cannot be satisfied |
+
+In particular: a command that starts, completes and returns a nonzero exit
+code ran as prescribed (`REPLAY_EXECUTION_STATUS=MATCH`) while its outcome
+failed the declared expectation (`REPLAY_EXPECTATION_STATUS=MISMATCH`).
+`MATCH` of the execution procedure never means that tests passed. Only a
+demonstrated environmental or dependency block is `BLOCKED`; an executed
+failure is never reclassified as `BLOCKED`. The raw evidence retains the
+command, exit codes, tail digest, started and failed check counts, the
+environment-block reason and the execution time; where the public record does
+not retain a value (for example test totals from pytest stdout), it is
+recorded as `null` rather than inferred.
+
+The historical `reports/release/replay-result.json` is retained verbatim; the
+layered interpretation is appended and displayed beside the historical status
+in `docs/publication-verification.md`, `verify/ANCHOR_PUBLICATION.md` and
+`verify/REPRODUCE.md`, and never silently rewrites the historical verdict.

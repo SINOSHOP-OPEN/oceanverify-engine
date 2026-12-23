@@ -1,0 +1,23 @@
+{
+  "schema": "OV-P4-REPRODUCTION-MASTER-1",
+  "reproduction_record_id": "",
+  "reproduction_target_anchor": "",
+  "participant_identity_reference": "",
+  "identity_verification_scope": "SELF_DECLARED",
+  "project_relationship_statement": "",
+  "conflict_of_interest_disclosure": "NO_KNOWN_INTEREST",
+  "source_commit": "",
+  "execution_environment_summary": "",
+  "evidence_references": [],
+  "record_status": "OPEN",
+  "maintainer_review": {
+    "R1_human_responsible_principal": "NOT_JUDGED",
+    "R2_project_relationship": "NOT_JUDGED",
+    "R3_interest_relationship": "NOT_JUDGED",
+    "R4_execution_environment": "NOT_JUDGED",
+    "R5_material_acquisition": "NOT_JUDGED",
+    "R6_result_attribution": "NOT_JUDGED",
+    "public_profile_is_not_legal_identity_authentication": true
+  },
+  "review_status": "NOT_REVIEWED"
+}

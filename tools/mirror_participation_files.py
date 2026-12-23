@@ -43,6 +43,8 @@ MIRRORED = (
     "protocols/public-documentation-assertion-rule.md",
     "templates/ISSUE_TEMPLATE.md",
     "templates/PR_TEMPLATE.md",
+    "templates/reproduction-master-record.json",
+    "templates/evidence-supplement.json",
     "claims/public-documentation-claims.json",
 )
 

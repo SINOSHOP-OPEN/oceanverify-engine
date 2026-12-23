@@ -1,0 +1,15 @@
+{
+  "schema": "OV-P4-EVIDENCE-SUPPLEMENT-1",
+  "supplement_id": "",
+  "corrects_record": "",
+  "reproduction_record_id": "",
+  "condition_id": "C1",
+  "condition_ids": [
+    "C1"
+  ],
+  "observed_status": "INDETERMINATE",
+  "digest": "",
+  "submitted_at": "",
+  "note": "",
+  "review_status": "NOT_REVIEWED"
+}

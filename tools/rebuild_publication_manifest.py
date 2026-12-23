@@ -26,7 +26,9 @@ MANIFEST_REL = "docs/i18n/publication-tool-manifest.json"
 # The list is explicit, so a new file has to be added on purpose.
 PUBLISHED_FILES = (
     "verify/EXTERNAL_AVAILABILITY.md",
+    "docs/publication-verification.md",
     "docs/simulation-public-interface-study.md",
+    "standards/release-lifecycle.md",
     "standards/replay-contract.md",
     "reports/release/replay-status-layers.json",
     "reports/release/preservation-status-mapping.json",
@@ -134,6 +136,8 @@ PUBLISHED_FILES = (
     "registry/agent-executions/schema/observation-v2.schema.json",
     "registry/agent-executions/templates/ISSUE_TEMPLATE.md",
     "registry/agent-executions/templates/PR_TEMPLATE.md",
+    "registry/agent-executions/templates/reproduction-master-record.json",
+    "registry/agent-executions/templates/evidence-supplement.json",
     "verify/anchor_bundle.py",
     "verify/anchor_publication.py",
     "verify/bundle_schema.py",
