@@ -5,7 +5,7 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "3370d05c8ec1d7edba9a49da8ef794dc9a4beb160614171c44789569f37133ce",
+    "current_release_anchor_sha256": "fbb15b852f4e6852e82ea1a822ba2cce69bea5ad98bc8a40656b66cc7ab32f23",
     "preserved_anchor_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
     "timestamped_object_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
     "witnessed_anchor_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3"
@@ -22,7 +22,7 @@
     },
     "current_release_anchor_sha256": {
       "evidence_file": "reports/release/release-anchor.json",
-      "evidence_source_sha256": "f059c1855a5e971d98c520e88581a1ed935e4583708c24f75848e4c24382e33a",
+      "evidence_source_sha256": "81c985a1a0c8e9ae35730f5d3f1ad325de5f6b066963f02255b641395cacdf80",
       "field_in_evidence": "anchor_sha256",
       "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
     },
@@ -53,8 +53,8 @@
       "size_bytes": 1910
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "3370d05c8ec1d7edba9a49da8ef794dc9a4beb160614171c44789569f37133ce",
-      "role": "the internal digest of the release chain rebuilt in round 34; it binds the publication manifest, and the publication manifest names the join manifest and the OVC-14 stability evidence, so the chain from the anchor to the entry point of a remote participant is closed inside this repository. It still has no witness of its own: the witness is the external anchor",
+      "anchor_sha256": "fbb15b852f4e6852e82ea1a822ba2cce69bea5ad98bc8a40656b66cc7ab32f23",
+      "role": "the internal digest of the release chain rebuilt in round 35 under the stability lifecycle rule; it binds the publication manifest, which names the join manifest and the OVC-15 stability evidence, while the published archive of the source commit stays immutable. It has no witness of its own: the witness is the external anchor",
       "schema": "OV-RELEASE-ANCHOR-1"
     }
   },
