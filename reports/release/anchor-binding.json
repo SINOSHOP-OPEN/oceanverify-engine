@@ -5,10 +5,10 @@
   },
   "binding_fields": {
     "anchor_binding_status": "INDETERMINATE",
-    "current_release_anchor_sha256": "fbb15b852f4e6852e82ea1a822ba2cce69bea5ad98bc8a40656b66cc7ab32f23",
-    "preserved_anchor_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
-    "timestamped_object_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
-    "witnessed_anchor_sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3"
+    "current_release_anchor_sha256": "174ea1e7eb9bc97663a5917371dfb86dc4fadc94399292bb1e27e713c3f14600",
+    "preserved_anchor_sha256": "12537ff1cc8e3943487e5c55a1ff913e73e687bd469326ad57ecb133a06bfdc2",
+    "timestamped_object_sha256": "12537ff1cc8e3943487e5c55a1ff913e73e687bd469326ad57ecb133a06bfdc2",
+    "witnessed_anchor_sha256": "12537ff1cc8e3943487e5c55a1ff913e73e687bd469326ad57ecb133a06bfdc2"
   },
   "binding_schema": "OV-ANCHOR-BINDING-1",
   "boundary": "Software and evidence layer only. This record says which object each external witness commits to. A MATCH of the witness chain is not a statement that the current release anchor was witnessed, and never a statement of engineering validity, physical safety, regulatory compliance or publisher trust.",
@@ -22,25 +22,25 @@
     },
     "current_release_anchor_sha256": {
       "evidence_file": "reports/release/release-anchor.json",
-      "evidence_source_sha256": "81c985a1a0c8e9ae35730f5d3f1ad325de5f6b066963f02255b641395cacdf80",
+      "evidence_source_sha256": "e85b7ee5a53a1f4aeb825e5183b0c14d6326ce0c4662a89e19dc1b3e615da762",
       "field_in_evidence": "anchor_sha256",
       "read_method": "Raw-byte SHA-256 of the release anchor record; the field value is read from anchor_sha256."
     },
     "preserved_anchor_sha256": {
       "evidence_file": "reports/release/preservation-mirrors.json",
-      "evidence_source_sha256": "7806327a4bd8aa7cd848fb9f284e6912927e41e9ef6877903b2b41e0ceb0a225",
+      "evidence_source_sha256": "3632df0471c00fbb8feb831c1c162c79353b750990a68a591da2b6f805422e59",
       "field_in_evidence": "subject.sha256",
       "read_method": "Read the mirror snapshot as raw bytes and record subject.sha256."
     },
     "timestamped_object_sha256": {
       "evidence_file": "reports/release/anchor-publication/timestamp-proof.json",
-      "evidence_source_sha256": "13680825267cda268c8fece47773656806b77c90445a915eea51b297fedae58d",
+      "evidence_source_sha256": "7c44ab5629a3c032e83398780066bbd88af490d3c6d25fa230cefdc80d7b7de3",
       "field_in_evidence": "imprint",
       "read_method": "Verify the RFC 3161 token message imprint recorded as imprint."
     },
     "witnessed_anchor_sha256": {
       "evidence_file": "reports/release/anchor-publication.json",
-      "evidence_source_sha256": "bc44d4610768089b656d3e4b0a54ae8a86bc283c860e06d62ff864182e6b4df8",
+      "evidence_source_sha256": "9bbc9f8bcd98180617af6bf33b9cbd51985d1aee046bb91fb4f472710fcffbbc",
       "field_in_evidence": "anchor.sha256",
       "read_method": "Re-parse the Rekor entry and publisher signature record and read anchor.sha256."
     }
@@ -49,11 +49,11 @@
     "external_anchor": {
       "role": "the fixed publication snapshot that the external witnesses commit to",
       "schema": "OV-EXTERNAL-ANCHOR-2",
-      "sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
+      "sha256": "12537ff1cc8e3943487e5c55a1ff913e73e687bd469326ad57ecb133a06bfdc2",
       "size_bytes": 1910
     },
     "release_integrity_anchor": {
-      "anchor_sha256": "fbb15b852f4e6852e82ea1a822ba2cce69bea5ad98bc8a40656b66cc7ab32f23",
+      "anchor_sha256": "174ea1e7eb9bc97663a5917371dfb86dc4fadc94399292bb1e27e713c3f14600",
       "role": "the internal digest of the release chain rebuilt in round 35 under the stability lifecycle rule; it binds the publication manifest, which names the join manifest and the OVC-15 stability evidence, while the published archive of the source commit stays immutable. It has no witness of its own: the witness is the external anchor",
       "schema": "OV-RELEASE-ANCHOR-1"
     }

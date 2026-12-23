@@ -4,13 +4,13 @@
     "carrier": {
       "kind": "public-https-object",
       "name": "paste.rs",
-      "url": "https://paste.rs/g0L5W"
+      "url": "https://paste.rs/sqa7y"
     },
-    "sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
+    "sha256": "12537ff1cc8e3943487e5c55a1ff913e73e687bd469326ad57ecb133a06bfdc2",
     "size_bytes": 1910
   },
   "note": "The carrier is a retrieval path for the anchor bytes and the trust of the publication does not rest on it. The transparency log is the witness: it commits to the digest of the anchor, it carries the publisher signature and it carries the verifiable integration time. This record is a pointer, never a trust root on its own. Software and evidence layer only: a MATCH states nothing about engineering validity, physical safety, regulatory compliance and never states that the publisher is trustworthy.",
-  "published_at": "2026-12-22T22:59:00+00:00",
+  "published_at": "2026-12-23T01:00:34+00:00",
   "publisher": {
     "identity": "OceanVerify Open Source Publisher",
     "key_algorithm": "ecdsa-p256-sha256",
@@ -18,7 +18,7 @@
     "public_key_file_sha256": "3013ea16d3dfa21c213248e25740f4b88dd8052877f8fc8d0d925a31e3a493b1",
     "public_key_fingerprint": "80493a2da97015fb957dadfee8c481178df2b748350af73e5ce8240513cf5b26",
     "public_key_kind": "certificate",
-    "signature": "MEUCIQDH28qtKqvK5DuJAvf/7ARpdKk2JIszuG/OpheT0Xmm7QIgF9Frv1dooRfJYf0qFxk+/RZombhIlF4qrkLVRcaixMM=",
+    "signature": "MEQCIAuft76SwtJVPadvsJIm8FjwvMWpV8wXbqDMZRnTurcdAiAxiWLhvN4zVFlqg3K4UZYuXKpgMz1hplThBIbx1P//mw==",
     "signature_algorithm": "ecdsa-p256-sha256",
     "signature_scope": "anchor-bytes"
   },
@@ -27,19 +27,19 @@
   "transparency_log": {
     "base_url": "https://rekor.sigstore.dev",
     "entry_type": "hashedrekord",
-    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries/3f28651b144fe93cd3c5eb422ae8728bc2068eb182b9f0d15c7971a5ba43517927b98fffef31c39c",
-    "entry_uuid": "3f28651b144fe93cd3c5eb422ae8728bc2068eb182b9f0d15c7971a5ba43517927b98fffef31c39c",
-    "integrated_time": 1797980339,
-    "integrated_time_utc": "2026-12-22T22:58:59+00:00",
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries/3f28651b144fe93c77b864fabc9096a31db791f76074fcc55a04da7ee48abdd165b4ea177392619c",
+    "entry_uuid": "3f28651b144fe93c77b864fabc9096a31db791f76074fcc55a04da7ee48abdd165b4ea177392619c",
+    "integrated_time": 1797987633,
+    "integrated_time_utc": "2026-12-23T01:00:33+00:00",
     "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
-    "log_index": 205729472,
+    "log_index": 207862410,
     "log_public_key_sha256": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
     "name": "sigstore-rekor"
   },
   "tree_head_at_publication": {
-    "checkpoint_sha256": "cb6c44ca0e2db7569e19ee1ce90cd9b3fac2647bad88138402ac06cee645c338",
+    "checkpoint_sha256": "9aa1d92390ce4fd3dedced218331ff1dc1473fd99d8166991360fffe37d42aa1",
     "note": "The tree head of an append only log moves as entries are added, so these three values describe the moment of the publication and not a binding. The binding is the inclusion proof, the signed checkpoint and the signed entry timestamp, all of which are checked against the key of the log at the moment of the check.",
-    "root_hash": "92de47f47907775dd3e7724fce8756c3463cd72cdbad84ee987e052877542254",
-    "tree_size": 205729481
+    "root_hash": "51f31f35924856152542c274887765b2ffbae4f91b88be3e67768b519688bbf3",
+    "tree_size": 207862444
   }
 }

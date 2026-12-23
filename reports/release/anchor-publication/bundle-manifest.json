@@ -1,6 +1,6 @@
 {
   "anchor": {
-    "sha256": "e5ea71736982252c9055edfd4c01ce348e04b5662aeb31864963a31b6b9760f3",
+    "sha256": "12537ff1cc8e3943487e5c55a1ff913e73e687bd469326ad57ecb133a06bfdc2",
     "size_bytes": 1910
   },
   "bundle_schema": "OV-ANCHOR-PUBLICATION-BUNDLE-1",
@@ -9,7 +9,7 @@
   "entry_format_version": "hashedrekord/v0.0.1",
   "files": {
     "anchor-digest.json": {
-      "sha256": "35d1ad5006ab3044fe065aaa67be680494dace78592e9ec0f316497b28416e2e",
+      "sha256": "dec536b1a789391a3c2fec7f3b5e486be0a05b899cbc6d2f8449a8dd49b5a9f2",
       "size_bytes": 462
     },
     "checkpoint-public-key": {
@@ -17,19 +17,19 @@
       "size_bytes": 182
     },
     "checkpoint.txt": {
-      "sha256": "fae41ca059708fe6be102dda1198b905a7768447561c82af700fa2f995196880",
+      "sha256": "b9d95cab3c6f110e49f6700b1bce9afb2cfb8067b71a93cfc5946fd39de49604",
       "size_bytes": 226
     },
     "consistency-proof.json": {
-      "sha256": "8531c57290ab9f99857e43ed5951daa03fbcdffb968b52fc71f89ab05afed8d0",
-      "size_bytes": 2001
+      "sha256": "a760cb0f851525e8f457d0af389b3f2d68a1704824f2bc6eac59d10ea5b54480",
+      "size_bytes": 2074
     },
     "inclusion-proof.json": {
-      "sha256": "3675482b338a08e2c1d5b4a8025ab6178487bbbcf2dc5dc5439656ff340a4352",
-      "size_bytes": 1972
+      "sha256": "bf2a267b30d29df30c712882e821e375dfad3ea36c8603e849c5e5d94efe88f0",
+      "size_bytes": 2191
     },
     "published-tree-head.json": {
-      "sha256": "d9813631a3ed9bfebe0da8e7503c0021af0e98452861eaae1c5b2a9f417afb3f",
+      "sha256": "e7abaaf821dca2ba4fc68916cc93cac97a9f483d3f17d89623d42907133aa95f",
       "size_bytes": 726
     },
     "publisher-certificate.pem": {
@@ -37,16 +37,16 @@
       "size_bytes": 722
     },
     "publisher-key-timestamp.json": {
-      "sha256": "6284682c41a3e56ccaf93a3cc8423f962bcb19723caf3187cba2c2e4a3470592",
-      "size_bytes": 1777
+      "sha256": "848213a2741c98f9eb70d9bb52be211f7d08857bbb2cc6223b598e675992cb8f",
+      "size_bytes": 1781
     },
     "publisher-signature": {
-      "sha256": "59da96f6ac2aec3ca7e6410efab1238686298c259c8d6c7abde1cc30b8e1c066",
+      "sha256": "3e3829431f6c3939d72eb34bdbac3372645eb2280bd309a550ebe300caeadae0",
       "size_bytes": 98
     },
     "rekor-entry.json": {
-      "sha256": "a3402c43bb5d90e6d933b8ef70d58e62fd8ad7abb8b6426d94911ae59d154721",
-      "size_bytes": 3924
+      "sha256": "49cafd6054634d729866a11858878f09d95b2ca6aa3d051e8613bd40f751b120",
+      "size_bytes": 4155
     },
     "timestamp-authority-certificate.pem": {
       "sha256": "d19338eba771574cf443c93d2693c3fb51deca77ba7e103acab2f1341e5760bb",
@@ -57,8 +57,8 @@
       "size_bytes": 2878
     },
     "timestamp-proof.json": {
-      "sha256": "13680825267cda268c8fece47773656806b77c90445a915eea51b297fedae58d",
-      "size_bytes": 1777
+      "sha256": "7c44ab5629a3c032e83398780066bbd88af490d3c6d25fa230cefdc80d7b7de3",
+      "size_bytes": 1781
     }
   },
   "log_api_generation": "v1",
@@ -86,10 +86,10 @@
   "timestamp_mechanism": "rfc3161",
   "transparency_log": {
     "base_url": "https://rekor.sigstore.dev",
-    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries/3f28651b144fe93cd3c5eb422ae8728bc2068eb182b9f0d15c7971a5ba43517927b98fffef31c39c",
-    "entry_uuid": "3f28651b144fe93cd3c5eb422ae8728bc2068eb182b9f0d15c7971a5ba43517927b98fffef31c39c",
-    "integrated_time": 1797980339,
-    "integrated_time_utc": "2026-12-22T22:58:59+00:00",
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries/3f28651b144fe93c77b864fabc9096a31db791f76074fcc55a04da7ee48abdd165b4ea177392619c",
+    "entry_uuid": "3f28651b144fe93c77b864fabc9096a31db791f76074fcc55a04da7ee48abdd165b4ea177392619c",
+    "integrated_time": 1797987633,
+    "integrated_time_utc": "2026-12-23T01:00:33+00:00",
     "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
     "log_public_key_sha256": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
     "name": "sigstore-rekor"

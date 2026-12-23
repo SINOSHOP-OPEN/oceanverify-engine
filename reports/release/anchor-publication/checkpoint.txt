@@ -1,5 +1,5 @@
 rekor.sigstore.dev - 4550998590437189948
-205731343
-3Rz8Pk/B/YLMcqqITSSezRyblPYQKi9rkc72deUfbNM=
+207866789
+5EQKBYFWkYBn0rHGI4YJLr1lFNW6gm/4yVRmYP8Lzbc=
 
-— rekor.sigstore.dev wNI9ajBFAiEAwdhO5JedD/vosQj/ezyqK0apG6NTTtTXnblFx1Nu/RwCIFSo+9SOBTCZhNFF9XyFkEJFUtIAOyZotLBiGE+uk4Vi
+— rekor.sigstore.dev wNI9ajBFAiEA35kNPf0qDTL/g2/mcX4+IgITKcK50XSTtcoSQw4hsacCIDk2O4AwqwbEvv572TqQhEbaAnS0sKCK7cPiDzhcZs6t
